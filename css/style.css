@@ -372,24 +372,40 @@ main {
 }
 
 
-/* ----- 4στ. Γραφικό 1 (About me): μονόγραμμα IR από τελίτσες ----- */
-.gfx-monogram {
-  display: grid;
-  grid-template-columns: repeat(9, 12px);  /* 9 στήλες των 12px */
-  gap: 9px;
+/* ----- 4στ. Η φωτογραφία στη ζώνη του About me -----
+   Χρήση: <img class="hero-photo"> στη θέση της κάρτας .dash, μέσα στο .hero-inner. */
+.hero-photo {
+  justify-self: center;     /* στο κέντρο της στήλης της */
+  width: 220px;
+  /* Σταθερό σχήμα 4:5. object-fit: cover = γεμίζει το σχήμα χωρίς να παραμορφώνεται,
+     και object-position: top = ό,τι περισσεύει κόβεται από κάτω, ποτέ από το κεφάλι. */
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  /* Λευκή κορνίζα με στρογγυλές γωνίες. */
+  border: 8px solid var(--color-bg);
+  border-radius: var(--radius);
+  /* Αρνητικό κάτω περιθώριο: η φωτογραφία "κρέμεται" κάτω από τη λοξή άκρη της ζώνης. */
+  margin-bottom: calc(-1 * var(--slant));
+  /* Μικρή σκιά, ώστε να χωράει πριν από το τέλος της ζώνης (το overflow: hidden κόβει ό,τι περισσεύει). */
+  box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.45);
+  transition: transform 0.4s ease;
 }
 
-/* Κάθε τελίτσα: αχνή... */
-.gfx-monogram .dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: color-mix(in srgb, var(--color-accent) 14%, #ffffff);
+/* Όταν περνάει το ποντίκι πάνω από τη ζώνη, η φωτογραφία ανεβαίνει λίγο. */
+.page-hero:hover .hero-photo {
+  transform: translateY(-6px);
 }
 
-/* ...εκτός από αυτές που σχηματίζουν τα γράμματα I και R. */
-.gfx-monogram .dot.on {
-  background-color: var(--color-accent);
+/* Χωρίς κίνηση, για όσους έχουν ζητήσει λιγότερη κίνηση. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo {
+    transition: none;
+  }
+
+  .page-hero:hover .hero-photo {
+    transform: none;
+  }
 }
 
 
@@ -1190,6 +1206,11 @@ h3 {
     grid-template-columns: 1fr auto;
     align-items: center;
     padding-top: 4.5rem;
+  }
+
+  /* Πιο μεγάλη φωτογραφία στο About me. */
+  .hero-photo {
+    width: 280px;
   }
 
   .hero-guides {
