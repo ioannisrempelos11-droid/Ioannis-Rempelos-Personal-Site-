@@ -257,8 +257,109 @@ h3 {
 }
 
 
+/* ----- 10. Σελίδα About ----- */
+
+/* Intro: στο κινητό μία στήλη (φωτογραφία πάνω, κείμενο κάτω). */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.about-intro p {
+  margin-bottom: 1rem;
+}
+
+/* Η φωτογραφία προφίλ: στρογγυλή, σταθερό μέγεθος.
+   object-fit: cover = γεμίζει τον κύκλο χωρίς να "τεντώνεται" η εικόνα. */
+.profile-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;       /* 50% = τέλειος κύκλος */
+  object-fit: cover;
+}
+
+/* Προσωρινός κύκλος με τα αρχικά, μέχρι να μπει πραγματική φωτογραφία. */
+.profile-placeholder {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 3rem;
+  font-weight: bold;
+  /* Flexbox για να κεντράρουμε τα γράμματα μέσα στον κύκλο. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Κάθε ενότητα της σελίδας (Experience, Education κ.λπ.) */
+.about-section {
+  margin-bottom: 2.5rem;
+}
+
+/* Μία θέση εργασίας ή ένα πτυχίο, με μια γραμμή στα αριστερά σαν "χρονολόγιο". */
+.timeline-item {
+  border-left: 3px solid #dde3e8;
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Ημερομηνίες και τοποθεσία: μικρότερα, γκρι γράμματα. */
+.meta {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Οι λίστες με κουκκίδες μέσα στις θέσεις εργασίας. */
+.timeline-item ul {
+  padding-left: 1.25rem;    /* χώρος για τις κουκκίδες */
+}
+
+.timeline-item li {
+  margin-bottom: 0.35rem;
+}
+
+/* Λίστα χωρίς κουκκίδες (π.χ. πιστοποιήσεις). */
+.clean-list {
+  list-style: none;
+}
+
+.clean-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eef1f4;  /* λεπτή γραμμή ανάμεσα στα στοιχεία */
+}
+
+/* Δύο στήλες: στο κινητό μία (το ένα κάτω από το άλλο). */
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2rem;              /* 0 κάθετη απόσταση, 2rem ανάμεσα στις στήλες */
+}
+
+.skill-group {
+  margin-bottom: 1.25rem;
+}
+
+/* "Tags": μικρά στρογγυλεμένα κουτάκια για δεξιότητες και γλώσσες. */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;          /* αν δεν χωράνε, πάνε στην επόμενη γραμμή */
+  gap: 0.5rem;
+}
+
+.tags li {
+  background-color: var(--color-bg-soft);
+  border: 1px solid #dde3e8;
+  border-radius: 999px;     /* πολύ μεγάλη τιμή = σχήμα "χαπιού" */
+  padding: 0.3rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+
 /* =====================================================================
-   10. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
+   11. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
    Ό,τι είναι μέσα εδώ ισχύει ΜΟΝΟ όταν η οθόνη έχει πλάτος 768px ή περισσότερο.
    ===================================================================== */
 @media (min-width: 768px) {
@@ -288,5 +389,17 @@ h3 {
   /* Οι κάρτες δεξιοτήτων σε 3 ίσες στήλες. */
   .skills-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* About intro: φωτογραφία αριστερά (σταθερό πλάτος), κείμενο δεξιά (ό,τι περισσεύει). */
+  .about-intro {
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Education και Certifications δίπλα-δίπλα. */
+  .two-columns {
+    grid-template-columns: 1fr 1fr;
   }
 }
