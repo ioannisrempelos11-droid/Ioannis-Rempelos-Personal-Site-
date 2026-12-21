@@ -290,37 +290,172 @@ main {
 }
 
 
-/* ----- 7. Κουμπιά -----
-   Γενική κλάση "btn" που μπορούμε να ξαναχρησιμοποιήσουμε σε όλες τις σελίδες. */
+/* ----- 7. Δομικά στοιχεία: κουμπιά, κάρτες, highlight boxes -----
+   Γενικές κλάσεις που θα χρησιμοποιούμε σε όλες τις σελίδες. */
+
+
+/* --- 7α. Κουμπιά σε σχήμα "χαπιού" (ύφος Apple) ---
+   Χρήση στο HTML: <a href="..." class="btn btn-primary">Κείμενο</a> */
 .btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;  /* μεγάλο κουμπί: εύκολο να πατηθεί στο κινητό */
-  border-radius: 6px;
-  font-weight: bold;
+  padding: 0.8rem 1.6rem;   /* μεγάλο κουμπί: εύκολο να πατηθεί στο κινητό */
+  border-radius: var(--radius-pill);
+  font-size: var(--text-base);
+  font-weight: 600;
   text-decoration: none;
   text-align: center;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-accent);
+  /* Ομαλή αλλαγή χρώματος και θέσης στο hover. */
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-/* Κύριο κουμπί: γεμάτο μπλε με λευκά γράμματα. */
+/* Το κουμπί ανεβαίνει ελάχιστα όταν περνάει το ποντίκι. */
+.btn:hover {
+  transform: translateY(-2px);   /* translateY = μετακίνηση πάνω/κάτω */
+}
+
+/* Κύριο κουμπί: γεμάτο με το χρώμα της σελίδας, λευκά γράμματα. */
 .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-accent);
   color: #ffffff;
 }
 
+/* Στο hover σκουραίνει: ανακατεύουμε το χρώμα με 20% μαύρο. */
 .btn-primary:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 80%, #000000);
+  border-color: color-mix(in srgb, var(--color-accent) 80%, #000000);
 }
 
-/* Δεύτερο κουμπί: μόνο περίγραμμα, λιγότερο "φωνακλάδικο". */
+/* Δευτερεύον κουμπί: μόνο περίγραμμα, λιγότερο "φωνακλάδικο". */
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
+/* Στο hover γεμίζει με ένα πολύ απαλό χρώμα της σελίδας (10%). */
 .btn-secondary:hover {
-  background-color: var(--color-bg-soft);
+  background-color: color-mix(in srgb, var(--color-accent) 10%, #ffffff);
+}
+
+/* Ομάδα κουμπιών: στο κινητό το ένα κάτω από το άλλο, σε όλο το πλάτος. */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+/* --- 7β. Κάρτες που "σηκώνονται" (ύφος Spotify) ---
+   Χρήση: <article class="card"> ... </article>
+   Πολλές κάρτες μαζί: μέσα σε <div class="card-grid"> ... </div> */
+.card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Στο hover: η κάρτα ανεβαίνει 4px και η σκιά μεγαλώνει. */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Λεπτή χρωματιστή γραμμή στην κορυφή της κάρτας (προαιρετικό).
+   Χρήση: <article class="card card-accent"> */
+.card-accent {
+  border-top: 4px solid var(--color-accent);
+}
+
+/* Μικρό κείμενο πάνω από τον τίτλο της κάρτας, π.χ. ημερομηνίες.
+   Γράφουμε ".card .card-label" (και όχι σκέτο ".card-label") ώστε ο κανόνας να είναι
+   πιο "δυνατός" από το ".card p" πιο κάτω, που κάνει τα κείμενα γκρι.
+   Στο CSS αυτό λέγεται specificity: ο πιο συγκεκριμένος κανόνας κερδίζει. */
+.card .card-label {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+/* Το κείμενο της κάρτας σε γκρι. */
+.card p {
+  color: var(--color-muted);
+}
+
+/* Πλέγμα καρτών: στο κινητό 1 στήλη. */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+
+/* --- 7γ. Highlight boxes για νούμερα (ύφος Gumroad) ---
+   Χρήση:
+   <div class="stat-grid">
+     <div class="stat"><span class="stat-number">4.95/5</span><span class="stat-label">...</span></div>
+   </div> */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* στο κινητό: 2 στήλες */
+  gap: 1rem;
+}
+
+/* Επίπεδο χρωματιστό μπλοκ με καθαρά όρια, χωρίς σκιές. */
+.stat {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  /* Flexbox σε στήλη: το νούμερο πάνω, η λεζάντα κάτω. */
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Το μεγάλο νούμερο. */
+.stat-number {
+  font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Η λεζάντα κάτω από το νούμερο. */
+.stat-label {
+  font-size: var(--text-small);
+  opacity: 0.9;              /* ελάχιστα πιο αχνό από το νούμερο */
+}
+
+/* Εναλλακτική εκδοχή: λευκό φόντο με μαύρο χοντρό περίγραμμα.
+   Χρήση: <div class="stat stat-outline"> */
+.stat-outline {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-text);
+}
+
+.stat-outline .stat-number {
+  color: var(--color-accent);
+}
+
+
+/* --- 7δ. Λιγότερες κινήσεις για όσους το έχουν ζητήσει ---
+   Αν ο επισκέπτης έχει ρυθμίσει τη συσκευή του για "λιγότερη κίνηση",
+   κλείνουμε τις κινήσεις του hover (τα χρώματα αλλάζουν κανονικά). */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .card {
+    transition: none;
+  }
+
+  .btn:hover,
+  .card:hover {
+    transform: none;
+  }
 }
 
 
@@ -521,6 +656,22 @@ h3 {
   /* Λίγο πιο ψηλά links, για να γεμίσει το ύψος της μπάρας. */
   .nav-links a {
     padding: 1rem 0.75rem;
+  }
+
+  /* Κουμπιά δίπλα-δίπλα, όχι σε όλο το πλάτος. */
+  .btn-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Κάρτες σε 2 στήλες. */
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Highlight boxes: όσα χωράνε σε μία σειρά (το καθένα τουλάχιστον 200px). */
+  .stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 
   /* Πιο ψηλή ζώνη τίτλου στις μεγάλες οθόνες. */
