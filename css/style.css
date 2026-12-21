@@ -8,16 +8,62 @@
 
 
 /* ----- 1. Μεταβλητές (custom properties) -----
-   Ορίζουμε τα χρώματα μία φορά εδώ. Αν θέλεις να αλλάξεις χρώμα σε όλο
-   το site, το αλλάζεις μόνο σε αυτό το σημείο. */
+   Εδώ ορίζουμε ΜΙΑ φορά όλα τα "υλικά" του σχεδίου: χρώματα, γραμματοσειρά,
+   μεγέθη, γωνίες και σκιές. Αν θέλεις να αλλάξεις κάτι σε όλο το site,
+   το αλλάζεις μόνο εδώ. */
 :root {
-  --color-primary: #1f4e79;   /* κύριο χρώμα: σκούρο μπλε (επαγγελματικό) */
-  --color-accent: #2e86c1;    /* δευτερεύον χρώμα: πιο ανοιχτό μπλε, για links */
-  --color-text: #222222;      /* χρώμα κειμένου: σχεδόν μαύρο, ξεκουράζει το μάτι */
-  --color-muted: #666666;     /* γκρι για λιγότερο σημαντικό κείμενο */
-  --color-bg: #ffffff;        /* φόντο σελίδας */
-  --color-bg-soft: #f4f6f8;   /* απαλό γκρι φόντο για header/footer */
-  --max-width: 1000px;        /* μέγιστο πλάτος περιεχομένου σε μεγάλες οθόνες */
+
+  /* --- Ουδέτερα χρώματα (βάση του site, ύφος Apple) --- */
+  --color-text: #18181b;      /* σχεδόν μαύρο: κύριο κείμενο */
+  --color-muted: #52525b;     /* σκούρο γκρι: δευτερεύον κείμενο */
+  --color-bg: #ffffff;        /* λευκό: κύριο φόντο */
+  --color-bg-soft: #f4f4f6;   /* πολύ απαλό γκρι: εναλλασσόμενες ενότητες, κάρτες */
+  --color-border: #e4e4e7;    /* ανοιχτό γκρι για λεπτές γραμμές */
+  --color-dark: #0b0b0f;      /* σχεδόν μαύρο: για το σκούρο footer (ύφος Gumroad) */
+
+  /* --- Παλέτα: ένα ζωντανό χρώμα για κάθε σελίδα (ύφος Spotify) ---
+     Όλα είναι αρκετά σκούρα ώστε λευκά γράμματα πάνω τους να διαβάζονται άνετα. */
+  --color-about: #6d28d9;       /* μωβ: About me */
+  --color-experience: #1d4ed8;  /* μπλε: Experience */
+  --color-education: #c2410c;   /* πορτοκαλί: Education */
+  --color-skills: #0f766e;      /* τιρκουάζ: Skills */
+  --color-articles: #be185d;    /* φούξια: Articles */
+  --color-humor: #15803d;       /* πράσινο: Humor */
+
+  /* Το χρώμα της τρέχουσας σελίδας. Προς το παρόν είναι παντού μωβ.
+     Στο Βήμα 3 κάθε σελίδα θα παίρνει το δικό της χρώμα από την παλέτα. */
+  --color-accent: var(--color-about);
+
+  /* Παλιά ονόματα που χρησιμοποιούνται ακόμα πιο κάτω στο αρχείο.
+     Τα κρατάμε, αλλά τώρα δείχνουν στα νέα χρώματα. */
+  --color-primary: var(--color-text);
+
+  /* --- Γραμματοσειρά ---
+     Γραμματοσειρές συστήματος: φορτώνουν αμέσως. Σε iPhone/Mac είναι η
+     γραμματοσειρά της Apple (San Francisco), σε Windows η Segoe UI. */
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* --- Μεγέθη γραμμάτων ---
+     clamp(ελάχιστο, προτιμώμενο, μέγιστο): το μέγεθος μεγαλώνει μαζί με την οθόνη,
+     αλλά ποτέ κάτω από το ελάχιστο ή πάνω από το μέγιστο.
+     "vw" = ποσοστό του πλάτους της οθόνης (1vw = 1%). */
+  --text-base: 1.0625rem;                            /* 17px: άνετο για ανάγνωση */
+  --text-small: 0.9rem;
+  --text-h1: clamp(2.25rem, 1rem + 6vw, 4.5rem);     /* τεράστιος τίτλος (ύφος Gumroad) */
+  --text-h2: clamp(1.6rem, 1rem + 2.5vw, 2.5rem);
+  --text-h3: 1.2rem;
+
+  /* --- Γωνίες (border-radius) --- */
+  --radius-small: 8px;        /* μικρά στοιχεία */
+  --radius: 18px;             /* κάρτες */
+  --radius-pill: 999px;       /* "χάπι": κουμπιά και tags (ύφος Apple) */
+
+  /* --- Σκιές --- */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.12);    /* όταν μια κάρτα "σηκώνεται" */
+
+  /* --- Πλάτος περιεχομένου --- */
+  --max-width: 1080px;
 }
 
 
@@ -33,11 +79,12 @@
 
 /* ----- 3. Γενικό στυλ σελίδας ----- */
 body {
-  /* Γραμματοσειρές συστήματος: φορτώνουν αμέσως και φαίνονται καλά
-     σε κάθε συσκευή (iPhone, Android, Windows, Mac). */
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 1rem;          /* 1rem = 16px, το βασικό μέγεθος γραμμάτων */
+  /* Η γραμματοσειρά και το μέγεθος έρχονται από τις μεταβλητές πάνω. */
+  font-family: var(--font-main);
+  font-size: var(--text-base);
   line-height: 1.6;         /* απόσταση γραμμών: κάνει το κείμενο πιο ευανάγνωστο */
+  /* Πιο "καθαρά" γράμματα σε Mac/iPhone. */
+  -webkit-font-smoothing: antialiased;
   color: var(--color-text);
   background-color: var(--color-bg);
 
@@ -65,11 +112,14 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Τίτλοι */
+/* Κύριος τίτλος: πολύ μεγάλος και έντονος (ύφος Gumroad),
+   με τα γράμματα λίγο πιο κοντά μεταξύ τους (ύφος Apple). */
 h1 {
-  font-size: 1.8rem;
-  line-height: 1.2;
-  color: var(--color-primary);
+  font-size: var(--text-h1);
+  font-weight: 800;          /* 800 = πολύ έντονα (bold είναι το 700) */
+  line-height: 1.05;
+  letter-spacing: -0.03em;   /* αρνητική τιμή = γράμματα πιο κοντά */
+  color: var(--color-text);
   margin-bottom: 1rem;
 }
 
@@ -226,14 +276,19 @@ main {
 
 
 /* ----- 9. Αρχική σελίδα: Skills ----- */
+/* Τίτλοι ενοτήτων (h2) και καρτών (h3): μεγέθη από τις μεταβλητές. */
 h2 {
-  font-size: 1.5rem;
-  color: var(--color-primary);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
   margin-bottom: 1rem;
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: var(--text-h3);
+  font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
@@ -369,11 +424,6 @@ h3 {
     flex-direction: row;
     justify-content: space-between;
     padding: 1rem 2rem;
-  }
-
-  /* Λίγο μεγαλύτερος κύριος τίτλος. */
-  h1 {
-    font-size: 2.4rem;
   }
 
   /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
