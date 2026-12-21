@@ -26,7 +26,8 @@ AI / Business Analysis. Ο ιδιοκτήτης είναι αρχάριος κα
 5. `articles.html`: Articles and Publications (στο μενού: "Articles")
 6. `humor.html`: I also have humor (στο μενού: "Humor")
 
-- Δεν υπάρχει σελίδα Contact: email και LinkedIn μπαίνουν στο footer κάθε σελίδας.
+- Δεν υπάρχει σελίδα Contact: το LinkedIn μπαίνει στο footer κάθε σελίδας.
+- Ποτέ email στο site (ούτε στον κώδικα), μέχρι να το ζητήσει ο ιδιοκτήτης.
 - Σελίδα Projects θα προστεθεί αργότερα.
 - `css/style.css`: ένα κοινό αρχείο στυλ για όλες τις σελίδες
 - `images/`: εικόνες
