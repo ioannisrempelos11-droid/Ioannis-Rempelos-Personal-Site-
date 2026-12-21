@@ -894,6 +894,99 @@ main {
 }
 
 
+/* --- Τα μαθήματα: λίστα που ανοιγοκλείνει (<details>) --- */
+.modules {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Η γραμμή που πατάς: κείμενο αριστερά, βελάκι δεξιά. Είναι ψηλή, για να πατιέται εύκολα στο κινητό. */
+.modules summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;          /* το ποντίκι γίνεται "χεράκι" */
+  list-style: none;         /* κρύβει το έτοιμο τριγωνάκι του browser */
+}
+
+/* Το ίδιο για το Safari, που χρειάζεται δικό του κανόνα. */
+.modules summary::-webkit-details-marker {
+  display: none;
+}
+
+.modules summary:hover {
+  text-decoration: underline;
+}
+
+/* Περίγραμμα όταν φτάνεις εδώ με το πληκτρολόγιο (Tab). */
+.modules summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-small);
+}
+
+/* Το βελάκι: ένα μικρό τετράγωνο με γραμμή μόνο δεξιά και κάτω, γυρισμένο 45 μοίρες. */
+.modules summary::after {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.35rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+/* [open] = όταν η λίστα είναι ανοιχτή, το βελάκι δείχνει προς τα πάνω. */
+.modules[open] summary::after {
+  transform: rotate(225deg);
+}
+
+/* Τα εξάμηνα: στο κινητό το ένα κάτω από το άλλο. */
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+/* Κάθε εξάμηνο σε δικό του απαλό γκρι κουτί. */
+.semester {
+  padding: 1.25rem;
+  background-color: var(--color-bg-soft);
+  border-radius: var(--radius-small);
+}
+
+.semester h3 {
+  font-size: var(--text-base);
+  margin-bottom: 0.5rem;
+}
+
+.semester ul {
+  padding-left: 1.1rem;     /* χώρος για τις κουκκίδες */
+}
+
+.semester li {
+  margin-bottom: 0.35rem;
+  line-height: 1.45;
+}
+
+.semester li::marker {
+  color: var(--color-accent);
+}
+
+/* Χωρίς κίνηση στο βελάκι, για όσους έχουν ζητήσει λιγότερη κίνηση. */
+@media (prefers-reduced-motion: reduce) {
+  .modules summary::after {
+    transition: none;
+  }
+}
+
+
 /* ----- 9. Αρχική σελίδα: Skills ----- */
 /* Τίτλοι ενοτήτων (h2) και καρτών (h3): μεγέθη από τις μεταβλητές. */
 h2 {
@@ -1116,6 +1209,11 @@ h3 {
   /* Η διπλωματική πιάνει και τις 2 στήλες (από την πρώτη γραμμή του πλέγματος ως την τελευταία). */
   .degree-wide {
     grid-column: 1 / -1;
+  }
+
+  /* Education: τα εξάμηνα σε 2 στήλες. */
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   /* Οι κάρτες δεξιοτήτων σε 3 ίσες στήλες. */
