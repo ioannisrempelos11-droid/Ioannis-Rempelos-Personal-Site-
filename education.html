@@ -53,8 +53,64 @@
 
     <!-- ----- Το περιεχόμενο της σελίδας ----- -->
     <div class="container">
-      <!-- ΠΡΟΣΩΡΙΝΟ: το περιεχόμενο αυτής της ενότητας θα το γράψουμε σε επόμενο βήμα. -->
-      <p>Coming soon.</p>
+      <!-- Εισαγωγή: λίγο μεγαλύτερα γράμματα από το υπόλοιπο κείμενο (CSS, ενότητα 8β). -->
+      <p class="page-intro">I studied accounting and finance first, and human resource management after that. Today I use both: the numbers and the people behind them.</p>
+
+      <!-- Τα πτυχία: μία κάρτα για το καθένα, με το πιο πρόσφατο πρώτο.
+           Η κάρτα (.card) είναι ίδια με της σελίδας Articles. Η κλάση "degree" προσθέτει μόνο ό,τι χρειάζεται εδώ. -->
+      <div class="degree-list">
+
+        <!-- ----- Πτυχίο 1: MSc ----- -->
+        <article class="card card-accent degree">
+          <!-- <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές αναζήτησης. -->
+          <p class="card-label"><time datetime="2023-09">September 2023</time> – <time datetime="2025-03">March 2025</time></p>
+          <h2>MSc in Human Resource Management</h2>
+          <p>University of Greater Manchester, in partnership with New York College</p>
+
+          <!-- <dl> = λίστα με ζευγάρια: <dt> είναι η ετικέτα (π.χ. "Grade") και <dd> η τιμή της (π.χ. "Merit").
+               Κάθε ζευγάρι είναι μέσα σε ένα <div> για να μένει ενωμένο. -->
+          <dl class="degree-facts">
+            <div>
+              <dt>City</dt>
+              <dd>Thessaloniki, Greece</dd>
+            </div>
+            <div>
+              <dt>Grade</dt>
+              <dd>Merit</dd>
+            </div>
+            <!-- "degree-wide" = αυτό το ζευγάρι πιάνει όλο το πλάτος, γιατί ο τίτλος είναι μεγάλος. -->
+            <div class="degree-wide">
+              <dt>Dissertation</dt>
+              <dd>Correlation between the HR metrics of Cost per Hire and Quality of Hire</dd>
+            </div>
+          </dl>
+
+          <!-- Link προς τη σελίδα της διπλωματικής, που υπάρχει ήδη στο site. -->
+          <a href="dissertation-cost-per-hire-and-quality-of-hire.html" class="btn btn-secondary card-btn">Read dissertation abstract</a>
+        </article>
+
+        <!-- ----- Πτυχίο 2: BSc ----- -->
+        <article class="card card-accent degree">
+          <p class="card-label"><time datetime="2018-09">September 2018</time> – <time datetime="2024-05">May 2024</time></p>
+          <h2>BSc in Accounting and Finance</h2>
+          <p>University of Macedonia</p>
+
+          <dl class="degree-facts">
+            <div>
+              <dt>City</dt>
+              <dd>Thessaloniki, Greece</dd>
+            </div>
+            <div>
+              <dt>Grade</dt>
+              <dd>6.09</dd>
+            </div>
+          </dl>
+        </article>
+
+      </div>
+
+      <!-- ΕΠΟΜΕΝΟ ΒΗΜΑ: τα βασικά μαθήματα (key modules) κάθε πτυχίου θα μπουν μέσα στην κάρτα του,
+           όταν σταλεί το PDF. -->
     </div>
 
   </main>
