@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Σελίδα της διπλωματικής εργασίας (MSc).
+     Εδώ υπάρχει μόνο η περίληψη (abstract), αυτούσια. Ολόκληρη η εργασία είναι το PDF στον φάκελο files/. -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Σωστή εμφάνιση στο κινητό: χρησιμοποιεί το πραγματικό πλάτος της οθόνης. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MSc dissertation by Ioannis Rempelos: Correlation between the HR metrics of Cost per Hire and Quality of Hire.">
+  <title>Correlation between the HR metrics of Cost per Hire and Quality of Hire | Ioannis Rempelos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Η εργασία ανήκει στην ενότητα Articles, οπότε παίρνει το ίδιο χρώμα (page-articles). -->
+<body class="page-articles">
+
+  <!-- ===== HEADER: η μπάρα στην κορυφή, ίδια σε όλες τις σελίδες ===== -->
+  <header class="site-header">
+    <!-- Το όνομα λειτουργεί και σαν link προς την αρχική σελίδα. -->
+    <a href="index.html" class="logo">Ioannis Rempelos</a>
+
+    <!-- Μενού πλοήγησης. Το "Articles" είναι τονισμένο, γιατί η εργασία ανήκει σε αυτή την ενότητα. -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">About me</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
+        <li><a href="humor.html">Humor</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη, με τον τίτλο της εργασίας ----- -->
+    <section class="page-hero">
+      <div class="hero-band" aria-hidden="true"></div>
+      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <!-- Στη θέση του αριθμού ενότητας, εδώ γράφουμε τι είδους σελίδα είναι. -->
+          <p class="page-hero-number">MSc dissertation</p>
+          <h1>Correlation between the HR metrics of Cost per Hire and Quality of Hire</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- Η περίληψη -----
+         <article> = ένα αυτοτελές κείμενο. Η κλάση "article" (CSS, ενότητα 8)
+         περιορίζει το πλάτος των γραμμών ώστε να διαβάζεται άνετα. -->
+    <div class="container">
+      <article class="article">
+
+        <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->
+        <p class="article-back"><a href="articles.html">&larr; All articles</a></p>
+
+        <!-- Τα στοιχεία της εργασίας, από το εξώφυλλό της (ίδιο πλαίσιο με τον συγγραφέα των άρθρων). -->
+        <div class="article-author">
+          <p class="article-author-name">
+            <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">Ioannis Rempelos</a>
+          </p>
+          <p class="article-author-role">MSc in Human Resource Management · University of Greater Manchester · New York College</p>
+          <p class="article-date"><time datetime="2025-11-13">November 13, 2025</time></p>
+        </div>
+
+        <h2>Abstract</h2>
+
+        <!-- Η περίληψη, αυτούσια από την εργασία. -->
+        <p>The main purpose of this dissertation is the examination of the existing relationship between the human resource metrics of Cost per Hire and Quality of Hire. More specifically, the research aims to determine whether higher recruitment costs lead to better hiring outcomes and to evaluate how efficiently organizations allocate resources in their talent acquisition process.</p>
+
+        <p>For this purpose, primary quantitative research has been conducted. In its context, a structured questionnaire was the main data collection tool. The questionnaire was distributed electronically through Google Forms. Even more, by implementing convenience sampling, a total of 128 respondents working in Human Resources departments participated in the current research sample. The research data were analyzed using the SPSS (v.23).</p>
+
+        <p>In the context of the statistical analysis, descriptive statistics were used, together with factor analysis and Cronbach’s alpha analysis, confirmed the reliability and validity of the Quality of Hire variable construction. Then, Pearson correlation and simple linear regression analysis were conducted, in order to find the relationship between Cost per Hire and Quality of Hire.</p>
+
+        <p>The research findings proved the existence of a strong and statistically significant negative correlation (r= -0.723, sig.&lt; 0,001) between these two variables. This result showed that higher recruitment costs are related to lower perceived hire quality. Finally, the regression model explained 52,2% of the variance in Quality of Hire and it emphasized the importance of cost efficiency and strategic allocation of the recruitment resources of an organization. Overall, the study contributes to the field of Strategic Human Resource Management (SHRM) by providing evidence on the financial and qualitative dimensions of recruitment performance, while offering insights for HR professionals who aim to balance efficiency and effectiveness in modern talent acquisition.</p>
+
+        <p><strong>Keywords:</strong> Human Resources Management, Human Resources Metrics, Cost per Hire, Quality of Hire, Recruitment.</p>
+
+        <!-- Το πρώτο κουμπί ανοίγει το PDF σε νέα καρτέλα (target="_blank"), ώστε να μη χαθεί το site. -->
+        <div class="btn-group article-actions">
+          <a href="files/ioannis-rempelos-msc-dissertation.pdf" target="_blank" rel="noopener" class="btn btn-primary">Read the full dissertation (PDF, 83 pages)</a>
+          <a href="articles.html" class="btn btn-secondary">&larr; All articles</a>
+        </div>
+
+      </article>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER: ίδιο σε όλες τις σελίδες ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Ioannis Rempelos</p>
+
+    <p class="footer-links">
+      <!-- Το email αφαιρέθηκε προσωρινά για λόγους ασφαλείας (spam).
+           Η επικοινωνία γίνεται μέσω LinkedIn. -->
+      <!-- Link προς το προφίλ LinkedIn.
+           target="_blank" = ανοίγει σε νέα καρτέλα, rel="noopener" = μέτρο ασφαλείας. -->
+      <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>
