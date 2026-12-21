@@ -139,6 +139,60 @@ main {
 }
 
 
+/* ----- 4β. Χρώμα κάθε σελίδας -----
+   Κάθε σελίδα έχει στο <body> μια κλάση, π.χ. <body class="page-education">.
+   Εδώ λέμε: σε αυτή τη σελίδα, το --color-accent είναι το πορτοκαλί.
+   Ό,τι χρησιμοποιεί το --color-accent (ζώνη τίτλου, links, γραμμή στο μενού)
+   αλλάζει αυτόματα χρώμα. */
+.page-about      { --color-accent: var(--color-about); }
+.page-experience { --color-accent: var(--color-experience); }
+.page-education  { --color-accent: var(--color-education); }
+.page-skills     { --color-accent: var(--color-skills); }
+.page-articles   { --color-accent: var(--color-articles); }
+.page-humor      { --color-accent: var(--color-humor); }
+
+
+/* ----- 4γ. Page hero: η χρωματιστή ζώνη στην κορυφή (ύφος Spotify) ----- */
+.page-hero {
+  color: #ffffff;           /* λευκά γράμματα πάνω στο χρώμα */
+
+  /* Απλό χρώμα για πολύ παλιούς browsers που δεν καταλαβαίνουν τα παρακάτω. */
+  background-color: var(--color-accent);
+
+  /* Δύο "στρώσεις" φόντου, η μία πάνω στην άλλη:
+     1) radial-gradient: μια απαλή λευκή "λάμψη" πάνω δεξιά, για ζωντάνια.
+     2) linear-gradient: διαβάθμιση από το χρώμα της σελίδας προς μια πιο
+        σκούρα εκδοχή του. Το color-mix ανακατεύει το χρώμα με 45% μαύρο. */
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--color-accent) 0%, color-mix(in srgb, var(--color-accent) 55%, #000000) 100%);
+}
+
+/* Περισσότερος χώρος πάνω και κάτω από τον τίτλο μέσα στη ζώνη. */
+.page-hero .container {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Ο τίτλος μέσα στη ζώνη είναι λευκός. */
+.page-hero h1 {
+  color: #ffffff;
+  margin-bottom: 0;
+}
+
+/* Ο μικρός αριθμός ενότητας (π.χ. "03"): σε ένα διάφανο "χάπι" με περίγραμμα. */
+.page-hero-number {
+  display: inline-block;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-pill);
+}
+
+
 /* ----- 5. Header και μενού (ύφος Apple: λεπτό, διακριτικό, σταθερό) ----- */
 .site-header {
   /* "sticky" + top: 0 = όταν κάνεις scroll, το μενού "κολλάει" στην κορυφή. */
@@ -467,6 +521,12 @@ h3 {
   /* Λίγο πιο ψηλά links, για να γεμίσει το ύψος της μπάρας. */
   .nav-links a {
     padding: 1rem 0.75rem;
+  }
+
+  /* Πιο ψηλή ζώνη τίτλου στις μεγάλες οθόνες. */
+  .page-hero .container {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
 
   /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
