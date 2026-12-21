@@ -87,15 +87,15 @@ html {
   /* Το χεράκι στη θέση του βέλους. Το "13 4" είναι το σημείο που "πατάει": η άκρη του δαχτύλου.
      Το "pointer" στο τέλος είναι η εναλλακτική: το χεράκι του υπολογιστή, αν δεν φορτώσει η εικόνα.
      Η δεύτερη γραμμή δίνει πιο καθαρή εικόνα (2x) στις οθόνες Retina. */
-  cursor: url("../images/cursor-hand.png") 13 4, pointer;
-  cursor: image-set(url("../images/cursor-hand.png") 1x, url("../images/cursor-hand@2x.png") 2x) 13 4, pointer;
+  cursor: url("../images/cursor/cursor-hand.png") 13 4, pointer;
+  cursor: image-set(url("../images/cursor/cursor-hand.png") 1x, url("../images/cursor/cursor-hand@2x.png") 2x) 13 4, pointer;
 }
 
 /* Πάνω σε ό,τι πατιέται, το χεράκι γίνεται πράσινο: έτσι ξέρεις πού μπορείς να κάνεις κλικ. */
 a,
 summary {
-  cursor: url("../images/cursor-hand-link.png") 13 4, pointer;
-  cursor: image-set(url("../images/cursor-hand-link.png") 1x, url("../images/cursor-hand-link@2x.png") 2x) 13 4, pointer;
+  cursor: url("../images/cursor/cursor-hand-link.png") 13 4, pointer;
+  cursor: image-set(url("../images/cursor/cursor-hand-link.png") 1x, url("../images/cursor/cursor-hand-link@2x.png") 2x) 13 4, pointer;
 }
 
 body {

@@ -9,7 +9,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The one with the mirror: an article by Ioannis Rempelos about the LinkedIn illness.">
   <title>The one with the mirror | Ioannis Rempelos</title>
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Η σελίδα είναι μέσα στον φάκελο articles/. Το "../" σημαίνει "ένας φάκελος πιο πάνω". -->
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <!-- Το άρθρο ανήκει στην ενότητα Articles, οπότε παίρνει το ίδιο χρώμα (page-articles). -->
@@ -18,17 +19,17 @@
   <!-- ===== HEADER: η μπάρα στην κορυφή, ίδια σε όλες τις σελίδες ===== -->
   <header class="site-header">
     <!-- Το όνομα λειτουργεί και σαν link προς την αρχική σελίδα. -->
-    <a href="index.html" class="logo">Ioannis Rempelos</a>
+    <a href="../index.html" class="logo">Ioannis Rempelos</a>
 
     <!-- Μενού πλοήγησης. Το "Articles" είναι τονισμένο, γιατί το άρθρο ανήκει σε αυτή την ενότητα. -->
     <nav>
       <ul class="nav-links">
-        <li><a href="index.html">About me</a></li>
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="education.html">Education</a></li>
-        <li><a href="skills.html">Skills</a></li>
-        <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
-        <li><a href="humor.html">Humor</a></li>
+        <li><a href="../index.html">About me</a></li>
+        <li><a href="../experience.html">Experience</a></li>
+        <li><a href="../education.html">Education</a></li>
+        <li><a href="../skills.html">Skills</a></li>
+        <li><a href="../articles.html" class="active" aria-current="page">Articles</a></li>
+        <li><a href="../humor.html">Humor</a></li>
       </ul>
     </nav>
   </header>
@@ -57,7 +58,7 @@
       <article class="article">
 
         <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->
-        <p class="article-back"><a href="articles.html">&larr; All articles</a></p>
+        <p class="article-back"><a href="../articles.html">&larr; All articles</a></p>
 
         <!-- Η εικόνα του άρθρου (cover), όπως στο LinkedIn.
              <figure> = "πλαίσιο" για μια εικόνα.
@@ -65,7 +66,7 @@
              width/height = οι πραγματικές διαστάσεις: ο browser κρατά τον χώρο πριν φορτώσει η εικόνα,
              ώστε το κείμενο να μην "πηδάει". Το CSS μετά τη μικραίνει ώστε να χωράει στην οθόνη. -->
         <figure class="article-cover">
-          <img src="images/corporate-friends.webp" width="1280" height="719"
+          <img src="../images/corporate-friends.webp" width="1280" height="719"
                alt="Illustration titled Corporate Friends: an orange couch in front of a park fountain, with a guitar, a café menu board, a stained-glass lamp and Business Week newspapers on the coffee table.">
         </figure>
 
@@ -165,7 +166,7 @@
 
         <!-- Κουμπιά στο τέλος: πίσω στα άρθρα, ή στο LinkedIn (τα στυλ .btn είναι στην ενότητα 7 του CSS). -->
         <div class="btn-group article-actions">
-          <a href="articles.html" class="btn btn-primary">&larr; All articles</a>
+          <a href="../articles.html" class="btn btn-primary">&larr; All articles</a>
           <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener" class="btn btn-secondary">Follow me on LinkedIn</a>
         </div>
 
