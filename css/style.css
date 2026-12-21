@@ -161,8 +161,104 @@ main {
 }
 
 
+/* ----- 7. Κουμπιά -----
+   Γενική κλάση "btn" που μπορούμε να ξαναχρησιμοποιήσουμε σε όλες τις σελίδες. */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;  /* μεγάλο κουμπί: εύκολο να πατηθεί στο κινητό */
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--color-primary);
+}
+
+/* Κύριο κουμπί: γεμάτο μπλε με λευκά γράμματα. */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Δεύτερο κουμπί: μόνο περίγραμμα, λιγότερο "φωνακλάδικο". */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-soft);
+}
+
+
+/* ----- 8. Αρχική σελίδα: Hero ----- */
+.hero {
+  padding: 1rem 0 2.5rem;
+}
+
+/* Ο ρόλος πάνω από τον τίτλο: μικρά κεφαλαία γράμματα. */
+.hero-role {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;   /* λίγο περισσότερη απόσταση ανάμεσα στα γράμματα */
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  max-width: 40rem;         /* πολύ μακριές γραμμές κουράζουν, οπότε τις περιορίζουμε */
+  margin-bottom: 1.5rem;
+}
+
+/* Στο κινητό τα κουμπιά πάνε το ένα κάτω από το άλλο και πιάνουν όλο το πλάτος. */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+
+/* ----- 9. Αρχική σελίδα: Skills ----- */
+h2 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+/* CSS Grid: στο κινητό 1 στήλη (οι κάρτες η μία κάτω από την άλλη). */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;  /* 1fr = "ένα κομμάτι" από τον διαθέσιμο χώρο */
+  gap: 1rem;
+}
+
+/* Κάθε κάρτα δεξιότητας. */
+.skill-card {
+  background-color: var(--color-bg-soft);
+  border-left: 4px solid var(--color-accent);  /* χρωματιστή γραμμή αριστερά */
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.skill-card p {
+  color: var(--color-muted);
+}
+
+
 /* =====================================================================
-   7. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
+   10. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
    Ό,τι είναι μέσα εδώ ισχύει ΜΟΝΟ όταν η οθόνη έχει πλάτος 768px ή περισσότερο.
    ===================================================================== */
 @media (min-width: 768px) {
@@ -182,5 +278,15 @@ main {
   /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
   .container {
     padding: 3rem 2rem;
+  }
+
+  /* Τα κουμπιά δίπλα-δίπλα αντί για το ένα κάτω από το άλλο. */
+  .hero-buttons {
+    flex-direction: row;
+  }
+
+  /* Οι κάρτες δεξιοτήτων σε 3 ίσες στήλες. */
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

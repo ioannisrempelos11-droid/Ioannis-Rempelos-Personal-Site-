@@ -47,10 +47,61 @@
   </header>
 
   <!-- ===== MAIN: το κύριο περιεχόμενο της σελίδας ===== -->
-  <!-- Προσωρινό περιεχόμενο. Θα το γεμίσουμε στο Βήμα 3. -->
   <main class="container">
-    <h1>Hello, I'm Ioannis.</h1>
-    <p>This page is under construction.</p>
+
+    <!-- ----- HERO: η πρώτη ενότητα που βλέπει ο επισκέπτης -----
+         Σκοπός: σε 5 δευτερόλεπτα να καταλάβει ποιος είσαι και τι ψάχνεις. -->
+    <section class="hero">
+      <!-- Μικρό κείμενο πάνω από τον τίτλο: ο ρόλος που στοχεύεις. -->
+      <p class="hero-role">Aspiring AI &amp; Business Analyst</p>
+
+      <!-- Ο κύριος τίτλος της σελίδας. Κάθε σελίδα έχει ΕΝΑ μόνο <h1>. -->
+      <h1>Hi, I'm Ioannis. I turn data and business questions into clear decisions.</h1>
+
+      <!-- Value proposition: 1-2 προτάσεις για το τι προσφέρεις.
+           ΠΡΟΣΩΡΙΝΟ κείμενο: άλλαξέ το ώστε να περιγράφει εσένα. -->
+      <p class="hero-text">
+        I combine business analysis with AI and data skills to understand problems,
+        gather requirements, and deliver insights that help teams act with confidence.
+      </p>
+
+      <!-- Τα δύο κουμπιά. Είναι απλά links (<a>) με στυλ κουμπιού.
+           "btn-primary" = το κύριο (γεμάτο χρώμα), "btn-secondary" = το δεύτερο (περίγραμμα). -->
+      <div class="hero-buttons">
+        <a href="projects.html" class="btn btn-primary">View my projects</a>
+        <a href="contact.html" class="btn btn-secondary">Contact me</a>
+      </div>
+    </section>
+
+    <!-- ----- SKILLS: 3 βασικές δεξιότητες -----
+         aria-labelledby: συνδέει την ενότητα με τον τίτλο της (για screen readers). -->
+    <section class="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">What I do</h2>
+
+      <!-- Το "skills-grid" βάζει τις κάρτες σε στήλες (δες το CSS). -->
+      <div class="skills-grid">
+
+        <!-- Κάρτα 1 -->
+        <article class="skill-card">
+          <h3>Business Analysis</h3>
+          <p>Gathering requirements, mapping processes, and translating stakeholder needs into clear specifications.</p>
+        </article>
+
+        <!-- Κάρτα 2 -->
+        <article class="skill-card">
+          <h3>Data Analysis</h3>
+          <p>Cleaning and exploring data with Excel and SQL, and building dashboards that tell a clear story.</p>
+        </article>
+
+        <!-- Κάρτα 3 -->
+        <article class="skill-card">
+          <h3>AI &amp; Automation</h3>
+          <p>Using Python and AI tools to automate tasks and find patterns that support better decisions.</p>
+        </article>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- ===== FOOTER: το κάτω μέρος, ίδιο σε όλες τις σελίδες ===== -->
