@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Σελίδα ενός άρθρου: "The one with the mirror".
+     Το κείμενο είναι αυτούσιο από το LinkedIn. Η δομή (head, header, footer) είναι ίδια με τις άλλες σελίδες. -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Σωστή εμφάνιση στο κινητό: χρησιμοποιεί το πραγματικό πλάτος της οθόνης. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The one with the mirror: an article by Ioannis Rempelos about the LinkedIn illness.">
+  <title>The one with the mirror | Ioannis Rempelos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Το άρθρο ανήκει στην ενότητα Articles, οπότε παίρνει το ίδιο χρώμα (page-articles). -->
+<body class="page-articles">
+
+  <!-- ===== HEADER: η μπάρα στην κορυφή, ίδια σε όλες τις σελίδες ===== -->
+  <header class="site-header">
+    <!-- Το όνομα λειτουργεί και σαν link προς την αρχική σελίδα. -->
+    <a href="index.html" class="logo">Ioannis Rempelos</a>
+
+    <!-- Μενού πλοήγησης. Το "Articles" είναι τονισμένο, γιατί το άρθρο ανήκει σε αυτή την ενότητα. -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">About me</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
+        <li><a href="humor.html">Humor</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη, με τον τίτλο του άρθρου ----- -->
+    <section class="page-hero">
+      <div class="hero-band" aria-hidden="true"></div>
+      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <!-- Στη θέση του αριθμού ενότητας, εδώ γράφουμε τι είδους σελίδα είναι. -->
+          <p class="page-hero-number">Article</p>
+          <h1>The one with the mirror</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- Το άρθρο -----
+         <article> = ένα αυτοτελές κείμενο. Η κλάση "article" (CSS, ενότητα 8)
+         περιορίζει το πλάτος των γραμμών ώστε να διαβάζεται άνετα. -->
+    <div class="container">
+      <article class="article">
+
+        <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->
+        <p class="article-back"><a href="articles.html">&larr; All articles</a></p>
+
+        <!-- Ο συγγραφέας και η ημερομηνία, όπως εμφανίζονται στο LinkedIn.
+             <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές. -->
+        <div class="article-author">
+          <p class="article-author-name">
+            <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">Ioannis Rempelos</a>
+          </p>
+          <p class="article-author-role">Business Analysis · IT Systems Training · Project Coordination | Public Sector Digital Transformation @ Netcompany | AI Adoption | MSc HRM</p>
+          <p class="article-date"><time datetime="2026-06-17">June 17, 2026</time></p>
+        </div>
+
+        <!-- Από εδώ ξεκινά το κείμενο του άρθρου, αυτούσιο. Κάθε <p> είναι μία παράγραφος. -->
+        <p>Starting over this silly piece of words, I had absolutely nothing to inspire me.</p>
+
+        <p>I don’t know, but summer may not be my season. Personally, the heat just drains me. My brain feels like it’s operating at 20% capacity, and trying to find a spark of creativity while staring at a boring cursor on my Dell screen feels like a losing battle. But let me get my thoughts together, because that’s exactly the start of today’s problem.</p>
+
+        <p>Most of the time, it’s super easy to recall something funny that happened, or witness something that makes me question the life choices that brought me here. Here, where I have to make fun of something in order to make it just a bit easier to swallow.</p>
+
+        <p>But you see, sometimes doomscrolling ignites the spark. It’s more like my brain fights my urge to become one with the couch.</p>
+
+        <p>And this week's spark is none other than the social media platform we are actually on right now.</p>
+
+        <p>LinkedIn is a very fun internet place to be, and for the sake of today’s episode, I’ll roast myself to death, so I will have the right to roast others non-stop. Beware!</p>
+
+        <p>Because, you see, I was a good student after all. I had my ups and downs like everyone else, but I did well, which landed me a spot in the accounting and finance department at the University of Macedonia. I put in the hours, passed the exams, and crossed the finish line.</p>
+
+        <p>Long story short, I graduated after six years.</p>
+
+        <p>And scrolling down my own LinkedIn profile right now, I see it. There I am. A smiley boy holding his degree and some flowers, standing under a caption so AI-generated and so hyper-LinkedIn-ous that it actually makes me sit back and think:</p>
+
+        <p>What had actually happened to me?</p>
+
+        <p>I’ll read it out loud for you, so we can all suffer together. My exact words were:</p>
+
+        <!-- <blockquote> = παράθεμα: κείμενο που "παραθέτουμε" από αλλού (εδώ, η παλιά λεζάντα). -->
+        <blockquote>
+          <p>"On May 29th, I proudly graduated from the University of Macedonia with a degree in Accounting and Finance. This achievement is just the start of a journey filled with endless opportunities and challenges. While my formal education concludes here, my commitment to learning and growth continues on. As I step into the professional world, I’m excited to apply my knowledge and continue expanding my skills. Here’s to new beginnings, lifelong learning, and the adventures ahead!"</p>
+        </blockquote>
+
+        <p>Jesus.</p>
+
+        <p>Read that again. Who wrote that? Because it definitely wasn't the guy currently sitting in shorts, running on a mild nicotine addiction and low REM sleep.</p>
+
+        <p>Look at the buzzwords. "Proudly graduated." "Endless opportunities." "Lifelong learning." I sounded like a corporate bot that had been programmed to look happy at a mandatory company event.</p>
+
+        <p>And that right there is what I call the LinkedIn illness. I was trying to present myself as something that I wasn't, attempting to prove that I was here to take over one of the Big-500 as a future CEO. This is an illness because it forces us into a virtual world where our statements drift dangerously far from reality.</p>
+
+        <p>Notice that I am strictly using the word "I" here. I don't use "we." I know everyone on this platform loves to pull the collective "we all need to do better" card to soften the blow, but today is purely about self-reflection. If you read my graduation caption and realize you do the exact same thing, well, go do your own critique, I am definitely not in the mood to babysit a grown up man/woman.</p>
+
+        <p>Because this happens non-stop on this platform, let's break down the actual symptoms of this pretenseand how we can start curing it.</p>
+
+        <!-- <h2> = υπότιτλος του άρθρου, <h3> = μικρότερος υπότιτλος για κάθε "σύμπτωμα". -->
+        <h2>The 3 core symptoms of the LinkedIn illness</h2>
+
+        <h3>1. The metamorphosis</h3>
+
+        <p>The first major symptom is the absolute refusal to let a simple task just be a simple task. People don't just complete a 20-minute mandatory video anymore; they "deepened their strategic understanding of global regulatory frameworks." They don't just buy a new pack of office supplies; they "optimized the tangible infrastructure of the workspace to foster cross-functional synergy." It creates a massive reality gap where everyone sounds like they are running NASA, when they are actually just clearing basic support tickets on a Wednesday afternoon.</p>
+
+        <!-- Η "θεραπεία" κάθε συμπτώματος: ήταν bullet στο LinkedIn, εδώ είναι λίστα σε πλαίσιο (article-cure). -->
+        <ul class="article-cure">
+          <li><strong>The raw truth protocol.</strong> We need a translation filter. If you did something simple, say it simply. If you passed a basic online test, don't write a 500-word acceptance speech thanking your third-grade teacher. Strip away the corporate adjectives. If your post cannot be explained to a regular person at a bar without them laughing in your face, it doesn't belong on the feed.</li>
+        </ul>
+
+        <h3>2. Weaponized humility</h3>
+
+        <p>Nobody just wins or achieves something anymore; they are always "humbled and honored" to announce that they beat out 500 other people for an award or a role. It’s a toxic format designed to mask pure arrogance with a thin layer of fake modesty. You see people posting about their massive promotions, starting the paragraph with "I hesitate to share this, but..." Yes, you do want to share it. You spent twenty minutes picking the right layout for the photo. Let’s stop pretending it’s a burden to brag.</p>
+
+        <ul class="article-cure">
+          <li><strong>The direct brag.</strong> If you achieved something great, just own it. Say, "I worked incredibly hard, I beat the competition, and I am proud of myself." Period. Stripping away the fake "humbled" shield forces corporate social media to be honest. True confidence doesn't need to hide behind the word "honored" to get engagement.</li>
+        </ul>
+
+        <h3>3. The toxic positivity</h3>
+
+        <p>The third symptom is the complete outlawing of negative emotions or real human struggles. On this platform, a layoff isn't a crisis; it’s "an exciting opportunity to pivot and embrace new horizons." Getting completely burned out by a toxic work environment is repackaged as "a powerful lesson in setting boundaries and building resilience." It forces everyone to wear an permanent, exhausting mask. If you have a bad day, a failed launch, or a project that completely tanked, you are expected to spin it into a motivational speech instead of just admitting: "This sucked, and I'm tired."</p>
+
+        <ul class="article-cure">
+          <li><strong>Reality check.</strong> We need to destigmatize the messy middle of a career. If a project fails, you don't owe anyone an inspirational takeaway. It’s okay to just say, "We tried this, it didn't work, we are going back to the drawing board." Stripping away the fuziness makes the platform a safe space for reality, rather than a corporate wonderland where bad things only happen so people can write a post about how they overcame them.</li>
+        </ul>
+
+        <p>I am proud to announce and super happy to share that we are finally reaching the conclusion of today's episode.</p>
+
+        <p>I can't wait for what the future holds, I’m ready to capture the moment, carpe diem, and I want to officially thank my local coffee brewery, my backspace key, as I’m writing and mostly erasing, because I honestly don’t like 9 out of 10 sentences I create and, of course, my couch for always being there for me.</p>
+
+        <p>Don’t get me wrong, though. It’s super awesome that you learned a new skill, took a seminar, or want to publicly thank your favorite colleague or beloved manager. I am genuinely happy for you, I'm proud of you, and I wish you even more achievements down the road.</p>
+
+        <p>But the problem is, we are drifting dangerously away from the whole point. Or maybe I am drifting, because the stage is mine today.</p>
+
+        <p>It would be way more real, and infinitely more accurate, if we just became our true versions. I’m not an entrepreneur. I’m not a "prospect" or someone to be looked up to, and I am definitely not a mentor. I’m just another chill guy who wants to achieve something in life—without all the fuzzy corporate noise.</p>
+
+        <p>That's it for today.</p>
+
+        <p>Go on.</p>
+
+        <p>Dismissed.</p>
+
+        <!-- Κουμπιά στο τέλος: πίσω στα άρθρα, ή στο LinkedIn (τα στυλ .btn είναι στην ενότητα 7 του CSS). -->
+        <div class="btn-group article-actions">
+          <a href="articles.html" class="btn btn-primary">&larr; All articles</a>
+          <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener" class="btn btn-secondary">Follow me on LinkedIn</a>
+        </div>
+
+      </article>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER: ίδιο σε όλες τις σελίδες ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Ioannis Rempelos</p>
+
+    <p class="footer-links">
+      <!-- Το email αφαιρέθηκε προσωρινά για λόγους ασφαλείας (spam).
+           Η επικοινωνία γίνεται μέσω LinkedIn. -->
+      <!-- Link προς το προφίλ LinkedIn.
+           target="_blank" = ανοίγει σε νέα καρτέλα, rel="noopener" = μέτρο ασφαλείας. -->
+      <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -687,6 +687,118 @@ main {
 }
 
 
+/* ----- 8. Σελίδα άρθρου (και κάρτες στη σελίδα Articles) -----
+   Κανόνας τυπογραφίας: γραμμές γύρω στους 65-70 χαρακτήρες διαβάζονται πιο άνετα.
+   Γι' αυτό το άρθρο έχει max-width σε "ch" (1ch = πλάτος ενός χαρακτήρα). */
+
+/* Ο τίτλος της κάρτας: ίδιο χρώμα με το κείμενο, χωρίς υπογράμμιση. */
+.card h3 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  color: var(--color-accent);
+}
+
+/* Απόσταση πάνω από το κουμπί "Read article" μέσα στην κάρτα. */
+.card .card-btn {
+  margin-top: 1rem;
+}
+
+/* Το ίδιο το άρθρο: στενή στήλη στη μέση, μεγαλύτερα γράμματα, άνετο διάστιχο. */
+.article {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+/* Κενό ανάμεσα στις παραγράφους. */
+.article p {
+  margin-bottom: 1.25rem;
+}
+
+/* Το link "← All articles" στην αρχή. */
+.article-back {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.article-back a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Το πλαίσιο συγγραφέα: γραμμή αριστερά στο χρώμα της σελίδας. */
+.article-author {
+  border-left: 4px solid var(--color-accent);
+  padding-left: 1rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.4;
+}
+
+.article .article-author p {
+  margin-bottom: 0.25rem;
+}
+
+.article-author-name a {
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.article-author-role,
+.article-date {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+/* Υπότιτλοι μέσα στο άρθρο. */
+.article h2 {
+  margin-top: 3rem;
+}
+
+.article h3 {
+  margin-top: 2.5rem;
+  font-size: 1.35rem;
+  color: var(--color-accent);
+}
+
+/* Παράθεμα (η παλιά λεζάντα): πλάγια γράμματα σε απαλό φόντο. */
+.article blockquote {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-bg-soft);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-small);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.article blockquote p {
+  margin-bottom: 0;
+}
+
+/* Η "θεραπεία" κάθε συμπτώματος: πλαίσιο με απαλό χρώμα της σελίδας.
+   color-mix ανακατεύει 8% χρώμα σελίδας με λευκό. list-style: none = χωρίς κουκκίδα. */
+.article-cure {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: color-mix(in srgb, var(--color-accent) 8%, white);
+  border-radius: var(--radius-small);
+}
+
+.article-cure strong {
+  color: var(--color-accent);
+}
+
+/* Τα κουμπιά στο τέλος του άρθρου. */
+.article-actions {
+  margin-top: 3rem;
+}
+
 /* ----- 9. Αρχική σελίδα: Skills ----- */
 /* Τίτλοι ενοτήτων (h2) και καρτών (h3): μεγέθη από τις μεταβλητές. */
 h2 {
