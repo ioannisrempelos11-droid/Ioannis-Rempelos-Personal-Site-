@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Λέει στον browser ότι αυτό είναι σύγχρονο HTML5 έγγραφο. -->
+
+<!-- lang="en": η γλώσσα της σελίδας είναι αγγλικά (βοηθά Google και screen readers). -->
+<html lang="en">
+
+<!-- Το <head> περιέχει πληροφορίες για τη σελίδα. Δεν φαίνεται στον επισκέπτη. -->
+<head>
+  <!-- Κωδικοποίηση χαρακτήρων: ώστε να εμφανίζονται σωστά όλα τα γράμματα. -->
+  <meta charset="UTF-8">
+
+  <!-- ΠΟΛΥ ΣΗΜΑΝΤΙΚΟ για το κινητό: λέει στο κινητό να χρησιμοποιεί το πραγματικό
+       πλάτος της οθόνης του, αντί να "μικραίνει" τη σελίδα σαν να ήταν υπολογιστής. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Σύντομη περιγραφή που μπορεί να δείξει το Google στα αποτελέσματα αναζήτησης. -->
+  <meta name="description" content="Portfolio of Ioannis Rempelos, aspiring AI and Business Analyst.">
+
+  <!-- Ο τίτλος που φαίνεται στην καρτέλα (tab) του browser. -->
+  <title>Ioannis Rempelos | AI &amp; Business Analyst</title>
+
+  <!-- Συνδέουμε το αρχείο CSS. Το link είναι "σχετικό" (χωρίς / μπροστά),
+       ώστε να δουλεύει και στον υπολογιστή σου και στο GitHub Pages. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Το <body> περιέχει ό,τι βλέπει ο επισκέπτης. -->
+<body>
+
+  <!-- ===== HEADER: η μπάρα στην κορυφή, ίδια σε όλες τις σελίδες ===== -->
+  <header class="site-header">
+    <!-- Το όνομα λειτουργεί και σαν link προς την αρχική σελίδα. -->
+    <a href="index.html" class="logo">Ioannis Rempelos</a>
+
+    <!-- <nav> = μενού πλοήγησης. Χρησιμοποιούμε λίστα (<ul>) γιατί είναι
+         μια λίστα από links. -->
+    <nav>
+      <ul class="nav-links">
+        <!-- class="active" + aria-current="page": δείχνει ποια σελίδα είναι ανοιχτή
+             (το πρώτο για το στυλ, το δεύτερο για screen readers). -->
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN: το κύριο περιεχόμενο της σελίδας ===== -->
+  <!-- Προσωρινό περιεχόμενο. Θα το γεμίσουμε στο Βήμα 3. -->
+  <main class="container">
+    <h1>Hello, I'm Ioannis.</h1>
+    <p>This page is under construction.</p>
+  </main>
+
+  <!-- ===== FOOTER: το κάτω μέρος, ίδιο σε όλες τις σελίδες ===== -->
+  <footer class="site-footer">
+    <!-- &copy; = το σύμβολο ©. -->
+    <p>&copy; 2026 Ioannis Rempelos</p>
+
+    <!-- Links σε εξωτερικά προφίλ. Το href="#" είναι προσωρινό:
+         θα βάλουμε τα πραγματικά σου links αργότερα.
+         target="_blank": ανοίγει σε νέα καρτέλα.
+         rel="noopener": μέτρο ασφαλείας για links που ανοίγουν σε νέα καρτέλα. -->
+    <p class="footer-links">
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* =====================================================================
+   style.css: το κοινό αρχείο στυλ για ΟΛΕΣ τις σελίδες του site.
+
+   Λογική "mobile-first": πρώτα γράφουμε το στυλ για το κινητό
+   (μικρή οθόνη). Στο τέλος, μέσα σε @media, προσθέτουμε αλλαγές
+   μόνο για μεγαλύτερες οθόνες (tablet / υπολογιστής).
+   ===================================================================== */
+
+
+/* ----- 1. Μεταβλητές (custom properties) -----
+   Ορίζουμε τα χρώματα μία φορά εδώ. Αν θέλεις να αλλάξεις χρώμα σε όλο
+   το site, το αλλάζεις μόνο σε αυτό το σημείο. */
+:root {
+  --color-primary: #1f4e79;   /* κύριο χρώμα: σκούρο μπλε (επαγγελματικό) */
+  --color-accent: #2e86c1;    /* δευτερεύον χρώμα: πιο ανοιχτό μπλε, για links */
+  --color-text: #222222;      /* χρώμα κειμένου: σχεδόν μαύρο, ξεκουράζει το μάτι */
+  --color-muted: #666666;     /* γκρι για λιγότερο σημαντικό κείμενο */
+  --color-bg: #ffffff;        /* φόντο σελίδας */
+  --color-bg-soft: #f4f6f8;   /* απαλό γκρι φόντο για header/footer */
+  --max-width: 1000px;        /* μέγιστο πλάτος περιεχομένου σε μεγάλες οθόνες */
+}
+
+
+/* ----- 2. Βασικό "reset" -----
+   Οι browsers βάζουν δικά τους περιθώρια. Τα μηδενίζουμε για να
+   έχουμε τον έλεγχο. */
+* {
+  box-sizing: border-box; /* το padding και το border μετράνε ΜΕΣΑ στο πλάτος, όχι επιπλέον */
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ----- 3. Γενικό στυλ σελίδας ----- */
+body {
+  /* Γραμματοσειρές συστήματος: φορτώνουν αμέσως και φαίνονται καλά
+     σε κάθε συσκευή (iPhone, Android, Windows, Mac). */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;          /* 1rem = 16px, το βασικό μέγεθος γραμμάτων */
+  line-height: 1.6;         /* απόσταση γραμμών: κάνει το κείμενο πιο ευανάγνωστο */
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  /* Flexbox σε στήλη + min-height: ώστε το footer να μένει στο κάτω μέρος
+     ακόμα κι αν η σελίδα έχει λίγο περιεχόμενο. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;        /* 100vh = όλο το ύψος της οθόνης */
+}
+
+/* Οι εικόνες δεν βγαίνουν ποτέ έξω από το πλαίσιό τους (σημαντικό στο κινητό). */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Στυλ για όλα τα links. */
+a {
+  color: var(--color-accent);
+}
+
+/* Ορατό περίγραμμα όταν κάποιος πλοηγείται με το πληκτρολόγιο (Tab). */
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Τίτλοι */
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+
+/* ----- 4. Container -----
+   Κρατάει το περιεχόμενο σε λογικό πλάτος και στο κέντρο. */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;           /* "auto" αριστερά/δεξιά = κεντράρισμα */
+  padding: 2rem 1rem;       /* 2rem πάνω/κάτω, 1rem αριστερά/δεξιά */
+}
+
+/* Το <main> "τεντώνει" για να γεμίσει τον χώρο και να σπρώξει το footer κάτω. */
+main {
+  flex: 1;
+}
+
+
+/* ----- 5. Header (μπάρα στην κορυφή) ----- */
+.site-header {
+  background-color: var(--color-bg-soft);
+  border-bottom: 1px solid #dde3e8;
+  padding: 1rem;
+
+  /* Στο κινητό: όνομα πάνω, μενού από κάτω, όλα στο κέντρο. */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;              /* απόσταση ανάμεσα στο όνομα και το μενού */
+}
+
+/* Το όνομα πάνω αριστερά. */
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  text-decoration: none;    /* χωρίς υπογράμμιση */
+}
+
+/* Η λίστα του μενού. */
+.nav-links {
+  list-style: none;         /* κρύβει τις κουκκίδες της λίστας */
+  display: flex;            /* τα links σε μία σειρά */
+  flex-wrap: wrap;          /* αν δεν χωράνε, πάνε στην επόμενη γραμμή */
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+/* Κάθε link του μενού. */
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.75rem;  /* μεγάλη περιοχή για να πατιέται εύκολα με το δάχτυλο */
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 4px;       /* στρογγυλεμένες γωνίες */
+}
+
+/* Όταν περνάει το ποντίκι από πάνω. */
+.nav-links a:hover {
+  background-color: #e3e9ef;
+}
+
+/* Η σελίδα που είναι ανοιχτή τώρα. */
+.nav-links a.active {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+
+/* ----- 6. Footer (κάτω μέρος) ----- */
+.site-footer {
+  background-color: var(--color-bg-soft);
+  border-top: 1px solid #dde3e8;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  margin-top: 0.5rem;
+}
+
+/* Απόσταση ανάμεσα στα links του footer. */
+.footer-links a {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+}
+
+
+/* =====================================================================
+   7. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
+   Ό,τι είναι μέσα εδώ ισχύει ΜΟΝΟ όταν η οθόνη έχει πλάτος 768px ή περισσότερο.
+   ===================================================================== */
+@media (min-width: 768px) {
+
+  /* Header: όνομα αριστερά, μενού δεξιά, σε μία γραμμή. */
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  /* Λίγο μεγαλύτερος κύριος τίτλος. */
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
+  .container {
+    padding: 3rem 2rem;
+  }
+}
