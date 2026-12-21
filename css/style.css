@@ -1,737 +1,680 @@
 /* =====================================================================
    style.css: το κοινό αρχείο στυλ για ΟΛΕΣ τις σελίδες του site.
 
-   Λογική "mobile-first": πρώτα γράφουμε το στυλ για το κινητό
-   (μικρή οθόνη). Στο τέλος, μέσα σε @media, προσθέτουμε αλλαγές
-   μόνο για μεγαλύτερες οθόνες (tablet / υπολογιστής).
+   Ύφος: "Spotify Wrapped". Κάθε σελίδα είναι μια ιστορία από μεγάλες
+   χρωματιστές κάρτες (.slide) πάνω σε σκούρο φόντο, με τεράστια γράμματα.
+
+   Λογική "mobile-first": πρώτα γράφουμε το στυλ για το κινητό.
+   Στο τέλος (ενότητα 11), μέσα σε @media, οι αλλαγές για μεγάλες οθόνες.
    ===================================================================== */
 
 
 /* ----- 1. Μεταβλητές (custom properties) -----
-   Εδώ ορίζουμε ΜΙΑ φορά όλα τα "υλικά" του σχεδίου: χρώματα, γραμματοσειρά,
-   μεγέθη, γωνίες και σκιές. Αν θέλεις να αλλάξεις κάτι σε όλο το site,
-   το αλλάζεις μόνο εδώ. */
+   Τα "υλικά" του σχεδίου. Αν αλλάξεις κάτι εδώ, αλλάζει σε όλο το site. */
 :root {
+  /* --- Βασικά χρώματα --- */
+  --ink: #14112b;           /* σχεδόν μαύρο μωβ: φόντο του site */
+  --paper: #ffffff;         /* λευκό: το "χαρτί" των άρθρων */
+  --soft: #b9b4d6;          /* αχνό λιλά: δευτερεύον κείμενο πάνω στο σκούρο */
 
-  /* --- Ουδέτερα χρώματα (βάση του site, ύφος Apple) --- */
-  --color-text: #18181b;      /* σχεδόν μαύρο: κύριο κείμενο */
-  --color-muted: #52525b;     /* σκούρο γκρι: δευτερεύον κείμενο */
-  --color-bg: #ffffff;        /* λευκό: κύριο φόντο */
-  --color-bg-soft: #f4f4f6;   /* πολύ απαλό γκρι: εναλλασσόμενες ενότητες, κάρτες */
-  --color-border: #e4e4e7;    /* ανοιχτό γκρι για λεπτές γραμμές */
-  --color-dark: #0b0b0f;      /* σχεδόν μαύρο: για το σκούρο footer (ύφος Gumroad) */
-
-  /* --- Παλέτα: ένα ζωντανό χρώμα για κάθε σελίδα (ύφος Spotify) ---
-     Όλα είναι αρκετά σκούρα ώστε λευκά γράμματα πάνω τους να διαβάζονται άνετα. */
-  --color-about: #6d28d9;       /* μωβ: About me */
-  --color-experience: #1d4ed8;  /* μπλε: Experience */
-  --color-education: #c2410c;   /* πορτοκαλί: Education */
-  --color-skills: #0f766e;      /* τιρκουάζ: Skills */
-  --color-articles: #be185d;    /* φούξια: Articles */
-  --color-humor: #15803d;       /* πράσινο: Humor */
-
-  /* Το χρώμα της τρέχουσας σελίδας. Προς το παρόν είναι παντού μωβ.
-     Στο Βήμα 3 κάθε σελίδα θα παίρνει το δικό της χρώμα από την παλέτα. */
-  --color-accent: var(--color-about);
-
-  /* Παλιά ονόματα που χρησιμοποιούνται ακόμα πιο κάτω στο αρχείο.
-     Τα κρατάμε, αλλά τώρα δείχνουν στα νέα χρώματα. */
-  --color-primary: var(--color-text);
-
-  /* --- Γραμματοσειρά ---
-     Γραμματοσειρές συστήματος: φορτώνουν αμέσως. Σε iPhone/Mac είναι η
-     γραμματοσειρά της Apple (San Francisco), σε Windows η Segoe UI. */
+  /* --- Γραμματοσειρά: του συστήματος, φορτώνει αμέσως --- */
   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* --- Μεγέθη γραμμάτων ---
-     clamp(ελάχιστο, προτιμώμενο, μέγιστο): το μέγεθος μεγαλώνει μαζί με την οθόνη,
-     αλλά ποτέ κάτω από το ελάχιστο ή πάνω από το μέγιστο.
-     "vw" = ποσοστό του πλάτους της οθόνης (1vw = 1%). */
-  --text-base: 1.0625rem;                            /* 17px: άνετο για ανάγνωση */
+     clamp(ελάχιστο, προτιμώμενο, μέγιστο): μεγαλώνουν μαζί με την οθόνη. 1vw = 1% του πλάτους. */
   --text-small: 0.9rem;
-  --text-h1: clamp(2.25rem, 1rem + 6vw, 4.5rem);     /* τεράστιος τίτλος (ύφος Gumroad) */
-  --text-h2: clamp(1.6rem, 1rem + 2.5vw, 2.5rem);
-  --text-h3: 1.2rem;
+  --text-base: 1.0625rem;
+  --text-lead: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  --text-h2: clamp(1.75rem, 1rem + 3.2vw, 3.25rem);
+  --text-h1: clamp(2rem, 0.5rem + 7.9vw, 6.5rem);
+  --text-number: clamp(5.5rem, 2rem + 16vw, 14rem);
 
-  /* --- Γωνίες (border-radius) --- */
-  --radius-small: 8px;        /* μικρά στοιχεία */
-  --radius: 18px;             /* κάρτες */
-  --radius-pill: 999px;       /* "χάπι": κουμπιά και tags (ύφος Apple) */
+  /* --- Γωνίες --- */
+  --radius: 28px;           /* μεγάλες κάρτες */
+  --radius-small: 16px;     /* μικρότερα κουτιά */
+  --radius-pill: 999px;     /* "χάπι": κουμπιά, μενού */
 
-  /* --- Σκιές --- */
-  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-lift: 0 12px 28px rgba(0, 0, 0, 0.12);    /* όταν μια κάρτα "σηκώνεται" */
-
-  /* --- Πλάτος περιεχομένου --- */
-  --max-width: 1080px;
+  /* --- Κενά και πλάτος --- */
+  --gap: 1rem;                                   /* κενό ανάμεσα στις κάρτες */
+  --pad: clamp(1.5rem, 0.75rem + 3.5vw, 4.5rem); /* εσωτερικό κενό μιας κάρτας */
+  --max-width: 1240px;
 }
 
 
-/* ----- 2. Βασικό "reset" -----
-   Οι browsers βάζουν δικά τους περιθώρια. Τα μηδενίζουμε για να
-   έχουμε τον έλεγχο. */
+/* ----- 2. Βασικό "reset" ----- */
 * {
-  box-sizing: border-box; /* το padding και το border μετράνε ΜΕΣΑ στο πλάτος, όχι επιπλέον */
+  box-sizing: border-box;   /* padding και border μετράνε ΜΕΣΑ στο πλάτος */
   margin: 0;
   padding: 0;
 }
 
 
-/* ----- 3. Γενικό στυλ σελίδας ----- */
-body {
-  /* Η γραμματοσειρά και το μέγεθος έρχονται από τις μεταβλητές πάνω. */
-  font-family: var(--font-main);
-  font-size: var(--text-base);
-  line-height: 1.6;         /* απόσταση γραμμών: κάνει το κείμενο πιο ευανάγνωστο */
-  /* Πιο "καθαρά" γράμματα σε Mac/iPhone. */
-  -webkit-font-smoothing: antialiased;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+/* ----- 3. Χρωματικοί συνδυασμοί ("tones") -----
+   Κάθε συνδυασμός ορίζει 5 χρώματα που ταιριάζουν και διαβάζονται καλά μαζί:
+     --bg    = το φόντο της κάρτας
+     --fg    = το κείμενο
+     --ac    = το έντονο χρώμα (κουμπιά, σχήματα, μεγάλα νούμερα)
+     --on-ac = το κείμενο ΠΑΝΩ στο έντονο χρώμα
+     --shape = οι κύκλοι του φόντου: πάντα προς την αντίθετη πλευρά από το κείμενο
+               (πιο σκούροι όπου το κείμενο είναι λευκό), ώστε να διαβάζεται από πάνω τους
+   Χρήση: <section class="slide tone-pink">. Για άλλο χρώμα αλλάζεις μόνο το όνομα. */
+.tone-indigo { --bg: #2b1a6b; --fg: #ffffff; --ac: #c6f432; --on-ac: #14112b; --shape: #3d2796; }
+.tone-blue   { --bg: #2d5bff; --fg: #ffffff; --ac: #ffd23f; --on-ac: #14112b; --shape: #1f45d6; }
+.tone-orange { --bg: #ff6b2c; --fg: #1a0b2e; --ac: #ffffff; --on-ac: #1a0b2e; --shape: #ff8e5c; }
+.tone-green  { --bg: #00b894; --fg: #0b2a22; --ac: #ffffff; --on-ac: #0b2a22; --shape: #36cfae; }
+.tone-pink   { --bg: #ff4fa3; --fg: #1a0b2e; --ac: #ffffff; --on-ac: #1a0b2e; --shape: #ff7fbd; }
+.tone-yellow { --bg: #ffd23f; --fg: #1a0b2e; --ac: #d6267a; --on-ac: #ffffff; --shape: #ffe27d; }
+.tone-violet { --bg: #6a3be0; --fg: #ffffff; --ac: #ffd23f; --on-ac: #14112b; --shape: #5527c4; }
+.tone-lime   { --bg: #c6f432; --fg: #2b1a6b; --ac: #2b1a6b; --on-ac: #ffffff; --shape: #dcfa80; }
 
-  /* Flexbox σε στήλη + min-height: ώστε το footer να μένει στο κάτω μέρος
-     ακόμα κι αν η σελίδα έχει λίγο περιεχόμενο. */
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;        /* 100vh = όλο το ύψος της οθόνης */
+/* Το χρώμα-υπογραφή κάθε σελίδας. Η κλάση είναι στο <body>, π.χ. <body class="page-education">.
+   --page      = πάνω στο σκούρο φόντο (μενού, γραμμή προόδου, footer)
+   --page-deep = πιο σκούρο, για links πάνω στο λευκό "χαρτί" των άρθρων */
+.page-about      { --page: #c6f432; --page-deep: #2b1a6b; }
+.page-experience { --page: #ffd23f; --page-deep: #1d43c9; }
+.page-education  { --page: #ff8a55; --page-deep: #b23c08; }
+.page-skills     { --page: #2ee6bf; --page-deep: #00705a; }
+.page-articles   { --page: #ff7dbb; --page-deep: #b8175f; }
+.page-humor      { --page: #ffd23f; --page-deep: #b8175f; }
+
+
+/* ----- 4. Γενικό στυλ σελίδας ----- */
+html {
+  /* Ομαλή κύλιση όταν πατάς ένα link που πάει πιο κάτω στην ίδια σελίδα. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;   /* αφήνει χώρο για το μενού που μένει στην κορυφή */
+
+  /* Το χεράκι στη θέση του βέλους. Το "13 4" είναι το σημείο που "πατάει": η άκρη του δαχτύλου.
+     Το "pointer" στο τέλος είναι η εναλλακτική: το χεράκι του υπολογιστή, αν δεν φορτώσει η εικόνα.
+     Η δεύτερη γραμμή δίνει πιο καθαρή εικόνα (2x) στις οθόνες Retina. */
+  cursor: url("../images/cursor-hand.png") 13 4, pointer;
+  cursor: image-set(url("../images/cursor-hand.png") 1x, url("../images/cursor-hand@2x.png") 2x) 13 4, pointer;
 }
 
-/* Οι εικόνες δεν βγαίνουν ποτέ έξω από το πλαίσιό τους (σημαντικό στο κινητό). */
+/* Πάνω σε ό,τι πατιέται, το χεράκι γίνεται πράσινο: έτσι ξέρεις πού μπορείς να κάνεις κλικ. */
+a,
+summary {
+  cursor: url("../images/cursor-hand-link.png") 13 4, pointer;
+  cursor: image-set(url("../images/cursor-hand-link.png") 1x, url("../images/cursor-hand-link@2x.png") 2x) 13 4, pointer;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  color: #ffffff;
+  background-color: var(--ink);
+
+  /* Στήλη με ελάχιστο ύψος μία οθόνη: το footer μένει πάντα κάτω. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Το κυρίως μέρος: οι κάρτες η μία κάτω από την άλλη, με σταθερό κενό. */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--max-width) + 2 * var(--gap));
+  margin: 0 auto;
+  padding: 0 var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
 img {
   max-width: 100%;
   height: auto;
 }
 
-/* Στυλ για όλα τα links. */
-a {
-  color: var(--color-accent);
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;    /* γράμματα πιο κοντά: πιο "αφίσα" */
+  text-wrap: balance;         /* μοιράζει τις λέξεις όμορφα στις γραμμές */
 }
 
-/* Ορατό περίγραμμα όταν κάποιος πλοηγείται με το πληκτρολόγιο (Tab). */
-a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-/* Κύριος τίτλος: πολύ μεγάλος και έντονος (ύφος Gumroad),
-   με τα γράμματα λίγο πιο κοντά μεταξύ τους (ύφος Apple). */
-h1 {
-  font-size: var(--text-h1);
-  font-weight: 800;          /* 800 = πολύ έντονα (bold είναι το 700) */
-  line-height: 1.05;
-  letter-spacing: -0.03em;   /* αρνητική τιμή = γράμματα πιο κοντά */
-  color: var(--color-text);
-  margin-bottom: 1rem;
-}
-
-
-/* ----- 4. Container -----
-   Κρατάει το περιεχόμενο σε λογικό πλάτος και στο κέντρο. */
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;           /* "auto" αριστερά/δεξιά = κεντράρισμα */
-  padding: 2rem 1rem;       /* 2rem πάνω/κάτω, 1rem αριστερά/δεξιά */
-}
-
-/* Το <main> "τεντώνει" για να γεμίσει τον χώρο και να σπρώξει το footer κάτω. */
-main {
-  flex: 1;
+/* Περίγραμμα όταν κάποιος πλοηγείται με το πληκτρολόγιο (Tab).
+   currentColor = το χρώμα του κειμένου, άρα φαίνεται πάνω σε κάθε φόντο. */
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 
-/* ----- 4β. Χρώμα κάθε σελίδας -----
-   Κάθε σελίδα έχει στο <body> μια κλάση, π.χ. <body class="page-education">.
-   Εδώ λέμε ποια χρώματα της παλέτας ανήκουν σε κάθε σελίδα:
-   --color-accent   = το κύριο χρώμα της σελίδας (ζώνη, links, μενού, γραφικό)
-   --color-accent-2 = ένα "γειτονικό" χρώμα, μόνο για να ζωντανέψει η διαβάθμιση */
-.page-about      { --color-accent: var(--color-about);      --color-accent-2: var(--color-articles); }
-.page-experience { --color-accent: var(--color-experience); --color-accent-2: var(--color-about); }
-.page-education  { --color-accent: var(--color-education);  --color-accent-2: var(--color-articles); }
-.page-skills     { --color-accent: var(--color-skills);     --color-accent-2: var(--color-experience); }
-.page-articles   { --color-accent: var(--color-articles);   --color-accent-2: var(--color-education); }
-.page-humor      { --color-accent: var(--color-humor);      --color-accent-2: var(--color-skills); }
-
-
-/* ----- 4γ. Page hero: λοξή χρωματιστή ζώνη + κάρτα με γραφικό -----
-   Δομή στο HTML:
-   <section class="page-hero">
-     <div class="hero-band"></div>     ← η λοξή χρωματιστή ζώνη (φόντο)
-     <div class="hero-guides"></div>   ← οι διακεκομμένες γραμμές στοίχισης
-     <div class="container hero-inner">
-       <div class="hero-text"> αριθμός + τίτλος </div>
-       <div class="dash"> η λευκή κάρτα με το γραφικό </div>
-     </div>
-   </section> */
-.page-hero {
-  /* "relative": τα στοιχεία με "absolute" μέσα του τοποθετούνται σε σχέση με αυτό. */
-  position: relative;
-  overflow: hidden;         /* ό,τι βγαίνει έξω από την ενότητα κρύβεται */
-
-  /* Το ύψος της λοξής άκρης: πόσο πιο ψηλά τελειώνει η ζώνη δεξιά απ' ό,τι αριστερά. */
-  --slant: 4rem;
-
-  /* Ο χώρος κάτω από τον τίτλο είναι πάντα λίγο μεγαλύτερος από τη λοξή άκρη.
-     Έτσι κανένας τίτλος, όσο μακρύς κι αν είναι, δεν "πέφτει" πάνω στο λευκό. */
-  padding-bottom: calc(var(--slant) + 1.5rem);
-}
-
-/* Η χρωματιστή ζώνη: απλώνεται πίσω από όλη την ενότητα. */
-.hero-band {
-  position: absolute;
-  inset: 0;                 /* inset: 0 = κολλάει σε όλες τις άκρες (πάνω, δεξιά, κάτω, αριστερά) */
-
-  /* Απλό χρώμα για πολύ παλιούς browsers. */
-  background-color: var(--color-accent);
-
-  /* "Mesh gradient": πολλές στρώσεις διαβάθμισης, η μία πάνω στην άλλη (ύφος Stripe).
-     1) πάνω δεξιά: το γειτονικό χρώμα, λίγο πιο ανοιχτό
-     2) δεξιά στη μέση: μια φωτεινή "λάμψη" (μακριά από τον τίτλο, για να διαβάζεται)
-     3) κάτω αριστερά: πιο σκούρο, πίσω από τον τίτλο
-     4) η βάση: από σκούρο προς το κύριο χρώμα */
-  background-image:
-    radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--color-accent-2) 85%, #ffffff) 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 55%, color-mix(in srgb, var(--color-accent) 55%, #ffffff) 0%, transparent 45%),
-    radial-gradient(ellipse at 5% 100%, color-mix(in srgb, var(--color-accent) 55%, #000000) 0%, transparent 60%),
-    linear-gradient(160deg, color-mix(in srgb, var(--color-accent) 80%, #000000) 0%, var(--color-accent) 60%);
-
-  /* clip-path "κόβει" τη ζώνη σε σχήμα. Τα 4 σημεία είναι οι γωνίες (x y):
-     πάνω-αριστερά, πάνω-δεξιά, δεξιά "--slant" πιο ψηλά από το τέλος, κάτω-αριστερά.
-     Έτσι η κάτω άκρη γίνεται λοξή: ψηλότερα δεξιά, χαμηλότερα αριστερά (εκεί είναι ο τίτλος). */
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
-}
-
-/* Οι διακεκομμένες κάθετες γραμμές στοίχισης (το "OCD" άγγιγμα). */
-.hero-guides {
-  position: absolute;
-  inset: 0;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1rem;
-  display: flex;
-  justify-content: space-between;  /* 5 γραμμές σε ίσες αποστάσεις */
-  pointer-events: none;            /* δεν "πιάνουν" τα κλικ του ποντικιού */
-}
-
-.hero-guides i {
-  border-left: 1px dashed rgba(24, 24, 27, 0.1);
-}
-
-/* Το περιεχόμενο της ζώνης (πάνω από τη ζώνη και τις γραμμές). */
-.page-hero .hero-inner {
-  position: relative;       /* ώστε να εμφανίζεται ΠΑΝΩ από τα absolute στοιχεία */
-  display: grid;
-  gap: 2rem;
-  padding-top: 3rem;
-  padding-bottom: 0;
-}
-
-.hero-text {
-  color: #ffffff;
-}
-
-/* Ο τίτλος μέσα στη ζώνη: λευκός, με πολύ απαλή σκιά για καλύτερη ανάγνωση. */
-.page-hero h1 {
-  color: #ffffff;
-  margin-bottom: 0;
-  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.12);
-}
-
-/* Ο μικρός αριθμός ενότητας (π.χ. "03"): σε ένα διάφανο "χάπι" με περίγραμμα. */
-.page-hero-number {
-  display: inline-block;
-  font-size: var(--text-small);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 0.15rem 0.75rem;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-
-/* ----- 4δ. Η λευκή κάρτα-"dashboard" με το γραφικό ----- */
-.dash {
-  justify-self: center;     /* στο κέντρο της στήλης της */
-  width: min(100%, 360px);  /* 360px, αλλά ποτέ πιο φαρδιά από την οθόνη */
-  background-color: var(--color-bg);
-  border-radius: 16px;
-  /* Αρνητικό κάτω περιθώριο: η κάρτα "κρέμεται" κάτω από τη λοξή άκρη της ζώνης. */
-  margin-bottom: calc(-1 * var(--slant));
-  /* Δύο σκιές μαζί: μία μεγάλη και απαλή, μία μικρότερη και πιο κοντά. */
-  box-shadow:
-    0 30px 60px -20px rgba(17, 24, 39, 0.35),
-    0 12px 24px -12px rgba(17, 24, 39, 0.2);
-  transition: transform 0.4s ease;
-}
-
-/* Όταν περνάει το ποντίκι πάνω από τη ζώνη, η κάρτα ανεβαίνει λίγο. */
-.page-hero:hover .dash {
-  transform: translateY(-6px);
-}
-
-/* Η μπάρα στην κορυφή της κάρτας: τελίτσες, τίτλος και ετικέτα κατάστασης. */
-.dash-head {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid #f0f0f3;
-  font-size: 0.78rem;
-}
-
-/* Οι τρεις γκρι τελίτσες, σαν παράθυρο εφαρμογής. */
-.dash-dots {
-  display: flex;
-  gap: 4px;
-}
-
-.dash-dots b {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-border);
-}
-
-.dash-title {
-  font-weight: 600;
-  color: #3f3f46;
-}
-
-/* Η ετικέτα δεξιά (π.χ. "Sorted"): χρώμα σελίδας σε πολύ απαλό φόντο. */
-.dash-status {
-  margin-left: auto;        /* "auto" αριστερά = σπρώχνεται τέρμα δεξιά */
-  font-weight: 600;
-  color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--color-accent) 10%, #ffffff);
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-pill);
-}
-
-.dash-body {
-  padding: 1.2rem;
-  display: flex;
-  justify-content: center;
-}
-
-
-/* ----- 4ε. Γραφικά "από το χάος στην τάξη" (κοινή συμπεριφορά) -----
-   Κάθε γραφικό είναι ένα <div class="gfx"> με πολλά <span> μέσα (τελίτσες, μπάρες...).
-   Κάθε <span> έχει στο HTML δικές του τιμές "χάους":
-     --x, --y = πόσο μετακινείται,  --r = πόσο γέρνει,  --sx = πόσο "μαζεύει" (πλάτος)
-     --i      = ο αύξων αριθμός του (για να κινούνται το ένα μετά το άλλο)
-   Η κανονική του θέση είναι η "τάξη". Το "χάος" είναι οι παραπάνω τιμές. */
-.gfx {
-  padding: 14px;
-  border-radius: 10px;
-  /* Πλέγμα "χαρτιού μιλιμετρέ" πίσω από το γραφικό, στο χρώμα της σελίδας (7%). */
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
-.gfx > span {
-  display: block;
-  /* Η επιστροφή στην τάξη: ομαλή, με ένα μικρό "τίναγμα" στο τέλος (cubic-bezier). */
-  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15);
-  /* Κάθε κομμάτι ξεκινάει λίγο μετά το προηγούμενο (18ms επί τον αριθμό του). */
-  transition-delay: calc(var(--i) * 18ms);
-  /* Όταν ανοίγει η σελίδα: η κίνηση "settle" (από το χάος στην τάξη), μία φορά. */
-  animation: settle 1.4s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards;
-  animation-delay: calc(0.2s + var(--i) * 25ms);
-}
-
-/* Η κίνηση: ξεκινάει από τις τιμές "χάους" και καταλήγει στην κανονική θέση.
-   Το "backwards" παραπάνω κρατάει κάθε κομμάτι στο χάος μέχρι να έρθει η σειρά του. */
-@keyframes settle {
-  from {
-    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
-    opacity: 0.3;
-  }
-}
-
-/* Ποντίκι πάνω στη ζώνη → όλα πάνε στο χάος. Φεύγει το ποντίκι → γυρίζουν στην τάξη. */
-.page-hero:hover .gfx > span {
-  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
-  transition-delay: 0s;
-}
-
-/* Όσοι έχουν ζητήσει λιγότερη κίνηση: βλέπουν μόνο την τελική "τάξη", χωρίς κινήσεις. */
-@media (prefers-reduced-motion: reduce) {
-  .gfx > span,
-  .dash {
-    animation: none;
-    transition: none;
-  }
-
-  .page-hero:hover .gfx > span,
-  .page-hero:hover .dash {
-    transform: none;
-  }
-}
-
-
-/* ----- 4στ. Η φωτογραφία στη ζώνη του About me -----
-   Χρήση: <img class="hero-photo"> στη θέση της κάρτας .dash, μέσα στο .hero-inner. */
-.hero-photo {
-  justify-self: center;     /* στο κέντρο της στήλης της */
-  width: 220px;
-  /* Σταθερό σχήμα 4:5. object-fit: cover = γεμίζει το σχήμα χωρίς να παραμορφώνεται,
-     και object-position: top = ό,τι περισσεύει κόβεται από κάτω, ποτέ από το κεφάλι. */
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: top;
-  /* Λευκή κορνίζα με στρογγυλές γωνίες. */
-  border: 8px solid var(--color-bg);
-  border-radius: var(--radius);
-  /* Αρνητικό κάτω περιθώριο: η φωτογραφία "κρέμεται" κάτω από τη λοξή άκρη της ζώνης. */
-  margin-bottom: calc(-1 * var(--slant));
-  /* Μικρή σκιά, ώστε να χωράει πριν από το τέλος της ζώνης (το overflow: hidden κόβει ό,τι περισσεύει). */
-  box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.45);
-  transition: transform 0.4s ease;
-}
-
-/* Όταν περνάει το ποντίκι πάνω από τη ζώνη, η φωτογραφία ανεβαίνει λίγο. */
-.page-hero:hover .hero-photo {
-  transform: translateY(-6px);
-}
-
-/* Χωρίς κίνηση, για όσους έχουν ζητήσει λιγότερη κίνηση. */
-@media (prefers-reduced-motion: reduce) {
-  .hero-photo {
-    transition: none;
-  }
-
-  .page-hero:hover .hero-photo {
-    transform: none;
-  }
-}
-
-
-/* ----- 5. Header και μενού (ύφος Apple: λεπτό, διακριτικό, σταθερό) ----- */
+/* ----- 5. Header, μενού και γραμμή προόδου ----- */
 .site-header {
-  /* "sticky" + top: 0 = όταν κάνεις scroll, το μενού "κολλάει" στην κορυφή. */
-  position: sticky;
+  position: sticky;           /* μένει στην κορυφή όταν κάνεις scroll */
   top: 0;
-  z-index: 10;              /* μένει ΠΑΝΩ από το υπόλοιπο περιεχόμενο */
-
-  /* Ημιδιάφανο λευκό φόντο (το 0.8 σημαίνει 80% αδιαφάνεια)... */
-  background-color: rgba(255, 255, 255, 0.8);
-  /* ...και θόλωμα ό,τι περνάει από κάτω, σαν "θαμπό γυαλί".
-     Η γραμμή με -webkit- χρειάζεται για τον Safari. */
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--color-border);
+  z-index: 10;
+  background-color: var(--ink);
 
   /* Στο κινητό: όνομα πάνω, μενού από κάτω. */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.6rem 0 0.25rem;
+  gap: 0.4rem;
+  padding: 0.7rem 0.75rem 0.75rem;
 }
 
-/* Το όνομα: μικρό και κομψό, όχι "φωνακλάδικο". */
+/* Η γραμμή προόδου κάτω από το μενού, όπως στις "ιστορίες": γεμίζει καθώς κατεβαίνεις.
+   Η κίνησή της ορίζεται στην ενότητα 10. Χωρίς αυτήν έχει πλάτος 0 και δεν φαίνεται. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;            /* κολλάει κάτω, από άκρη σε άκρη */
+  height: 4px;
+  background-color: var(--page);
+  transform-origin: left;     /* μεγαλώνει από αριστερά προς τα δεξιά */
+  scale: 0 1;
+}
+
 .logo {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--color-text);
-  text-decoration: none;    /* χωρίς υπογράμμιση */
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
 }
 
-/* Το <nav> πιάνει όλο το πλάτος, ώστε το μενού να μπορεί να κυλήσει στο κινητό. */
 .site-header nav {
   width: 100%;
 }
 
-/* Η λίστα του μενού.
-   Στο κινητό: πλέγμα (grid) με 3 στήλες, άρα 2 σειρές των 3 links.
-   Έτσι και τα 6 links φαίνονται πάντα, χωρίς να κρύβεται κανένα. */
+/* Στο κινητό: 3 στήλες, δηλαδή 2 σειρές των 3. Έτσι φαίνονται πάντα και τα 6 links. */
 .nav-links {
-  list-style: none;         /* κρύβει τις κουκκίδες της λίστας */
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* 3 ίσες στήλες */
-  padding: 0 0.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
 }
 
-/* Κάθε link του μενού. */
 .nav-links a {
   display: block;
-  text-align: center;
-  white-space: nowrap;      /* το "About me" δεν σπάει σε δύο γραμμές */
-  padding: 0.6rem 0.75rem;  /* αρκετά μεγάλη περιοχή για το δάχτυλο */
-  font-size: var(--text-small);
-  color: var(--color-muted);
-  text-decoration: none;
-  /* Μικρή, ομαλή αλλαγή χρώματος στο hover (0.2 δευτερόλεπτα). */
-  transition: color 0.2s ease;
-}
-
-/* Όταν περνάει το ποντίκι από πάνω: πιο σκούρο κείμενο. */
-.nav-links a:hover {
-  color: var(--color-text);
-}
-
-/* Η σελίδα που είναι ανοιχτή τώρα: σκούρο, έντονο κείμενο
-   και μια λεπτή γραμμή από κάτω στο χρώμα της σελίδας. */
-.nav-links a.active {
-  color: var(--color-text);
-  font-weight: 600;
-  /* box-shadow "inset" = σκιά ΜΕΣΑ στο στοιχείο. Εδώ τη χρησιμοποιούμε
-     για να ζωγραφίσουμε μια γραμμή 2px στο κάτω μέρος. */
-  box-shadow: inset 0 -2px 0 var(--color-accent);
-}
-
-
-/* ----- 6. Footer: σκούρο, για δυνατή αντίθεση στο τέλος (ύφος Gumroad) ----- */
-.site-footer {
-  background-color: var(--color-dark);   /* σχεδόν μαύρο */
-  color: #a1a1aa;           /* ανοιχτό γκρι: διαβάζεται άνετα πάνω στο μαύρο */
-  /* Χοντρή γραμμή στην κορυφή, στο χρώμα της σελίδας: "δένει" το footer με τη σελίδα. */
-  border-top: 4px solid var(--color-accent);
-  padding: 2.5rem 1rem;
-  font-size: var(--text-small);
-
-  /* Στο κινητό: όλα το ένα κάτω από το άλλο, στο κέντρο. */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  text-align: center;
-}
-
-/* Τα links επικοινωνίας: δίπλα-δίπλα, και αν δεν χωράνε πάνε στην επόμενη γραμμή. */
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-/* Κάθε link είναι ένα διάφανο "χάπι" με λεπτό λευκό περίγραμμα. */
-.footer-links a {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;   /* αρκετά μεγάλο για το δάχτυλο */
-  color: #ffffff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);   /* λευκό στο 30% */
+  padding: 0.5rem 0.25rem;
   border-radius: var(--radius-pill);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-/* Στο hover: το "χάπι" γεμίζει λευκό και τα γράμματα γίνονται σκούρα. */
-.footer-links a:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: var(--color-dark);
+.nav-links a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Το περίγραμμα για πληκτρολόγιο (Tab) πρέπει να φαίνεται και πάνω στο μαύρο. */
-.footer-links a:focus-visible {
-  outline-color: #ffffff;
+/* Η σελίδα που είναι ανοιχτή: γεμάτο "χάπι" στο χρώμα της. */
+.nav-links a.active {
+  color: var(--ink);
+  background-color: var(--page);
 }
 
 
-/* ----- 7. Δομικά στοιχεία: κουμπιά, κάρτες, highlight boxes -----
-   Γενικές κλάσεις που θα χρησιμοποιούμε σε όλες τις σελίδες. */
+/* ----- 6. Οι κάρτες-ιστορίες (.slide) -----
+   Χρήση: <section class="slide tone-blue"> ... </section> */
+.slide {
+  position: relative;         /* τα σχήματα τοποθετούνται σε σχέση με την κάρτα */
+  overflow: clip;             /* ό,τι βγαίνει έξω από την κάρτα κόβεται */
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* --- 6α. Τα σχήματα του φόντου ---
+   Χρήση: <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+   Τρεις κύκλοι: μεγάλοι δακτύλιοι πάνω δεξιά, ένας κάτω αριστερά, ένας μικρός. */
+.shapes i {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--shape);
+  pointer-events: none;       /* δεν "πιάνουν" τα κλικ */
+}
+
+.shapes i:nth-child(1) {
+  width: clamp(16rem, 48vw, 40rem);
+  aspect-ratio: 1;
+  right: clamp(-13rem, -14vw, -5rem);
+  top: clamp(-15rem, -16vw, -6rem);
+  /* Δακτύλιοι σαν δίσκος βινυλίου. Κάθε γραμμή: χρώμα από - ως (% της ακτίνας).
+     Το μισό τοις εκατό ανάμεσά τους κάνει την άκρη απαλή, όχι "σκαλωτή". */
+  background: radial-gradient(circle closest-side,
+    var(--shape) 0 18%,
+    transparent 18.5% 30%,
+    var(--shape) 30.5% 48%,
+    transparent 48.5% 60%,
+    var(--shape) 60.5% 78%,
+    transparent 78.5% 88%,
+    var(--shape) 88.5%);
+}
+
+.shapes i:nth-child(2) {
+  width: clamp(8rem, 24vw, 19rem);
+  aspect-ratio: 1;
+  left: clamp(-7rem, -8vw, -3rem);
+  bottom: clamp(-9rem, -10vw, -4rem);
+}
+
+.shapes i:nth-child(3) {
+  width: clamp(3rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  right: 12%;
+  bottom: 9%;
+}
+
+/* Το κείμενο μένει πάντα ΠΑΝΩ από τα σχήματα. */
+.slide > :not(.shapes) {
+  position: relative;
+}
+
+/* --- 6β. Η πρώτη κάρτα κάθε σελίδας, με τον τίτλο --- */
+.page-hero {
+  min-height: 58vh;           /* πάνω από τη μισή οθόνη */
+  display: flex;
+  align-items: flex-end;      /* ο τίτλος κάτω, όπως σε αφίσα */
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+/* Ο τεράστιος αριθμός ενότητας (π.χ. "03"). */
+.page-hero-number {
+  font-size: var(--text-number);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--ac);
+  margin-bottom: 1.25rem;
+}
+
+/* Στα άρθρα, στη θέση του αριθμού, μια μικρή ετικέτα (π.χ. "Article"). */
+.kicker {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ac);
+  color: var(--on-ac);
+  font-size: var(--text-small);
+  font-weight: 800;
+}
+
+/* Οι τίτλοι των άρθρων είναι μεγάλοι σε μήκος, άρα λίγο μικρότερα γράμματα. */
+.hero-article h1 {
+  font-size: clamp(2.1rem, 1rem + 4.8vw, 4.75rem);
+  max-width: 18ch;
+}
+
+/* --- 6γ. Κείμενο μέσα στις κάρτες --- */
+/* Μεγάλο, έντονο κείμενο: μία ιδέα ανά κάρτα. */
+.slide-text {
+  max-width: 34ch;
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Μεσαίο κείμενο. */
+.lead {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Κενό ανάμεσα σε διαδοχικά κείμενα της ίδιας κάρτας. */
+.slide-text + .lead,
+h1 + .lead {
+  margin-top: 1.5rem;
+}
+
+/* <mark> = "υπογραμμισμένο με μαρκαδόρο". Τονίζει τις λέξεις-κλειδιά. */
+mark {
+  padding: 0 0.2em;
+  border-radius: 0.25em;
+  background-color: var(--ac);
+  color: var(--on-ac);
+  /* Όταν η φράση σπάει σε δύο γραμμές, κάθε κομμάτι έχει δικές του στρογγυλές γωνίες. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Οι σελίδες που περιμένουν περιεχόμενο. */
+.coming-soon {
+  font-size: var(--text-h2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
 
 
-/* --- 7α. Κουμπιά σε σχήμα "χαπιού" (ύφος Apple) ---
-   Χρήση στο HTML: <a href="..." class="btn btn-primary">Κείμενο</a> */
+/* ----- 7. Δομικά στοιχεία: κουμπιά, κάρτες, νούμερα ----- */
+
+/* --- 7α. Κουμπιά --- */
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.6rem;   /* μεγάλο κουμπί: εύκολο να πατηθεί στο κινητό */
+  padding: 0.9rem 1.75rem;
+  border: 3px solid var(--ac);
   border-radius: var(--radius-pill);
-  font-size: var(--text-base);
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 800;
+  line-height: 1.3;
   text-align: center;
-  border: 2px solid var(--color-accent);
-  /* Ομαλή αλλαγή χρώματος και θέσης στο hover. */
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Το κουμπί ανεβαίνει ελάχιστα όταν περνάει το ποντίκι. */
-.btn:hover {
-  transform: translateY(-2px);   /* translateY = μετακίνηση πάνω/κάτω */
-}
+/* Το κουμπί "φουσκώνει" λίγο στο hover και "πατιέται" στο κλικ. */
+.btn:hover  { transform: scale(1.05); }
+.btn:active { transform: scale(0.97); }
 
-/* Κύριο κουμπί: γεμάτο με το χρώμα της σελίδας, λευκά γράμματα. */
+/* Κύριο κουμπί: γεμάτο. */
 .btn-primary {
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--ac);
+  color: var(--on-ac);
 }
 
-/* Στο hover σκουραίνει: ανακατεύουμε το χρώμα με 20% μαύρο. */
-.btn-primary:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 80%, #000000);
-  border-color: color-mix(in srgb, var(--color-accent) 80%, #000000);
-}
-
-/* Δευτερεύον κουμπί: μόνο περίγραμμα, λιγότερο "φωνακλάδικο". */
+/* Δευτερεύον κουμπί: μόνο περίγραμμα, στο χρώμα του κειμένου. */
 .btn-secondary {
-  background-color: transparent;
-  color: var(--color-accent);
+  border-color: currentColor;
+  color: var(--fg);
 }
 
-/* Στο hover γεμίζει με ένα πολύ απαλό χρώμα της σελίδας (10%). */
 .btn-secondary:hover {
-  background-color: color-mix(in srgb, var(--color-accent) 10%, #ffffff);
+  background-color: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 
-/* Ομάδα κουμπιών: στο κινητό το ένα κάτω από το άλλο, σε όλο το πλάτος. */
+/* Ομάδα κουμπιών: στο κινητό το ένα κάτω από το άλλο. */
 .btn-group {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  margin-top: 2.5rem;
 }
 
-
-/* --- 7β. Κάρτες που "σηκώνονται" (ύφος Spotify) ---
-   Χρήση: <article class="card"> ... </article>
-   Πολλές κάρτες μαζί: μέσα σε <div class="card-grid"> ... </div> */
+/* --- 7β. Κάρτες (π.χ. άρθρα) ---
+   Χρήση: <article class="card slide tone-pink">. Πολλές μαζί: μέσα σε <div class="card-grid">. */
 .card {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* Στο hover: η κάρτα ανεβαίνει 4px και η σκιά μεγαλώνει. */
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-}
-
-/* Λεπτή χρωματιστή γραμμή στην κορυφή της κάρτας (προαιρετικό).
-   Χρήση: <article class="card card-accent"> */
-.card-accent {
-  border-top: 4px solid var(--color-accent);
-}
-
-/* Μικρό κείμενο πάνω από τον τίτλο της κάρτας, π.χ. ημερομηνίες.
-   Γράφουμε ".card .card-label" (και όχι σκέτο ".card-label") ώστε ο κανόνας να είναι
-   πιο "δυνατός" από το ".card p" πιο κάτω, που κάνει τα κείμενα γκρι.
-   Στο CSS αυτό λέγεται specificity: ο πιο συγκεκριμένος κανόνας κερδίζει. */
-.card .card-label {
-  font-size: var(--text-small);
-  font-weight: 600;
-  color: var(--color-accent);
-  margin-bottom: 0.25rem;
-}
-
-/* Το κείμενο της κάρτας σε γκρι. */
-.card p {
-  color: var(--color-muted);
-}
-
-/* Πλέγμα καρτών: στο κινητό 1 στήλη. */
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-
-/* --- 7γ. Highlight boxes για νούμερα (ύφος Gumroad) ---
-   Χρήση:
-   <div class="stat-grid">
-     <div class="stat"><span class="stat-number">4.95/5</span><span class="stat-label">...</span></div>
-   </div> */
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);  /* στο κινητό: 2 στήλες */
-  gap: 1rem;
-}
-
-/* Επίπεδο χρωματιστό μπλοκ με καθαρά όρια, χωρίς σκιές. */
-.stat {
-  background-color: var(--color-accent);
-  color: #ffffff;
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  /* Flexbox σε στήλη: το νούμερο πάνω, η λεζάντα κάτω. */
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Το μεγάλο νούμερο. */
-.stat-number {
-  font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+.card:hover {
+  transform: translateY(-8px);
 }
 
-/* Η λεζάντα κάτω από το νούμερο. */
-.stat-label {
+.card-label {
   font-size: var(--text-small);
-  opacity: 0.9;              /* ελάχιστα πιο αχνό από το νούμερο */
+  font-weight: 800;
+  margin-bottom: 0.5rem;
 }
 
-/* Εναλλακτική εκδοχή: λευκό φόντο με μαύρο χοντρό περίγραμμα.
-   Χρήση: <div class="stat stat-outline"> */
-.stat-outline {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  border: 2px solid var(--color-text);
+.card h3 {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
 }
 
-.stat-outline .stat-number {
-  color: var(--color-accent);
-}
-
-
-/* --- 7δ. Λιγότερες κινήσεις για όσους το έχουν ζητήσει ---
-   Αν ο επισκέπτης έχει ρυθμίσει τη συσκευή του για "λιγότερη κίνηση",
-   κλείνουμε τις κινήσεις του hover (τα χρώματα αλλάζουν κανονικά). */
-@media (prefers-reduced-motion: reduce) {
-  .btn,
-  .card {
-    transition: none;
-  }
-
-  .btn:hover,
-  .card:hover {
-    transform: none;
-  }
-}
-
-
-/* ----- 8. Σελίδα άρθρου (και κάρτες στη σελίδα Articles) -----
-   Κανόνας τυπογραφίας: γραμμές γύρω στους 65-70 χαρακτήρες διαβάζονται πιο άνετα.
-   Γι' αυτό το άρθρο έχει max-width σε "ch" (1ch = πλάτος ενός χαρακτήρα). */
-
-/* Ο τίτλος της κάρτας: ίδιο χρώμα με το κείμενο, χωρίς υπογράμμιση. */
 .card h3 a {
-  color: var(--color-text);
+  color: inherit;             /* ίδιο χρώμα με την κάρτα, όχι μπλε */
   text-decoration: none;
 }
 
 .card h3 a:hover {
-  color: var(--color-accent);
+  text-decoration: underline;
 }
 
-/* Απόσταση πάνω από το κουμπί "Read article" μέσα στην κάρτα. */
+.card p {
+  font-weight: 600;
+}
+
+/* margin-top: auto = το κουμπί πάει πάντα στο κάτω μέρος, ώστε να ευθυγραμμίζονται. */
 .card .card-btn {
+  margin-top: auto;
+}
+
+.card p:has(+ .card-btn) {
+  margin-bottom: 1.5rem;
+}
+
+/* Η εικόνα της κάρτας: σταθερό σχήμα 16:9, χωρίς παραμόρφωση. */
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  margin-bottom: 1.25rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+/* --- 7γ. Μεγάλα νούμερα ---
+   Χρήση: <div class="stat-grid"><div class="stat">
+            <span class="stat-number">4.95/5</span><span class="stat-label">...</span></div></div> */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-number {
+  font-size: clamp(3.5rem, 2rem + 8vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ac);
+}
+
+.stat-label {
+  font-weight: 700;
+}
+
+/* --- 7δ. "Tags": μικρά χάπια για δεξιότητες και γλώσσες --- */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tags li {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ac);
+  color: var(--on-ac);
+  font-weight: 700;
+}
+
+
+/* ----- 8. Σελίδες με ειδικό περιεχόμενο ----- */
+
+/* --- 8α. About me: φωτογραφία --- */
+.hero-home .hero-inner {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-photo {
+  justify-self: center;
+  width: min(70%, 260px);
+  /* Σχήμα 4:5. object-position: top = ό,τι περισσεύει κόβεται από κάτω, ποτέ από το κεφάλι. */
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 8px solid var(--ac);
+  border-radius: var(--radius);
+  rotate: 3deg;               /* ελαφρώς στραβά, σαν αυτοκόλλητο */
+  transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-home:hover .hero-photo {
+  rotate: 0deg;               /* ισιώνει όταν περνάει το ποντίκι */
+}
+
+/* --- 8β. Articles: οι δύο ενότητες (Articles, Publications) --- */
+.list-section > h2 {
+  padding: 2.5rem 0.5rem 1.5rem;
+}
+
+/* --- 8γ. Education: τα πτυχία --- */
+.degree h2 {
+  max-width: 16ch;
+  margin-bottom: 1rem;
+}
+
+.degree .card-label {
+  font-size: 1rem;
+}
+
+/* Τα στοιχεία (πόλη, βαθμός, διπλωματική): μικρή ετικέτα, μεγάλη τιμή. */
+.degree-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.degree-facts dt {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.degree-facts dd {
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Η λίστα μαθημάτων που ανοιγοκλείνει (<details>). */
+.modules {
   margin-top: 1rem;
 }
 
-/* Οι ενότητες "Articles" και "Publications" στη σελίδα Articles.
-   ".list-section + .list-section" = μια ενότητα που έρχεται αμέσως μετά από άλλη:
-   έτσι η γραμμή και το κενό μπαίνουν μόνο ανάμεσά τους, όχι πάνω από την πρώτη. */
-.list-section + .list-section {
-  margin-top: 3rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--color-border);
+/* Η γραμμή που πατάς: σαν μεγάλο γεμάτο κουμπί, με βελάκι δεξιά. */
+.modules summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--ac);
+  color: var(--on-ac);
+  font-size: 1.15rem;
+  font-weight: 800;
+  list-style: none;           /* κρύβει το έτοιμο τριγωνάκι του browser */
+  transition: transform 0.25s ease;
 }
 
-/* Το ίδιο το άρθρο: στενή στήλη στη μέση, μεγαλύτερα γράμματα, άνετο διάστιχο. */
+.modules summary::-webkit-details-marker {
+  display: none;              /* το ίδιο για το Safari */
+}
+
+.modules summary:hover {
+  transform: scale(1.01);
+}
+
+.modules summary:focus-visible {
+  outline-color: var(--fg);
+}
+
+/* Το βελάκι: τετράγωνο με γραμμή δεξιά και κάτω, γυρισμένο 45 μοίρες. */
+.modules summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+/* [open] = όταν η λίστα είναι ανοιχτή, το βελάκι δείχνει πάνω. */
+.modules[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  padding-top: var(--gap);
+}
+
+/* Κάθε εξάμηνο: κουτί με 12% από το χρώμα του κειμένου πάνω στο φόντο της κάρτας.
+   color-mix = ανακατεύει δύο χρώματα. */
+.semester {
+  padding: 1.5rem;
+  border-radius: var(--radius-small);
+  background-color: color-mix(in srgb, var(--fg) 12%, var(--bg));
+}
+
+.semester h3 {
+  margin-bottom: 0.75rem;
+}
+
+.semester ul {
+  padding-left: 1.1rem;
+}
+
+.semester li {
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+
+/* ----- 9. Σελίδα άρθρου -----
+   Το κείμενο είναι πάνω σε λευκό "χαρτί": τα μεγάλα κείμενα θέλουν ηρεμία για να διαβαστούν. */
+.paper {
+  padding: var(--pad) clamp(1.25rem, 5vw, 4.5rem);
+  border-radius: var(--radius);
+  background-color: var(--paper);
+  color: #1d1a33;
+  /* Τα κουμπιά μέσα στο χαρτί παίρνουν το σκούρο χρώμα της σελίδας. */
+  --bg: var(--paper);
+  --fg: var(--page-deep);
+  --ac: var(--page-deep);
+  --on-ac: #ffffff;
+}
+
+/* Στενή στήλη στη μέση. 1ch = πλάτος ενός χαρακτήρα: γραμμές ως 68 χαρακτήρες περίπου. */
 .article {
   max-width: 68ch;
   margin: 0 auto;
@@ -739,51 +682,39 @@ main {
   line-height: 1.75;
 }
 
-/* Κενό ανάμεσα στις παραγράφους. */
+.article a:not(.btn) {
+  color: var(--page-deep);
+}
+
 .article p {
   margin-bottom: 1.25rem;
 }
 
-/* Η εικόνα του άρθρου: πιάνει όλο το πλάτος της στήλης, με στρογγυλές γωνίες και σκιά.
-   height: auto = κρατά τις αναλογίες της όταν μικραίνει στο κινητό. */
 .article-cover {
   margin: 0 0 2rem;
 }
 
 .article-cover img {
+  display: block;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-}
-
-/* Η μικρή εικόνα στην κάρτα της σελίδας Articles.
-   aspect-ratio + object-fit: cover = κόβει την εικόνα σε σταθερό σχήμα 16:9 χωρίς να την παραμορφώνει. */
-.card .card-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: var(--radius-small);
-  margin-bottom: 1rem;
 }
 
-/* Το link "← All articles" στην αρχή. */
 .article-back {
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .article-back a {
-  color: var(--color-accent);
   text-decoration: none;
 }
 
-/* Το πλαίσιο συγγραφέα: γραμμή αριστερά στο χρώμα της σελίδας. */
+/* Το πλαίσιο του συγγραφέα. */
 .article-author {
-  border-left: 4px solid var(--color-accent);
-  padding-left: 1rem;
+  padding: 1.25rem 1.5rem;
   margin-bottom: 2.5rem;
+  border-radius: var(--radius-small);
+  background-color: color-mix(in srgb, var(--page) 28%, #ffffff);
   line-height: 1.4;
 }
 
@@ -791,46 +722,44 @@ main {
   margin-bottom: 0.25rem;
 }
 
-.article-author-name a {
-  font-weight: 700;
-  color: var(--color-text);
+.article .article-author-name a {
+  font-weight: 800;
+  color: inherit;
   text-decoration: none;
 }
 
 .article-author-role,
 .article-date {
   font-size: var(--text-small);
-  color: var(--color-muted);
 }
 
-/* Υπότιτλοι μέσα στο άρθρο. */
 .article h2 {
-  margin-top: 3rem;
+  font-size: clamp(1.7rem, 1rem + 2.4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 3rem 0 1rem;
 }
 
 .article h3 {
-  margin-top: 2.5rem;
-  font-size: 1.35rem;
-  color: var(--color-accent);
+  margin: 2.5rem 0 0.75rem;
+  color: var(--page-deep);
 }
 
-/* Παράθεμα (η παλιά λεζάντα): πλάγια γράμματα σε απαλό φόντο. */
+/* Παράθεμα: μεγάλα γράμματα πάνω σε γεμάτο χρώμα. */
 .article blockquote {
-  margin: 1.5rem 0 2rem;
-  padding: 1.25rem 1.5rem;
-  background-color: var(--color-bg-soft);
-  border-left: 4px solid var(--color-accent);
+  margin: 2rem 0;
+  padding: 1.75rem;
   border-radius: var(--radius-small);
-  font-style: italic;
-  color: var(--color-muted);
+  background-color: var(--page-deep);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
-.article blockquote p {
+.article blockquote p:last-child {
   margin-bottom: 0;
 }
 
-/* Απλές λίστες μέσα στο άρθρο: <ul> με κουκκίδες ή <ol> με αριθμούς.
-   Το padding-left αφήνει χώρο για τις κουκκίδες/αριθμούς, γιατί το μηδενίσαμε στην αρχή του αρχείου (*). */
 .article-list {
   margin-bottom: 1.5rem;
   padding-left: 1.75rem;
@@ -840,431 +769,234 @@ main {
   margin-bottom: 0.5rem;
 }
 
-/* Η κουκκίδα ή ο αριθμός παίρνει το χρώμα της σελίδας. */
+/* ::marker = η κουκκίδα ή ο αριθμός της λίστας. */
 .article-list li::marker {
-  color: var(--color-accent);
-  font-weight: 700;
+  color: var(--page-deep);
+  font-weight: 800;
 }
 
-/* Η "θεραπεία" κάθε συμπτώματος: πλαίσιο με απαλό χρώμα της σελίδας.
-   color-mix ανακατεύει 8% χρώμα σελίδας με λευκό. list-style: none = χωρίς κουκκίδα. */
+/* Η "θεραπεία" κάθε συμπτώματος. */
 .article-cure {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 1.25rem 1.5rem;
-  background-color: color-mix(in srgb, var(--color-accent) 8%, white);
   border-radius: var(--radius-small);
+  background-color: color-mix(in srgb, var(--page) 28%, #ffffff);
 }
 
 .article-cure strong {
-  color: var(--color-accent);
-}
-
-/* Τα κουμπιά στο τέλος του άρθρου. */
-.article-actions {
-  margin-top: 3rem;
-}
-
-/* ----- 8β. Σελίδα Education -----
-   Οι κάρτες των πτυχίων χρησιμοποιούν το .card της ενότητας 7. Εδώ είναι μόνο τα επιπλέον. */
-
-/* Εισαγωγικό κείμενο κάτω από τον τίτλο της σελίδας. */
-.page-intro {
-  max-width: 60ch;          /* όχι πολύ μεγάλες γραμμές */
-  font-size: 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
-/* Οι κάρτες η μία κάτω από την άλλη, με σταθερό κενό ανάμεσα. */
-.degree-list {
-  display: grid;
-  gap: 1.5rem;
-}
-
-/* Ο τίτλος του πτυχίου: μικρότερος από τα συνηθισμένα h2, γιατί είναι μέσα σε κάρτα. */
-.degree h2 {
-  font-size: 1.5rem;
-  line-height: 1.25;
-  margin-bottom: 0.25rem;
-}
-
-/* Τα στοιχεία του πτυχίου (πόλη, βαθμός, διπλωματική): στο κινητό το ένα κάτω από το άλλο. */
-.degree-facts {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-border);
-}
-
-/* Η ετικέτα, π.χ. "Grade": μικρή και γκρι. */
-.degree-facts dt {
-  font-size: var(--text-small);
-  color: var(--color-muted);
-}
-
-/* Η τιμή, π.χ. "Merit": πιο έντονη από την ετικέτα. */
-.degree-facts dd {
-  font-weight: 600;
+  color: var(--page-deep);
 }
 
 
-/* --- Τα μαθήματα: λίστα που ανοιγοκλείνει (<details>) --- */
-.modules {
-  margin-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
-}
-
-/* Η γραμμή που πατάς: κείμενο αριστερά, βελάκι δεξιά. Είναι ψηλή, για να πατιέται εύκολα στο κινητό. */
-.modules summary {
+/* ----- 9β. Footer ----- */
+.site-footer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding: 1rem 0;
-  font-weight: 600;
-  color: var(--color-accent);
-  cursor: pointer;          /* το ποντίκι γίνεται "χεράκι" */
-  list-style: none;         /* κρύβει το έτοιμο τριγωνάκι του browser */
-}
-
-/* Το ίδιο για το Safari, που χρειάζεται δικό του κανόνα. */
-.modules summary::-webkit-details-marker {
-  display: none;
-}
-
-.modules summary:hover {
-  text-decoration: underline;
-}
-
-/* Περίγραμμα όταν φτάνεις εδώ με το πληκτρολόγιο (Tab). */
-.modules summary:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-small);
-}
-
-/* Το βελάκι: ένα μικρό τετράγωνο με γραμμή μόνο δεξιά και κάτω, γυρισμένο 45 μοίρες. */
-.modules summary::after {
-  content: "";
-  flex: none;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-right: 0.35rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.2s ease;
-}
-
-/* [open] = όταν η λίστα είναι ανοιχτή, το βελάκι δείχνει προς τα πάνω. */
-.modules[open] summary::after {
-  transform: rotate(225deg);
-}
-
-/* Τα εξάμηνα: στο κινητό το ένα κάτω από το άλλο. */
-.modules-grid {
-  display: grid;
-  grid-template-columns: 1fr;
   gap: 1rem;
-  padding-top: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  font-size: var(--text-small);
+  color: var(--soft);
 }
 
-/* Κάθε εξάμηνο σε δικό του απαλό γκρι κουτί. */
-.semester {
-  padding: 1.25rem;
-  background-color: var(--color-bg-soft);
-  border-radius: var(--radius-small);
+.footer-links a {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--page);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.25s ease;
 }
 
-.semester h3 {
-  font-size: var(--text-base);
-  margin-bottom: 0.5rem;
+.footer-links a:hover {
+  transform: scale(1.05);
 }
 
-.semester ul {
-  padding-left: 1.1rem;     /* χώρος για τις κουκκίδες */
+.footer-links a:focus-visible {
+  outline-color: #ffffff;
 }
 
-.semester li {
-  margin-bottom: 0.35rem;
-  line-height: 1.45;
-}
 
-.semester li::marker {
-  color: var(--color-accent);
-}
+/* ----- 10. Κίνηση -----
+   Όλες οι κινήσεις είναι μέσα σε αυτό το @media: ισχύουν ΜΟΝΟ για όσους
+   δεν έχουν ζητήσει "λιγότερη κίνηση" στις ρυθμίσεις της συσκευής τους. */
+@media (prefers-reduced-motion: no-preference) {
 
-/* Χωρίς κίνηση στο βελάκι, για όσους έχουν ζητήσει λιγότερη κίνηση. */
-@media (prefers-reduced-motion: reduce) {
-  .modules summary::after {
-    transition: none;
+  /* Ομαλό πέρασμα από τη μία σελίδα στην άλλη, αντί για απότομη αλλαγή. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Το μενού μένει ακίνητο όσο αλλάζει η σελίδα. */
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  /* Οι κύκλοι του φόντου αιωρούνται αργά, μπρος-πίσω (alternate), για πάντα (infinite). */
+  .shapes i {
+    animation: float 9s ease-in-out infinite alternate;
+  }
+
+  .shapes i:nth-child(2) { animation-duration: 12s; }
+  .shapes i:nth-child(3) { animation-duration: 7s; }
+
+  /* Στην πρώτη κάρτα, ο αριθμός και ο τίτλος μπαίνουν με μια μικρή κίνηση. */
+  .hero-text > *,
+  .hero-photo {
+    animation: pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .hero-text > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-text > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-text > :nth-child(4) { animation-delay: 0.3s; }
+  .hero-photo                { animation-delay: 0.25s; }
+
+  /* Κίνηση δεμένη με το scroll. @supports = μόνο αν ο browser το υποστηρίζει.
+     Οι υπόλοιποι βλέπουν τις ίδιες κάρτες, απλώς ακίνητες. */
+  @supports (animation-timeline: view()) {
+
+    /* Κάθε κάρτα ανεβαίνει και μεγαλώνει στη θέση της καθώς μπαίνει στην οθόνη. */
+    main > .slide:not(.page-hero),
+    .card-grid > .card,
+    .list-section > .card {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;   /* τα πρώτα 260px της εμφάνισής της */
+    }
+
+    /* Η γραμμή προόδου ακολουθεί το scroll όλης της σελίδας. */
+    .site-header::after {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
 
-
-/* ----- 9. Αρχική σελίδα: Skills ----- */
-/* Τίτλοι ενοτήτων (h2) και καρτών (h3): μεγέθη από τις μεταβλητές. */
-h2 {
-  font-size: var(--text-h2);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  margin-bottom: 1rem;
+@keyframes float {
+  to { transform: translate(-1.5rem, 2rem); }
 }
 
-h3 {
-  font-size: var(--text-h3);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+@keyframes pop {
+  from { opacity: 0; translate: 0 2rem; }
 }
 
-/* CSS Grid: στο κινητό 1 στήλη (οι κάρτες η μία κάτω από την άλλη). */
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr;  /* 1fr = "ένα κομμάτι" από τον διαθέσιμο χώρο */
-  gap: 1rem;
+@keyframes rise {
+  from { opacity: 0.35; translate: 0 4rem; scale: 0.94; }
 }
 
-/* Κάθε κάρτα δεξιότητας. */
-.skill-card {
-  background-color: var(--color-bg-soft);
-  border-left: 4px solid var(--color-accent);  /* χρωματιστή γραμμή αριστερά */
-  border-radius: 6px;
-  padding: 1.25rem;
-}
-
-.skill-card p {
-  color: var(--color-muted);
-}
-
-
-/* ----- 10. Σελίδα About ----- */
-
-/* Το κείμενο γνωριμίας: γραμμές ως 65 χαρακτήρες περίπου, για άνετη ανάγνωση. */
-.about-text {
-  max-width: 65ch;
-}
-
-.about-text p {
-  margin-bottom: 1.25rem;
-}
-
-/* Κενό πάνω από τα δύο κουμπιά. */
-.about-actions {
-  margin-top: 2rem;
-}
-
-/* Intro: στο κινητό μία στήλη (φωτογραφία πάνω, κείμενο κάτω). */
-.about-intro {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.about-intro p {
-  margin-bottom: 1rem;
-}
-
-/* Η φωτογραφία προφίλ: στρογγυλή, σταθερό μέγεθος.
-   object-fit: cover = γεμίζει τον κύκλο χωρίς να "τεντώνεται" η εικόνα. */
-.profile-photo {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;       /* 50% = τέλειος κύκλος */
-  object-fit: cover;
-}
-
-/* Προσωρινός κύκλος με τα αρχικά, μέχρι να μπει πραγματική φωτογραφία. */
-.profile-placeholder {
-  background-color: var(--color-primary);
-  color: #ffffff;
-  font-size: 3rem;
-  font-weight: bold;
-  /* Flexbox για να κεντράρουμε τα γράμματα μέσα στον κύκλο. */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Κάθε ενότητα της σελίδας (Experience, Education κ.λπ.) */
-.about-section {
-  margin-bottom: 2.5rem;
-}
-
-/* Μία θέση εργασίας ή ένα πτυχίο, με μια γραμμή στα αριστερά σαν "χρονολόγιο". */
-.timeline-item {
-  border-left: 3px solid #dde3e8;
-  padding-left: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Ημερομηνίες και τοποθεσία: μικρότερα, γκρι γράμματα. */
-.meta {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-  margin-bottom: 0.5rem;
-}
-
-/* Οι λίστες με κουκκίδες μέσα στις θέσεις εργασίας. */
-.timeline-item ul {
-  padding-left: 1.25rem;    /* χώρος για τις κουκκίδες */
-}
-
-.timeline-item li {
-  margin-bottom: 0.35rem;
-}
-
-/* Λίστα χωρίς κουκκίδες (π.χ. πιστοποιήσεις). */
-.clean-list {
-  list-style: none;
-}
-
-.clean-list li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #eef1f4;  /* λεπτή γραμμή ανάμεσα στα στοιχεία */
-}
-
-/* Δύο στήλες: στο κινητό μία (το ένα κάτω από το άλλο). */
-.two-columns {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 2rem;              /* 0 κάθετη απόσταση, 2rem ανάμεσα στις στήλες */
-}
-
-.skill-group {
-  margin-bottom: 1.25rem;
-}
-
-/* "Tags": μικρά στρογγυλεμένα κουτάκια για δεξιότητες και γλώσσες. */
-.tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;          /* αν δεν χωράνε, πάνε στην επόμενη γραμμή */
-  gap: 0.5rem;
-}
-
-.tags li {
-  background-color: var(--color-bg-soft);
-  border: 1px solid #dde3e8;
-  border-radius: 999px;     /* πολύ μεγάλη τιμή = σχήμα "χαπιού" */
-  padding: 0.3rem 0.85rem;
-  font-size: 0.9rem;
+@keyframes progress {
+  to { scale: 1 1; }
 }
 
 
 /* =====================================================================
-   11. Μεγαλύτερες οθόνες (tablet και υπολογιστής)
-   Ό,τι είναι μέσα εδώ ισχύει ΜΟΝΟ όταν η οθόνη έχει πλάτος 768px ή περισσότερο.
+   11. Μεγαλύτερες οθόνες (από 768px και πάνω)
    ===================================================================== */
 @media (min-width: 768px) {
 
   /* Header: όνομα αριστερά, μενού δεξιά, σε μία γραμμή. */
-  /* Header: όνομα αριστερά, μενού δεξιά, σε μία λεπτή γραμμή. */
   .site-header {
     flex-direction: row;
     justify-content: space-between;
-    padding: 0 2rem;
+    padding: 0.85rem 1.5rem;
   }
 
-  /* Στον υπολογιστή το μενού χωράει, οπότε δεν χρειάζεται να πιάνει όλο το πλάτος. */
   .site-header nav {
     width: auto;
   }
 
-  /* Στον υπολογιστή: όλα τα links σε μία γραμμή, με flexbox αντί για grid. */
   .nav-links {
     display: flex;
-    gap: 0.25rem;
-    padding: 0;
   }
 
-  /* Λίγο πιο ψηλά links, για να γεμίσει το ύψος της μπάρας. */
   .nav-links a {
-    padding: 1rem 0.75rem;
+    padding: 0.5rem 0.9rem;
   }
 
-  /* Footer: copyright αριστερά, links δεξιά, σε μία γραμμή. */
-  .site-footer {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 2rem 2rem;
+  /* Στην πρώτη κάρτα υπάρχει χώρος: ο μικρός κύκλος παίρνει το έντονο χρώμα. */
+  .page-hero .shapes i:nth-child(3) {
+    background-color: var(--ac);
+    right: 3%;                /* πιο κοντά στην άκρη, για να μην πέφτει πάνω στον τίτλο */
   }
 
-  /* Κουμπιά δίπλα-δίπλα, όχι σε όλο το πλάτος. */
+  /* About me: κείμενο αριστερά, φωτογραφία δεξιά. */
+  .hero-home {
+    min-height: 80vh;
+    align-items: center;
+  }
+
+  .hero-home .hero-inner {
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+  }
+
+  .hero-photo {
+    width: clamp(240px, 28vw, 380px);
+  }
+
   .btn-group {
     flex-direction: row;
     flex-wrap: wrap;
   }
 
-  /* Κάρτες σε 2 στήλες. */
+  /* Άρθρα: 2 στήλες. Το πρώτο (νεότερο) πιάνει όλο το πλάτος. */
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Highlight boxes: όσα χωράνε σε μία σειρά (το καθένα τουλάχιστον 200px). */
   .stat-grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 
-  /* Πιο ψηλή ζώνη τίτλου στις μεγάλες οθόνες. */
-  /* Στον υπολογιστή η λοξή άκρη είναι πιο έντονη. */
-  .page-hero {
-    --slant: 7rem;
-  }
-
-  /* Δύο στήλες: τίτλος αριστερά, κάρτα δεξιά (όσο πλάτος χρειάζεται: "auto"). */
-  .page-hero .hero-inner {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    padding-top: 4.5rem;
-  }
-
-  /* Πιο μεγάλη φωτογραφία στο About me. */
-  .hero-photo {
-    width: 280px;
-  }
-
-  .hero-guides {
-    padding: 0 2rem;
-  }
-
-  /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
-  .container {
-    padding: 3rem 2rem;
-  }
-
-  /* Education: πόλη και βαθμός δίπλα-δίπλα, σε 2 στήλες. */
-  .degree-facts {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* Η διπλωματική πιάνει και τις 2 στήλες (από την πρώτη γραμμή του πλέγματος ως την τελευταία). */
-  .degree-wide {
-    grid-column: 1 / -1;
-  }
-
-  /* Education: τα εξάμηνα σε 2 στήλες. */
+  /* Education: στοιχεία και εξάμηνα σε 2 στήλες. */
+  .degree-facts,
   .modules-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Οι κάρτες δεξιοτήτων σε 3 ίσες στήλες. */
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
+  /* Η διπλωματική πιάνει όλο το πλάτος. */
+  .degree-wide {
+    grid-column: 1 / -1;
   }
 
-  /* About intro: φωτογραφία αριστερά (σταθερό πλάτος), κείμενο δεξιά (ό,τι περισσεύει). */
-  .about-intro {
-    grid-template-columns: 160px 1fr;
-    gap: 2.5rem;
-    align-items: start;
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: calc(var(--max-width) + 2 * var(--gap));
+    margin: 0 auto;
+  }
+}
+
+/* Πλατιές οθόνες: η πρώτη κάρτα άρθρου έχει την εικόνα δίπλα στο κείμενο. */
+@media (min-width: 1000px) {
+  .card-grid > .card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;   /* το κείμενο στο κέντρο, καθ' ύψος */
+    column-gap: 2.5rem;
+    justify-items: start;
   }
 
-  /* Education και Certifications δίπλα-δίπλα. */
-  .two-columns {
-    grid-template-columns: 1fr 1fr;
+  .card-grid > .card:first-child .card-image {
+    grid-row: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .card-grid > .card:first-child .card-label {
+    align-self: end;
+  }
+
+  .card-grid > .card:first-child .card-btn {
+    margin-top: 0;
+    align-self: start;
+  }
+
+  .card-grid > .card:first-child h3 {
+    font-size: var(--text-h2);
   }
 }

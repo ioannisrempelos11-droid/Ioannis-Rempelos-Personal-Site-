@@ -35,16 +35,15 @@
 
   <main>
 
-    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη στην κορυφή της σελίδας -----
-         Τα χρώματα έρχονται από την κλάση του <body> (δες το CSS, ενότητα 4). -->
-    <section class="page-hero">
-      <!-- Η χρωματιστή ζώνη και οι γραμμές στοίχισης είναι μόνο διακόσμηση (aria-hidden). -->
-      <div class="hero-band" aria-hidden="true"></div>
-      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο -----
+         "slide" = χρωματιστή κάρτα, "tone-..." = ο χρωματικός συνδυασμός της (CSS, ενότητες 3 και 6). -->
+    <section class="slide tone-orange page-hero">
+      <!-- Οι κύκλοι του φόντου: μόνο διακόσμηση (aria-hidden), οι screen readers τους προσπερνούν. -->
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="container hero-inner">
+      <div class="hero-inner">
         <div class="hero-text">
-          <!-- Μικρός αριθμός ενότητας πάνω από τον τίτλο. -->
+          <!-- Ο μεγάλος αριθμός ενότητας πάνω από τον τίτλο. -->
           <p class="page-hero-number">03</p>
           <h1>Education</h1>
         </div>
@@ -52,183 +51,182 @@
     </section>
 
     <!-- ----- Το περιεχόμενο της σελίδας ----- -->
-    <div class="container">
-      <!-- Εισαγωγή: λίγο μεγαλύτερα γράμματα από το υπόλοιπο κείμενο (CSS, ενότητα 8β). -->
-      <p class="page-intro">I studied accounting and finance first, and human resource management after that. Today I use both: the numbers and the people behind them.</p>
+    <!-- Εισαγωγή: μεγάλο κείμενο σε δική του κάρτα (.slide-text, CSS ενότητα 6γ). -->
+    <section class="slide tone-indigo">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="slide-text">I studied accounting and finance first, and human resource management after that. Today I use both: the numbers and the people behind them.</p>
+    </section>
 
-      <!-- Τα πτυχία: μία κάρτα για το καθένα, με το πιο πρόσφατο πρώτο.
-           Η κάρτα (.card) είναι ίδια με της σελίδας Articles. Η κλάση "degree" προσθέτει μόνο ό,τι χρειάζεται εδώ. -->
-      <div class="degree-list">
+    <!-- Τα πτυχία: μία κάρτα για το καθένα, με το πιο πρόσφατο πρώτο. -->
+    <!-- ----- Πτυχίο 1: MSc ----- -->
+    <article class="slide tone-violet degree">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <!-- <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές αναζήτησης. -->
+      <p class="card-label"><time datetime="2023-09">September 2023</time> – <time datetime="2025-12">December 2025</time></p>
+      <h2>MSc in Human Resource Management</h2>
+      <p class="lead">University of Greater Manchester, in partnership with New York College</p>
 
-        <!-- ----- Πτυχίο 1: MSc ----- -->
-        <article class="card card-accent degree">
-          <!-- <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές αναζήτησης. -->
-          <p class="card-label"><time datetime="2023-09">September 2023</time> – <time datetime="2025-12">December 2025</time></p>
-          <h2>MSc in Human Resource Management</h2>
-          <p>University of Greater Manchester, in partnership with New York College</p>
+      <!-- <dl> = λίστα με ζευγάρια: <dt> είναι η ετικέτα (π.χ. "Grade") και <dd> η τιμή της (π.χ. "Merit").
+           Κάθε ζευγάρι είναι μέσα σε ένα <div> για να μένει ενωμένο. -->
+      <dl class="degree-facts">
+        <div>
+          <dt>City</dt>
+          <dd>Thessaloniki, Greece</dd>
+        </div>
+        <div>
+          <dt>Grade</dt>
+          <dd>Merit</dd>
+        </div>
+        <!-- "degree-wide" = αυτό το ζευγάρι πιάνει όλο το πλάτος, γιατί ο τίτλος είναι μεγάλος. -->
+        <div class="degree-wide">
+          <dt>Dissertation</dt>
+          <dd>Correlation between the HR metrics of Cost per Hire and Quality of Hire</dd>
+        </div>
+      </dl>
 
-          <!-- <dl> = λίστα με ζευγάρια: <dt> είναι η ετικέτα (π.χ. "Grade") και <dd> η τιμή της (π.χ. "Merit").
-               Κάθε ζευγάρι είναι μέσα σε ένα <div> για να μένει ενωμένο. -->
-          <dl class="degree-facts">
-            <div>
-              <dt>City</dt>
-              <dd>Thessaloniki, Greece</dd>
-            </div>
-            <div>
-              <dt>Grade</dt>
-              <dd>Merit</dd>
-            </div>
-            <!-- "degree-wide" = αυτό το ζευγάρι πιάνει όλο το πλάτος, γιατί ο τίτλος είναι μεγάλος. -->
-            <div class="degree-wide">
-              <dt>Dissertation</dt>
-              <dd>Correlation between the HR metrics of Cost per Hire and Quality of Hire</dd>
-            </div>
-          </dl>
+      <!-- Link προς τη σελίδα της διπλωματικής, που υπάρχει ήδη στο site. -->
+      <a href="dissertation-cost-per-hire-and-quality-of-hire.html" class="btn btn-secondary">Read dissertation abstract</a>
 
-          <!-- Link προς τη σελίδα της διπλωματικής, που υπάρχει ήδη στο site. -->
-          <a href="dissertation-cost-per-hire-and-quality-of-hire.html" class="btn btn-secondary card-btn">Read dissertation abstract</a>
+      <!-- <details> = κομμάτι που ανοιγοκλείνει, χωρίς JavaScript. Το <summary> φαίνεται πάντα
+           και είναι αυτό που πατάς. Ό,τι είναι από κάτω του φαίνεται μόνο όταν είναι ανοιχτό. -->
+      <details class="modules">
+        <summary>All 9 modules</summary>
+        <div class="modules-grid">
+          <section class="semester">
+            <h3>1st semester</h3>
+            <ul>
+              <li>Research and Study Skills</li>
+              <li>Strategic Human Resource Management</li>
+              <li>Organizational Design Management and Leadership</li>
+              <li>Recruitment and Retention</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>2nd semester</h3>
+            <ul>
+              <li>Research Methods</li>
+              <li>Organizational Behaviour and Culture</li>
+              <li>Reward and Recognition</li>
+              <li>Industrial Relations Negotiations and Law</li>
+              <li>Dissertation</li>
+            </ul>
+          </section>
+        </div>
+      </details>
+    </article>
 
-          <!-- <details> = κομμάτι που ανοιγοκλείνει, χωρίς JavaScript. Το <summary> φαίνεται πάντα
-               και είναι αυτό που πατάς. Ό,τι είναι από κάτω του φαίνεται μόνο όταν είναι ανοιχτό. -->
-          <details class="modules">
-            <summary>All 9 modules</summary>
-            <div class="modules-grid">
-              <section class="semester">
-                <h3>1st semester</h3>
-                <ul>
-                  <li>Research and Study Skills</li>
-                  <li>Strategic Human Resource Management</li>
-                  <li>Organizational Design Management and Leadership</li>
-                  <li>Recruitment and Retention</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>2nd semester</h3>
-                <ul>
-                  <li>Research Methods</li>
-                  <li>Organizational Behaviour and Culture</li>
-                  <li>Reward and Recognition</li>
-                  <li>Industrial Relations Negotiations and Law</li>
-                  <li>Dissertation</li>
-                </ul>
-              </section>
-            </div>
-          </details>
-        </article>
+    <!-- ----- Πτυχίο 2: BSc ----- -->
+    <article class="slide tone-yellow degree">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="card-label"><time datetime="2017-09">September 2017</time> – <time datetime="2024-05">May 2024</time></p>
+      <h2>BSc in Accounting and Finance</h2>
+      <p class="lead">University of Macedonia</p>
 
-        <!-- ----- Πτυχίο 2: BSc ----- -->
-        <article class="card card-accent degree">
-          <p class="card-label"><time datetime="2017-09">September 2017</time> – <time datetime="2024-05">May 2024</time></p>
-          <h2>BSc in Accounting and Finance</h2>
-          <p>University of Macedonia</p>
+      <dl class="degree-facts">
+        <div>
+          <dt>City</dt>
+          <dd>Thessaloniki, Greece</dd>
+        </div>
+        <div>
+          <dt>Grade</dt>
+          <dd>6.09/10</dd>
+        </div>
+      </dl>
 
-          <dl class="degree-facts">
-            <div>
-              <dt>City</dt>
-              <dd>Thessaloniki, Greece</dd>
-            </div>
-            <div>
-              <dt>Grade</dt>
-              <dd>6.09/10</dd>
-            </div>
-          </dl>
+      <!-- Όλα τα μαθήματα, με τον ίδιο τρόπο όπως στο MSc. -->
+      <details class="modules">
+        <summary>All 46 modules</summary>
+        <div class="modules-grid">
+          <section class="semester">
+            <h3>1st semester</h3>
+            <ul>
+              <li>Information Systems and Contemporary Applications</li>
+              <li>Introduction to Finance</li>
+              <li>Mathematics I</li>
+              <li>Microeconomics</li>
+              <li>Statistics I</li>
+              <li>Topics in Civil Law</li>
+              <li>English I: Academic Reading and Vocabulary</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>2nd semester</h3>
+            <ul>
+              <li>Corporate Finance</li>
+              <li>Financial Accounting I</li>
+              <li>Introduction to Commercial Law</li>
+              <li>Macroeconomics</li>
+              <li>Mathematics II</li>
+              <li>Money and Banking</li>
+              <li>English II: Academic Writing</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>3rd semester</h3>
+            <ul>
+              <li>Financial Accounting II</li>
+              <li>Financial Statement Analysis and Corporate Valuation</li>
+              <li>International Financial Reporting Standards I</li>
+              <li>Introduction to E-Commerce - E-Business</li>
+              <li>Principles of Management</li>
+              <li>Statistics II</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>4th semester</h3>
+            <ul>
+              <li>Accounting Information Systems I</li>
+              <li>Corporate Accounting</li>
+              <li>Corporate Law</li>
+              <li>Introduction to Econometrics</li>
+              <li>Introduction to Marketing</li>
+              <li>Money and Capital Markets</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>5th semester</h3>
+            <ul>
+              <li>Auditing and Internal Control</li>
+              <li>International Financing and Markets</li>
+              <li>Managerial Accounting I</li>
+              <li>English III: Business English</li>
+              <li>Introduction to Pedagogy</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>6th semester</h3>
+            <ul>
+              <li>International Financial Reporting Standards II</li>
+              <li>Managerial Accounting II</li>
+              <li>Tax Accounting I</li>
+              <li>Adult Education Methodology and Teaching Delivery</li>
+              <li>English IV: Oral Presentations</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>7th semester</h3>
+            <ul>
+              <li>Accounting Information Systems II</li>
+              <li>Internal Control and Risk Management</li>
+              <li>Tax Accounting II</li>
+              <li>Education and Training of Teachers and Adult Educators</li>
+              <li>Educational Psychology</li>
+            </ul>
+          </section>
+          <section class="semester">
+            <h3>8th semester</h3>
+            <ul>
+              <li>Advanced Accounting</li>
+              <li>Costing and Cost Accounting</li>
+              <li>Special Issues in Financial Accounting</li>
+              <li>Introduction to Intercultural Education</li>
+              <li>Strategic Management</li>
+            </ul>
+          </section>
+        </div>
+      </details>
+    </article>
 
-          <!-- Όλα τα μαθήματα, με τον ίδιο τρόπο όπως στο MSc. -->
-          <details class="modules">
-            <summary>All 46 modules</summary>
-            <div class="modules-grid">
-              <section class="semester">
-                <h3>1st semester</h3>
-                <ul>
-                  <li>Information Systems and Contemporary Applications</li>
-                  <li>Introduction to Finance</li>
-                  <li>Mathematics I</li>
-                  <li>Microeconomics</li>
-                  <li>Statistics I</li>
-                  <li>Topics in Civil Law</li>
-                  <li>English I: Academic Reading and Vocabulary</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>2nd semester</h3>
-                <ul>
-                  <li>Corporate Finance</li>
-                  <li>Financial Accounting I</li>
-                  <li>Introduction to Commercial Law</li>
-                  <li>Macroeconomics</li>
-                  <li>Mathematics II</li>
-                  <li>Money and Banking</li>
-                  <li>English II: Academic Writing</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>3rd semester</h3>
-                <ul>
-                  <li>Financial Accounting II</li>
-                  <li>Financial Statement Analysis and Corporate Valuation</li>
-                  <li>International Financial Reporting Standards I</li>
-                  <li>Introduction to E-Commerce - E-Business</li>
-                  <li>Principles of Management</li>
-                  <li>Statistics II</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>4th semester</h3>
-                <ul>
-                  <li>Accounting Information Systems I</li>
-                  <li>Corporate Accounting</li>
-                  <li>Corporate Law</li>
-                  <li>Introduction to Econometrics</li>
-                  <li>Introduction to Marketing</li>
-                  <li>Money and Capital Markets</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>5th semester</h3>
-                <ul>
-                  <li>Auditing and Internal Control</li>
-                  <li>International Financing and Markets</li>
-                  <li>Managerial Accounting I</li>
-                  <li>English III: Business English</li>
-                  <li>Introduction to Pedagogy</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>6th semester</h3>
-                <ul>
-                  <li>International Financial Reporting Standards II</li>
-                  <li>Managerial Accounting II</li>
-                  <li>Tax Accounting I</li>
-                  <li>Adult Education Methodology and Teaching Delivery</li>
-                  <li>English IV: Oral Presentations</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>7th semester</h3>
-                <ul>
-                  <li>Accounting Information Systems II</li>
-                  <li>Internal Control and Risk Management</li>
-                  <li>Tax Accounting II</li>
-                  <li>Education and Training of Teachers and Adult Educators</li>
-                  <li>Educational Psychology</li>
-                </ul>
-              </section>
-              <section class="semester">
-                <h3>8th semester</h3>
-                <ul>
-                  <li>Advanced Accounting</li>
-                  <li>Costing and Cost Accounting</li>
-                  <li>Special Issues in Financial Accounting</li>
-                  <li>Introduction to Intercultural Education</li>
-                  <li>Strategic Management</li>
-                </ul>
-              </section>
-            </div>
-          </details>
-        </article>
-
-      </div>
-    </div>
 
   </main>
 

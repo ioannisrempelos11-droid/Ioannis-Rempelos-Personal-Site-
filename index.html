@@ -35,51 +35,53 @@
 
   <main>
 
-    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη στην κορυφή της σελίδας -----
-         Τα χρώματα έρχονται από την κλάση του <body> (δες το CSS, ενότητα 4). -->
-    <section class="page-hero">
-      <!-- Η χρωματιστή ζώνη και οι γραμμές στοίχισης είναι μόνο διακόσμηση (aria-hidden). -->
-      <div class="hero-band" aria-hidden="true"></div>
-      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο -----
+         "slide" = χρωματιστή κάρτα, "tone-..." = ο χρωματικός συνδυασμός της (CSS, ενότητες 3 και 6). -->
+    <section class="slide tone-indigo page-hero hero-home">
+      <!-- Οι κύκλοι του φόντου: μόνο διακόσμηση (aria-hidden), οι screen readers τους προσπερνούν. -->
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="container hero-inner">
+      <div class="hero-inner">
         <div class="hero-text">
-          <!-- Μικρός αριθμός ενότητας πάνω από τον τίτλο. -->
-          <p class="page-hero-number">01</p>
-          <h1>About me</h1>
+          <p class="kicker">About me</p>
+          <h1>Hi, I'm Ioannis.</h1>
+          <!-- Το &amp; είναι ο σωστός τρόπος να γράψουμε το σύμβολο & μέσα σε HTML. -->
+          <p class="lead">I studied Accounting &amp; Finance, did a Master's in Human Resource Management, and ended up in IT. It sounds like a detour, but I use all of it.</p>
         </div>
-        <!-- Η φωτογραφία, σε λευκή κορνίζα που "κρέμεται" κάτω από τη λοξή άκρη της ζώνης (CSS, ενότητα 4στ).
-             alt = περιγραφή για τους screen readers και για όταν δεν φορτώσει η εικόνα.
-             width/height = οι πραγματικές διαστάσεις: ο browser κρατά τον χώρο της πριν φορτώσει. -->
+
+        <!-- Η φωτογραφία (CSS, ενότητα 8α). alt = περιγραφή για τους screen readers
+             και για όταν δεν φορτώσει η εικόνα. width/height = οι πραγματικές διαστάσεις:
+             ο browser κρατά τον χώρο της πριν φορτώσει. -->
         <img class="hero-photo" src="images/ioannis-rempelos.webp" width="600" height="800" alt="Portrait of Ioannis Rempelos">
       </div>
     </section>
 
-    <!-- ----- Το περιεχόμενο της σελίδας ----- -->
-    <div class="container">
-      <!-- Το κείμενο γνωριμίας. Η κλάση "about-text" (CSS, ενότητα 10) κρατά τις γραμμές
-           σε άνετο πλάτος και βάζει κενό ανάμεσα στις παραγράφους. -->
-      <div class="about-text">
-        <h2>Hi, I'm Ioannis.</h2>
+    <!-- ----- Η ιστορία: μία κάρτα για κάθε παράγραφο -----
+         .slide-text = μεγάλο κείμενο, .lead = μεσαίο κείμενο.
+         <mark> = τονίζει τις λέξεις-κλειδιά, σαν μαρκαδόρος. -->
+    <section class="slide tone-pink">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="slide-text">At Netcompany, I'm part of the team bringing <mark>new digital systems</mark> to the Ministry of Justice across Greece.</p>
+      <p class="lead">A big part of my job is training the people who will use those systems every day. The rest happens behind the scenes: quarterly deliverables, tender documentation, and checking that the financial data adds up.</p>
+    </section>
 
-        <!-- Η πρώτη παράγραφος με μεγαλύτερα γράμματα, όπως η εισαγωγή στη σελίδα Education.
-             Το &amp; είναι ο σωστός τρόπος να γράψουμε το σύμβολο & μέσα σε HTML. -->
-        <p class="page-intro">I studied Accounting &amp; Finance, did a Master's in Human Resource Management, and ended up in IT. It sounds like a detour, but I use all of it.</p>
+    <section class="slide tone-blue">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="slide-text">Working between the people who build a system and the people who use it has shown me what I enjoy most: <mark>understanding how things work</mark>, finding what doesn't, and helping to fix it.</p>
+      <p class="lead">That's what draws me to business analysis and project coordination.</p>
+    </section>
 
-        <p>At Netcompany, I'm part of the team bringing new digital systems to the Ministry of Justice across Greece. A big part of my job is training the people who will use those systems every day. The rest happens behind the scenes: quarterly deliverables, tender documentation, and checking that the financial data adds up.</p>
+    <section class="slide tone-lime">
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="slide-text">I'm also a certified <mark>Professional Scrum Master (PSM I)</mark> and hold a certification in <mark>AI for Business</mark>, a field I'm actively exploring.</p>
 
-        <p>Working between the people who build a system and the people who use it has shown me what I enjoy most: understanding how things work, finding what doesn't, and helping to fix it. That's what draws me to business analysis and project coordination.</p>
-
-        <p>I'm also a certified Professional Scrum Master (PSM I) and hold a certification in AI for Business, a field I'm actively exploring.</p>
-
-        <!-- Δύο κουμπιά: το γεμάτο (btn-primary) είναι το βασικό, το άλλο έχει μόνο περίγραμμα.
-             Το LinkedIn ανοίγει σε νέα καρτέλα (target="_blank"), ώστε να μη χαθεί το site. -->
-        <div class="btn-group about-actions">
-          <a href="experience.html" class="btn btn-primary">See my experience</a>
-          <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-        </div>
+      <!-- Δύο κουμπιά: το γεμάτο (btn-primary) είναι το βασικό, το άλλο έχει μόνο περίγραμμα.
+           Το LinkedIn ανοίγει σε νέα καρτέλα (target="_blank"), ώστε να μη χαθεί το site. -->
+      <div class="btn-group">
+        <a href="experience.html" class="btn btn-primary">See my experience</a>
+        <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
       </div>
-    </div>
+    </section>
 
   </main>
 

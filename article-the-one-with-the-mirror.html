@@ -35,24 +35,25 @@
 
   <main>
 
-    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη, με τον τίτλο του άρθρου ----- -->
-    <section class="page-hero">
-      <div class="hero-band" aria-hidden="true"></div>
-      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο -----
+         "slide" = χρωματιστή κάρτα, "tone-..." = ο χρωματικός συνδυασμός της (CSS, ενότητες 3 και 6). -->
+    <section class="slide tone-pink page-hero hero-article">
+      <!-- Οι κύκλοι του φόντου: μόνο διακόσμηση (aria-hidden), οι screen readers τους προσπερνούν. -->
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="container hero-inner">
+      <div class="hero-inner">
         <div class="hero-text">
           <!-- Στη θέση του αριθμού ενότητας, εδώ γράφουμε τι είδους σελίδα είναι. -->
-          <p class="page-hero-number">Article</p>
+          <p class="kicker">Article</p>
           <h1>The one with the mirror</h1>
         </div>
       </div>
     </section>
 
     <!-- ----- Το άρθρο -----
-         <article> = ένα αυτοτελές κείμενο. Η κλάση "article" (CSS, ενότητα 8)
+         <article> = ένα αυτοτελές κείμενο. Η κλάση "article" (CSS, ενότητα 9)
          περιορίζει το πλάτος των γραμμών ώστε να διαβάζεται άνετα. -->
-    <div class="container">
+    <div class="paper">
       <article class="article">
 
         <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->

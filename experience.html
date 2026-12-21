@@ -35,27 +35,26 @@
 
   <main>
 
-    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη στην κορυφή της σελίδας -----
-         Τα χρώματα έρχονται από την κλάση του <body> (δες το CSS, ενότητα 4). -->
-    <section class="page-hero">
-      <!-- Η χρωματιστή ζώνη και οι γραμμές στοίχισης είναι μόνο διακόσμηση (aria-hidden). -->
-      <div class="hero-band" aria-hidden="true"></div>
-      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο -----
+         "slide" = χρωματιστή κάρτα, "tone-..." = ο χρωματικός συνδυασμός της (CSS, ενότητες 3 και 6). -->
+    <section class="slide tone-blue page-hero">
+      <!-- Οι κύκλοι του φόντου: μόνο διακόσμηση (aria-hidden), οι screen readers τους προσπερνούν. -->
+      <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="container hero-inner">
+      <div class="hero-inner">
         <div class="hero-text">
-          <!-- Μικρός αριθμός ενότητας πάνω από τον τίτλο. -->
+          <!-- Ο μεγάλος αριθμός ενότητας πάνω από τον τίτλο. -->
           <p class="page-hero-number">02</p>
           <h1>Experience</h1>
         </div>
       </div>
     </section>
 
-    <!-- ----- Το περιεχόμενο της σελίδας ----- -->
-    <div class="container">
-      <!-- ΠΡΟΣΩΡΙΝΟ: το περιεχόμενο αυτής της ενότητας θα το γράψουμε σε επόμενο βήμα. -->
-      <p>Coming soon.</p>
-    </div>
+    <!-- ----- Το περιεχόμενο της σελίδας -----
+         ΠΡΟΣΩΡΙΝΟ: το περιεχόμενο αυτής της ενότητας θα το γράψουμε σε επόμενο βήμα. -->
+    <section class="slide tone-violet">
+      <p class="coming-soon">Coming soon.</p>
+    </section>
 
   </main>
 
