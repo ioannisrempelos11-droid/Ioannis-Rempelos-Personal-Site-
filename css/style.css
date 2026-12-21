@@ -804,6 +804,23 @@ main {
   margin-bottom: 0;
 }
 
+/* Απλές λίστες μέσα στο άρθρο: <ul> με κουκκίδες ή <ol> με αριθμούς.
+   Το padding-left αφήνει χώρο για τις κουκκίδες/αριθμούς, γιατί το μηδενίσαμε στην αρχή του αρχείου (*). */
+.article-list {
+  margin-bottom: 1.5rem;
+  padding-left: 1.75rem;
+}
+
+.article-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Η κουκκίδα ή ο αριθμός παίρνει το χρώμα της σελίδας. */
+.article-list li::marker {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
 /* Η "θεραπεία" κάθε συμπτώματος: πλαίσιο με απαλό χρώμα της σελίδας.
    color-mix ανακατεύει 8% χρώμα σελίδας με λευκό. list-style: none = χωρίς κουκκίδα. */
 .article-cure {

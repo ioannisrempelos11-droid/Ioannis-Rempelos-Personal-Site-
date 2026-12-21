@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- Σελίδα ενός άρθρου: "The one where the new software slows everyone down".
+     Το κείμενο είναι αυτούσιο από το LinkedIn. Η δομή (head, header, footer) είναι ίδια με τις άλλες σελίδες. -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Σωστή εμφάνιση στο κινητό: χρησιμοποιεί το πραγματικό πλάτος της οθόνης. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The one where the new software slows everyone down: an article by Ioannis Rempelos about digitalization that adds bureaucracy instead of speed.">
+  <title>The one where the new software slows everyone down | Ioannis Rempelos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- Το άρθρο ανήκει στην ενότητα Articles, οπότε παίρνει το ίδιο χρώμα (page-articles). -->
+<body class="page-articles">
+
+  <!-- ===== HEADER: η μπάρα στην κορυφή, ίδια σε όλες τις σελίδες ===== -->
+  <header class="site-header">
+    <!-- Το όνομα λειτουργεί και σαν link προς την αρχική σελίδα. -->
+    <a href="index.html" class="logo">Ioannis Rempelos</a>
+
+    <!-- Μενού πλοήγησης. Το "Articles" είναι τονισμένο, γιατί το άρθρο ανήκει σε αυτή την ενότητα. -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">About me</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
+        <li><a href="humor.html">Humor</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη, με τον τίτλο του άρθρου ----- -->
+    <section class="page-hero">
+      <div class="hero-band" aria-hidden="true"></div>
+      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <!-- Στη θέση του αριθμού ενότητας, εδώ γράφουμε τι είδους σελίδα είναι. -->
+          <p class="page-hero-number">Article</p>
+          <h1>The one where the new software slows everyone down</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----- Το άρθρο -----
+         <article> = ένα αυτοτελές κείμενο. Η κλάση "article" (CSS, ενότητα 8)
+         περιορίζει το πλάτος των γραμμών ώστε να διαβάζεται άνετα. -->
+    <div class="container">
+      <article class="article">
+
+        <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->
+        <p class="article-back"><a href="articles.html">&larr; All articles</a></p>
+
+        <!-- Η εικόνα του άρθρου (cover) θα μπει εδώ, μέσα σε <figure class="article-cover">,
+             όπως στο article-the-one-with-the-mirror.html. Αρχείο που λείπει ακόμα: image-2.png -->
+
+        <!-- Ο συγγραφέας και η ημερομηνία, όπως εμφανίζονται στο LinkedIn.
+             <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές. -->
+        <div class="article-author">
+          <p class="article-author-name">
+            <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">Ioannis Rempelos</a>
+          </p>
+          <p class="article-author-role">Business Analysis · IT Systems Training · Project Coordination | Public Sector Digital Transformation @ Netcompany | AI Adoption | MSc HRM</p>
+          <p class="article-date"><time datetime="2026-06-03">June 3, 2026</time></p>
+        </div>
+
+        <!-- Από εδώ ξεκινά το κείμενο του άρθρου, αυτούσιο. Κάθε <p> είναι μία παράγραφος. -->
+        <p>It’s 8:30 AM on a Wednesday.</p>
+
+        <p>The coffee is brewing, your brain is halfway awake, and you just want to do one simple thing: order your favorite morning food. Lately you have been into avocado toasts and eggs, cause hey, do not forget about your protein intake!</p>
+
+        <p>Usually, it’s a three-second ritual. Your account is permanently logged in. You open the app, tap your usual order, and you’re done. Sometimes you add a small croissant, I deserve it, you say.</p>
+
+        <p>It’s a flawless, time-tested process used by millions of hungry people every single day.</p>
+
+        <p>But not today. Today, you wake up to a brand-new system.</p>
+
+        <p>You open the app, and you’re greeted by a cold blank screen demanding your password. Okay, you think, fair enough. A security update. Nothing to moan about here. You reset it, log back in, and look for your checkout button.</p>
+
+        <p>Except your saved address is completely gone. Wiped from our own Milky Way.</p>
+
+        <p>No problem, you’ll just type it in. But the input box won't let you type text anymore; a new feature forces you to manually pin your exact location on a tiny, lagging digital map. After two minutes of pinching and zooming, you finally find your building, or what it seems to be like yours, your annoying neighbour may be getting a free breakfast today after all.</p>
+
+        <p>Next step: find the restaurant. But the UI designers have played musical chairs overnight. The "favorites" tab has vanished, replaced by a maze of new promotional categories. A few accidental misclicks and wrong turns later, you finally track down your food.</p>
+
+        <p>"Let’s go," you whisper, tapping checkout.</p>
+
+        <p>Not so fast. A new pop-up browser tab opens. Because of new compliance regulations, the app can no longer process your card natively. You are redirected to your bank’s app to authenticate. While you’re there, you have to fill out a newly mandated health questionnaire confirming under penalty of law that you don't have a peanut allergy.</p>
+
+        <p>Oh, and just in case you happen to be a highly sophisticated artificial intelligence trying to illegally buy scrambled eggs, you have to complete a Know Your Customer (KYC) check. Upload the ID, take a selfie, blink for the camera.</p>
+
+        <p>You do it all. You push the final button. You wait. You take a slow, agonizing sip of your now-lukewarm coffee while staring at a spinning loading wheel.</p>
+
+        <p>Boom. Internal Server Error: Service Not Available.</p>
+
+        <p>Before this shiny new update went live, someone in a meeting room called this "a major milestone for digital transformation." In reality? Someone forgot to debug the code, skipped the user-acceptance testing, and pushed a broken update to production.</p>
+
+        <p>Throughout my time working in the corporate tech sector, I’ve noticed a strange trend that nobody seems to want to admit.</p>
+
+        <p>We constantly talk about digitalization as the ultimate tool for speed — and it’s the definitive selling point for every transformation. We spend millions on platforms, migrate infrastructure to new environments and the cloud, and automate every single workflow we can get our hands on. The promise is always the same: efficiency.</p>
+
+        <p>But here is what I am actually seeing: many of these digitized processes now take significantly longer than the old manual workflows they replaced. What was bought to speed us up is functioning as a brake.</p>
+
+        <!-- <h2> = υπότιτλος του άρθρου, <h3> = μικρότερος υπότιτλος. -->
+        <h2>But now, it’s 9:00 AM. Time to work.</h2>
+
+        <p>Let me swap my style here.</p>
+
+        <p>Let's step away from the breakfast table, put on the corporate tech cap, and analyze this through a more academic, organizational point of view. Because the reality is, the food app disaster isn't an isolated incident of bad software design. It is a perfect micro-mirror of a crisis happening live on modern enterprise architecture.</p>
+
+        <p>When we step into the office, the exact same digital friction awaits us—only this time, it is backed by a multimillion-dollar budget and forced upon a captive workforce under the banner of "operational excellence."</p>
+
+        <p>This digital slowdown doesn’t happen by accident. It is driven by three distinct architectural and the predictable ways we, as humans, sabotage our own tech rollouts.</p>
+
+        <h2>The core breakdown: How digitalization breeds bureaucracy</h2>
+
+        <h3>The data-entry trap (automating the past)</h3>
+
+        <p>The core issue is lack of analytical skills when designing new digital procedures. Instead of analyzing a workflow to cut the waste, teams simply copy-paste a broken, paper-based process onto a screen.</p>
+
+        <p>When an organization fails to re-engineer its operations before introducing software, digitalization stops being a tool for optimization. Instead, it becomes an exercise in translation. We take a legacy process—originally designed around the physical constraints of ink and paper—and map it directly onto a digital interface.</p>
+
+        <p>The structural consequence of this approach is the transformation of skilled, high-value work into an administrative data-entry job. Employees end up doing the work twice: once to actually solve the problem or deliver the core technical service, and a second time to manually log every single detail into the PC just to satisfy the system's mandatory fields.</p>
+
+        <p>From an academic perspective, this is a failure of business process re-engineering (BPR). Rather than utilizing technology to eliminate extra steps, the system institutionalizes them. It creates a secondary, artificial workload where the primary objective is no longer output, but rather database compliance. We have not eliminated the bureaucracy; we have digitalized the data entry. The company didn’t eliminate the administrative overhead; they just shifted the secretarial workload directly onto their highest-paid specialists.</p>
+
+        <h3>Fighting the Tool vs. Human Habits</h3>
+
+        <p>We regularly deploy clunky, counter-intuitive interfaces and expect immediate adoption from professionals who just want to get their work done. There is often a complete disregard for actual user experience (UX) and how people naturally work.</p>
+
+        <p>In many corporate environments, software is based on a feature checklist by decision-makers who will never actually have to use it. After all, how a human being interacts with the screen becomes an afterthought.</p>
+
+        <p>Consider the classic corporate training session for a new platform. A consultant stands in front of a room of professionals and spends three hours explaining how to navigate a maze of drop-down menus, hidden tabs, and possible error codes. The internal dialogue of every employee in that room is exactly the same: “I could have written this down on a sticky note and finished it three hours ago.”</p>
+
+        <p>When a tool is frustrating to use, it doesn't empower the workforce; it chokes them.</p>
+
+        <p>Human habits are incredibly resilient; over years of working, we naturally look for the path of least resistance. When a new corporate interface introduces hurdles—like non-standard navigation and five extra clicks just to save a file, it forces employees to fight the software just to do their basic jobs.</p>
+
+        <p>We end up trading a fast human process for a frustrating digital bottleneck, causing an immediate drop in speed and driving employees to find unofficial workarounds just to survive their day.</p>
+
+        <h3>The too many tabs syndrome</h3>
+
+        <p>We have fallen into the trap of deploying a specific, isolated software for every single job function. Take a look at a modern corporate workstation on any given Wednesday.</p>
+
+        <p>Instead of keeping things connected, companies routinely purchase completely independent platforms for specialized tasks—one for HR, one for customer management, another for time tracking, and of course, a few separate instances of Jira for project management.</p>
+
+        <p>Because these tools don't talk to each other natively, you will see a professional staring at 15 open browser tabs, frantically copying data from one window to another just to complete a single task that used to take a quick, two-minute conversation.</p>
+
+        <p>Let's trace a typical modern workflow:</p>
+
+        <!-- <ol> = αριθμημένη λίστα: εδώ η σειρά των βημάτων έχει σημασία. -->
+        <ol class="article-list">
+          <li>You receive a client update in Tab 1 (Internal Communication Tool).</li>
+          <li>You look up the client's profile in Tab 2 (CRM) to find their contract number.</li>
+          <li>You open Tab 3 (Financial Ledger) to check if their latest invoice went through.</li>
+          <li>You open Tab 4 (Jira) to find the specific epic, create a new sub-task, manually link it to three other tickets, assign it to yourself, and move the card from "Backlog" to "In Progress".</li>
+          <li>You open Tab 5 (Project Management Tracker) to update the separate status for leadership, because leadership doesn't look at Jira.</li>
+          <li>You copy the milestone link and paste it back into Tab 1.</li>
+        </ol>
+
+        <p>The human being is forced to act as the manual, human bridge between all these disconnected systems. This is the ultimate irony of modern digitalization: your primary value shifts from high-level problem solving to functioning as human middleware. You are spending your time performing endless copy-paste operations across fragmented browser tabs, just to keep five different tools updated with the exact same information.</p>
+
+        <p>But hey, at least the buttons look modern.</p>
+
+        <h3>The Arial Font Paradox</h3>
+
+        <p>We didn't actually fix the workflow; we just gave our old, fragmented bureaucracy a beautiful, sleek UI. It is the corporate equivalent of taking a messy, barely legible handwritten note and changing the font to Arial. The presentation is clean, but the message is still unreadable. We just made the friction look pretty.</p>
+
+        <p>(Oh yes, and don’t forget that when making a simple software access request, it now has to go through 15 different levels of automated checking, background validation, and regional director sign-offs first. But that’s a paradox to be discussed in a future article).</p>
+
+        <h2>The institutional fallout: The invisible costs of digital friction</h2>
+
+        <p>When digital transformation fails to account for process optimization and human centricity, the organization incurs severe operational penalties. Because these penalties are systemic rather than transactional, they rarely surface on standard IT deployment dashboards or quarterly project management office (PMO) reports. Instead, they manifest as two distinct forms of organizational drag.</p>
+
+        <h3>The hidden time thief (and the math behind the slowness)</h3>
+
+        <p>When software is poorly integrated and hard to use, it acts as an invisible tax on everyone's time.</p>
+
+        <p>Every single time a screen forces you into redundant data entry, or makes you copy information from one system to another just to bridge a gap, you actually use a brake to your work speed.</p>
+
+        <p>Let’s look at the actual math behind this, because the numbers are always super fun for me. If a professional loses an average of just 4 minutes every hour fighting a clunky user interface, copy-pasting data across browser tabs, or waiting out un-debugged error screens, that adds up to about 32 minutes of lost time per standard workday. Over a single year, that translates to over 130 hours of lost productivity per employee.</p>
+
+        <p>Now, look at the big picture. If you aggregate that across a larger company employing, say, 5,000 professionals, the organization is effectively burning over 650,000 hours of working time every single year on artificial administrative work.</p>
+
+        <p>The paradox is stark: the very technology bought to eliminate waste and save time ends up creating a massive, digitized bottleneck on an institutional scale.</p>
+
+        <h3>Brain fry and the secret "Excel rebellion"</h3>
+
+        <p>Forcing people to constantly jump between a messy, disconnected pile of software environments causes serious mental exhaustion.</p>
+
+        <p>When the mental energy required to just operate a tool is higher than the energy needed to solve the actual business problem, two things happen at the same time: data quality drops, and team morale breaks.</p>
+
+        <p>When your workforce has to spend more energy fighting software bureaucracy than fighting the market competition, the system becomes the enemy. This frustration triggers a very natural, quiet rebellion on the ground.</p>
+
+        <p>To bypass clunky, mandatory corporate systems and actually get their work done on time, employees quietly start using unauthorized workarounds. They build hidden, local Excel spreadsheets on their desktops, keep manual paper sticky notes, or use third-party apps. Consequently, the company completely loses visibility and security control, completely defeating the original point of the big digitalization strategy.</p>
+
+        <h2>The strategic remedy: subtraction before addition</h2>
+
+        <p>To rescue digitalization from its own bureaucratic weight, leadership needs a completely different mindset. Throwing expensive, advanced software on top of a broken framework doesn’t create a modern company—it just creates a very expensive, high-speed bottleneck. True optimization comes down to two simple, non-negotiable principles.</p>
+
+        <h3>Fix the process before you buy the licenses</h3>
+
+        <p>If a manual workflow is inefficient and slow, digitizing it will only automate the inefficiency. It just gives you a high-speed disaster.</p>
+
+        <p>Technology is simply a multiplier; it multiplies whatever design you feed it.</p>
+
+        <p>Before a single line of code is written, leadership or just an analyst needs the discipline to sit down and deconstruct the workflow on a clean whiteboard. Every single step must be questioned:</p>
+
+        <!-- <ul> = λίστα με κουκκίδες: ερωτήσεις χωρίς συγκεκριμένη σειρά. -->
+        <ul class="article-list">
+          <li>What is the absolute minimum number of human steps required to finish this task?</li>
+          <li>Are these mandatory data fields actually useful, or are they just old habits?</li>
+          <li>Can we completely eliminate this endless approval loop?</li>
+        </ul>
+
+        <p>If you can’t make a process lean, logical, and fast using a simple marker on a whiteboard, an enterprise software platform will never do it for you. True transformation is about subtraction, not addition. It’s about clearing the mess before you walk over it.</p>
+
+        <h3>Build connected bridges, not isolated islands</h3>
+
+        <p>The era of buying isolated, specialized tools for isolated problems has to stop. Every single standalone platform added to a tech stack that doesn't natively communicate with the rest of your systems is an operational hazard. It guarantees the continuation of the "Too Many Tabs" syndrome, turning human workers into manual data-entry bridges.</p>
+
+        <p>True digitalization means data moves effortlessly behind the scenes without human intervention. Systems must talk to systems natively. The ultimate benchmark of a great tech setup isn't how many shiny modern tools are available to the employee, but how invisible the tech actually is. The worker should only have to focus on doing their actual job, completely freed from the mind-numbing task of copying data between browser windows.</p>
+
+        <h2>Rewriting the Story</h2>
+
+        <p>Digitalization was never supposed to be about turning highly skilled corporate professionals into manual system integrators or frustrated data-entry clerks. It was supposed to liberate them. It was engineered to absorb the mundane, repetitive, and robotic tasks of the corporate world, leaving the human capital free to innovate, strategize, and solve complex market problems.</p>
+
+        <p>When we look at the slow-motion trainwreck of a broken system deployment, the lesson is clear. If we want the competitive speed and agility we were promised at the dawn of the digital age, we must stop focusing on the software licenses and start focusing on the design.</p>
+
+        <p>Let’s stop just changing the font.</p>
+
+        <p>Let’s actually rewrite the story.</p>
+
+        <p><strong>P.S.</strong></p>
+
+        <p>Oh, and you don’t have to be an experienced reader to find the parts where I used AI for an idea or better writing. It’s somewhere there and it’s obvious. But after all, that is the purpose of tools. It took me an evening to write this piece that I myself declare as an article. It would have taken me three evenings to write completely by myself. So?</p>
+
+        <p><strong>P.S.2</strong></p>
+
+        <p>My English is good, but me Greek, so thank you AI for fixing a couple of errors here and there!</p>
+
+        <!-- Κουμπιά στο τέλος: πίσω στα άρθρα, ή στο ίδιο άρθρο στο LinkedIn (τα στυλ .btn είναι στην ενότητα 7 του CSS). -->
+        <div class="btn-group article-actions">
+          <a href="articles.html" class="btn btn-primary">&larr; All articles</a>
+          <a href="https://www.linkedin.com/pulse/one-where-new-software-slows-everyone-down-ioannis-rempelos-wyzpf/" target="_blank" rel="noopener" class="btn btn-secondary">Read it on LinkedIn</a>
+        </div>
+
+      </article>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER: ίδιο σε όλες τις σελίδες ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Ioannis Rempelos</p>
+
+    <p class="footer-links">
+      <!-- Το email αφαιρέθηκε προσωρινά για λόγους ασφαλείας (spam).
+           Η επικοινωνία γίνεται μέσω LinkedIn. -->
+      <!-- Link προς το προφίλ LinkedIn.
+           target="_blank" = ανοίγει σε νέα καρτέλα, rel="noopener" = μέτρο ασφαλείας. -->
+      <a href="https://www.linkedin.com/in/ioannis-rempelos/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>
