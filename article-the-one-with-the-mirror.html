@@ -58,6 +58,16 @@
         <!-- Link επιστροφής στη λίστα των άρθρων. Το &larr; είναι το βελάκι ←. -->
         <p class="article-back"><a href="articles.html">&larr; All articles</a></p>
 
+        <!-- Η εικόνα του άρθρου (cover), όπως στο LinkedIn.
+             <figure> = "πλαίσιο" για μια εικόνα.
+             alt = περιγραφή της εικόνας για όσους δεν τη βλέπουν (π.χ. τυφλοί χρήστες με screen reader).
+             width/height = οι πραγματικές διαστάσεις: ο browser κρατά τον χώρο πριν φορτώσει η εικόνα,
+             ώστε το κείμενο να μην "πηδάει". Το CSS μετά τη μικραίνει ώστε να χωράει στην οθόνη. -->
+        <figure class="article-cover">
+          <img src="images/corporate-friends.webp" width="1280" height="719"
+               alt="Illustration titled Corporate Friends: an orange couch in front of a park fountain, with a guitar, a café menu board, a stained-glass lamp and Business Week newspapers on the coffee table.">
+        </figure>
+
         <!-- Ο συγγραφέας και η ημερομηνία, όπως εμφανίζονται στο LinkedIn.
              <time datetime="..."> = η ημερομηνία σε μορφή που καταλαβαίνουν και οι μηχανές. -->
         <div class="article-author">

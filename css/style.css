@@ -719,6 +719,30 @@ main {
   margin-bottom: 1.25rem;
 }
 
+/* Η εικόνα του άρθρου: πιάνει όλο το πλάτος της στήλης, με στρογγυλές γωνίες και σκιά.
+   height: auto = κρατά τις αναλογίες της όταν μικραίνει στο κινητό. */
+.article-cover {
+  margin: 0 0 2rem;
+}
+
+.article-cover img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Η μικρή εικόνα στην κάρτα της σελίδας Articles.
+   aspect-ratio + object-fit: cover = κόβει την εικόνα σε σταθερό σχήμα 16:9 χωρίς να την παραμορφώνει. */
+.card .card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+  margin-bottom: 1rem;
+}
+
 /* Το link "← All articles" στην αρχή. */
 .article-back {
   font-size: var(--text-small);
