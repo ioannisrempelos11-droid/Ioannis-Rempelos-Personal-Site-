@@ -35,14 +35,19 @@
 
   <main>
 
-    <!-- ----- PAGE HERO: η χρωματιστή ζώνη στην κορυφή της σελίδας -----
-         Το χρώμα έρχεται από την κλάση του <body> (δες το CSS). -->
+    <!-- ----- PAGE HERO: η λοξή χρωματιστή ζώνη στην κορυφή της σελίδας -----
+         Τα χρώματα έρχονται από την κλάση του <body> (δες το CSS, ενότητα 4). -->
     <section class="page-hero">
-      <!-- Το .container κρατάει τον τίτλο στο ίδιο πλάτος με το υπόλοιπο περιεχόμενο. -->
-      <div class="container">
-        <!-- Μικρός αριθμός ενότητας πάνω από τον τίτλο (ύφος Gumroad). -->
-        <p class="page-hero-number">04</p>
-        <h1>Certifications, Core Skills and Languages</h1>
+      <!-- Η χρωματιστή ζώνη και οι γραμμές στοίχισης είναι μόνο διακόσμηση (aria-hidden). -->
+      <div class="hero-band" aria-hidden="true"></div>
+      <div class="hero-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <!-- Μικρός αριθμός ενότητας πάνω από τον τίτλο. -->
+          <p class="page-hero-number">04</p>
+          <h1>Certifications, Core Skills and Languages</h1>
+        </div>
       </div>
     </section>
 

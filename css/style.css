@@ -141,43 +141,99 @@ main {
 
 /* ----- 4β. Χρώμα κάθε σελίδας -----
    Κάθε σελίδα έχει στο <body> μια κλάση, π.χ. <body class="page-education">.
-   Εδώ λέμε: σε αυτή τη σελίδα, το --color-accent είναι το πορτοκαλί.
-   Ό,τι χρησιμοποιεί το --color-accent (ζώνη τίτλου, links, γραμμή στο μενού)
-   αλλάζει αυτόματα χρώμα. */
-.page-about      { --color-accent: var(--color-about); }
-.page-experience { --color-accent: var(--color-experience); }
-.page-education  { --color-accent: var(--color-education); }
-.page-skills     { --color-accent: var(--color-skills); }
-.page-articles   { --color-accent: var(--color-articles); }
-.page-humor      { --color-accent: var(--color-humor); }
+   Εδώ λέμε ποια χρώματα της παλέτας ανήκουν σε κάθε σελίδα:
+   --color-accent   = το κύριο χρώμα της σελίδας (ζώνη, links, μενού, γραφικό)
+   --color-accent-2 = ένα "γειτονικό" χρώμα, μόνο για να ζωντανέψει η διαβάθμιση */
+.page-about      { --color-accent: var(--color-about);      --color-accent-2: var(--color-articles); }
+.page-experience { --color-accent: var(--color-experience); --color-accent-2: var(--color-about); }
+.page-education  { --color-accent: var(--color-education);  --color-accent-2: var(--color-articles); }
+.page-skills     { --color-accent: var(--color-skills);     --color-accent-2: var(--color-experience); }
+.page-articles   { --color-accent: var(--color-articles);   --color-accent-2: var(--color-education); }
+.page-humor      { --color-accent: var(--color-humor);      --color-accent-2: var(--color-skills); }
 
 
-/* ----- 4γ. Page hero: η χρωματιστή ζώνη στην κορυφή (ύφος Spotify) ----- */
+/* ----- 4γ. Page hero: λοξή χρωματιστή ζώνη + κάρτα με γραφικό -----
+   Δομή στο HTML:
+   <section class="page-hero">
+     <div class="hero-band"></div>     ← η λοξή χρωματιστή ζώνη (φόντο)
+     <div class="hero-guides"></div>   ← οι διακεκομμένες γραμμές στοίχισης
+     <div class="container hero-inner">
+       <div class="hero-text"> αριθμός + τίτλος </div>
+       <div class="dash"> η λευκή κάρτα με το γραφικό </div>
+     </div>
+   </section> */
 .page-hero {
-  color: #ffffff;           /* λευκά γράμματα πάνω στο χρώμα */
+  /* "relative": τα στοιχεία με "absolute" μέσα του τοποθετούνται σε σχέση με αυτό. */
+  position: relative;
+  overflow: hidden;         /* ό,τι βγαίνει έξω από την ενότητα κρύβεται */
 
-  /* Απλό χρώμα για πολύ παλιούς browsers που δεν καταλαβαίνουν τα παρακάτω. */
+  /* Το ύψος της λοξής άκρης: πόσο πιο ψηλά τελειώνει η ζώνη δεξιά απ' ό,τι αριστερά. */
+  --slant: 4rem;
+
+  /* Ο χώρος κάτω από τον τίτλο είναι πάντα λίγο μεγαλύτερος από τη λοξή άκρη.
+     Έτσι κανένας τίτλος, όσο μακρύς κι αν είναι, δεν "πέφτει" πάνω στο λευκό. */
+  padding-bottom: calc(var(--slant) + 1.5rem);
+}
+
+/* Η χρωματιστή ζώνη: απλώνεται πίσω από όλη την ενότητα. */
+.hero-band {
+  position: absolute;
+  inset: 0;                 /* inset: 0 = κολλάει σε όλες τις άκρες (πάνω, δεξιά, κάτω, αριστερά) */
+
+  /* Απλό χρώμα για πολύ παλιούς browsers. */
   background-color: var(--color-accent);
 
-  /* Δύο "στρώσεις" φόντου, η μία πάνω στην άλλη:
-     1) radial-gradient: μια απαλή λευκή "λάμψη" πάνω δεξιά, για ζωντάνια.
-     2) linear-gradient: διαβάθμιση από το χρώμα της σελίδας προς μια πιο
-        σκούρα εκδοχή του. Το color-mix ανακατεύει το χρώμα με 45% μαύρο. */
+  /* "Mesh gradient": πολλές στρώσεις διαβάθμισης, η μία πάνω στην άλλη (ύφος Stripe).
+     1) πάνω δεξιά: το γειτονικό χρώμα, λίγο πιο ανοιχτό
+     2) δεξιά στη μέση: μια φωτεινή "λάμψη" (μακριά από τον τίτλο, για να διαβάζεται)
+     3) κάτω αριστερά: πιο σκούρο, πίσω από τον τίτλο
+     4) η βάση: από σκούρο προς το κύριο χρώμα */
   background-image:
-    radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.25), transparent 45%),
-    linear-gradient(160deg, var(--color-accent) 0%, color-mix(in srgb, var(--color-accent) 55%, #000000) 100%);
+    radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--color-accent-2) 85%, #ffffff) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 55%, color-mix(in srgb, var(--color-accent) 55%, #ffffff) 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 100%, color-mix(in srgb, var(--color-accent) 55%, #000000) 0%, transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--color-accent) 80%, #000000) 0%, var(--color-accent) 60%);
+
+  /* clip-path "κόβει" τη ζώνη σε σχήμα. Τα 4 σημεία είναι οι γωνίες (x y):
+     πάνω-αριστερά, πάνω-δεξιά, δεξιά "--slant" πιο ψηλά από το τέλος, κάτω-αριστερά.
+     Έτσι η κάτω άκρη γίνεται λοξή: ψηλότερα δεξιά, χαμηλότερα αριστερά (εκεί είναι ο τίτλος). */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
 }
 
-/* Περισσότερος χώρος πάνω και κάτω από τον τίτλο μέσα στη ζώνη. */
-.page-hero .container {
+/* Οι διακεκομμένες κάθετες γραμμές στοίχισης (το "OCD" άγγιγμα). */
+.hero-guides {
+  position: absolute;
+  inset: 0;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;  /* 5 γραμμές σε ίσες αποστάσεις */
+  pointer-events: none;            /* δεν "πιάνουν" τα κλικ του ποντικιού */
+}
+
+.hero-guides i {
+  border-left: 1px dashed rgba(24, 24, 27, 0.1);
+}
+
+/* Το περιεχόμενο της ζώνης (πάνω από τη ζώνη και τις γραμμές). */
+.page-hero .hero-inner {
+  position: relative;       /* ώστε να εμφανίζεται ΠΑΝΩ από τα absolute στοιχεία */
+  display: grid;
+  gap: 2rem;
   padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-bottom: 0;
 }
 
-/* Ο τίτλος μέσα στη ζώνη είναι λευκός. */
+.hero-text {
+  color: #ffffff;
+}
+
+/* Ο τίτλος μέσα στη ζώνη: λευκός, με πολύ απαλή σκιά για καλύτερη ανάγνωση. */
 .page-hero h1 {
   color: #ffffff;
   margin-bottom: 0;
+  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.12);
 }
 
 /* Ο μικρός αριθμός ενότητας (π.χ. "03"): σε ένα διάφανο "χάπι" με περίγραμμα. */
@@ -190,6 +246,150 @@ main {
   margin-bottom: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ----- 4δ. Η λευκή κάρτα-"dashboard" με το γραφικό ----- */
+.dash {
+  justify-self: center;     /* στο κέντρο της στήλης της */
+  width: min(100%, 360px);  /* 360px, αλλά ποτέ πιο φαρδιά από την οθόνη */
+  background-color: var(--color-bg);
+  border-radius: 16px;
+  /* Αρνητικό κάτω περιθώριο: η κάρτα "κρέμεται" κάτω από τη λοξή άκρη της ζώνης. */
+  margin-bottom: calc(-1 * var(--slant));
+  /* Δύο σκιές μαζί: μία μεγάλη και απαλή, μία μικρότερη και πιο κοντά. */
+  box-shadow:
+    0 30px 60px -20px rgba(17, 24, 39, 0.35),
+    0 12px 24px -12px rgba(17, 24, 39, 0.2);
+  transition: transform 0.4s ease;
+}
+
+/* Όταν περνάει το ποντίκι πάνω από τη ζώνη, η κάρτα ανεβαίνει λίγο. */
+.page-hero:hover .dash {
+  transform: translateY(-6px);
+}
+
+/* Η μπάρα στην κορυφή της κάρτας: τελίτσες, τίτλος και ετικέτα κατάστασης. */
+.dash-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #f0f0f3;
+  font-size: 0.78rem;
+}
+
+/* Οι τρεις γκρι τελίτσες, σαν παράθυρο εφαρμογής. */
+.dash-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dash-dots b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-border);
+}
+
+.dash-title {
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+/* Η ετικέτα δεξιά (π.χ. "Sorted"): χρώμα σελίδας σε πολύ απαλό φόντο. */
+.dash-status {
+  margin-left: auto;        /* "auto" αριστερά = σπρώχνεται τέρμα δεξιά */
+  font-weight: 600;
+  color: var(--color-accent);
+  background-color: color-mix(in srgb, var(--color-accent) 10%, #ffffff);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.dash-body {
+  padding: 1.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ----- 4ε. Γραφικά "από το χάος στην τάξη" (κοινή συμπεριφορά) -----
+   Κάθε γραφικό είναι ένα <div class="gfx"> με πολλά <span> μέσα (τελίτσες, μπάρες...).
+   Κάθε <span> έχει στο HTML δικές του τιμές "χάους":
+     --x, --y = πόσο μετακινείται,  --r = πόσο γέρνει,  --sx = πόσο "μαζεύει" (πλάτος)
+     --i      = ο αύξων αριθμός του (για να κινούνται το ένα μετά το άλλο)
+   Η κανονική του θέση είναι η "τάξη". Το "χάος" είναι οι παραπάνω τιμές. */
+.gfx {
+  padding: 14px;
+  border-radius: 10px;
+  /* Πλέγμα "χαρτιού μιλιμετρέ" πίσω από το γραφικό, στο χρώμα της σελίδας (7%). */
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.gfx > span {
+  display: block;
+  /* Η επιστροφή στην τάξη: ομαλή, με ένα μικρό "τίναγμα" στο τέλος (cubic-bezier). */
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  /* Κάθε κομμάτι ξεκινάει λίγο μετά το προηγούμενο (18ms επί τον αριθμό του). */
+  transition-delay: calc(var(--i) * 18ms);
+  /* Όταν ανοίγει η σελίδα: η κίνηση "settle" (από το χάος στην τάξη), μία φορά. */
+  animation: settle 1.4s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards;
+  animation-delay: calc(0.2s + var(--i) * 25ms);
+}
+
+/* Η κίνηση: ξεκινάει από τις τιμές "χάους" και καταλήγει στην κανονική θέση.
+   Το "backwards" παραπάνω κρατάει κάθε κομμάτι στο χάος μέχρι να έρθει η σειρά του. */
+@keyframes settle {
+  from {
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
+    opacity: 0.3;
+  }
+}
+
+/* Ποντίκι πάνω στη ζώνη → όλα πάνε στο χάος. Φεύγει το ποντίκι → γυρίζουν στην τάξη. */
+.page-hero:hover .gfx > span {
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
+  transition-delay: 0s;
+}
+
+/* Όσοι έχουν ζητήσει λιγότερη κίνηση: βλέπουν μόνο την τελική "τάξη", χωρίς κινήσεις. */
+@media (prefers-reduced-motion: reduce) {
+  .gfx > span,
+  .dash {
+    animation: none;
+    transition: none;
+  }
+
+  .page-hero:hover .gfx > span,
+  .page-hero:hover .dash {
+    transform: none;
+  }
+}
+
+
+/* ----- 4στ. Γραφικό 1 (About me): μονόγραμμα IR από τελίτσες ----- */
+.gfx-monogram {
+  display: grid;
+  grid-template-columns: repeat(9, 12px);  /* 9 στήλες των 12px */
+  gap: 9px;
+}
+
+/* Κάθε τελίτσα: αχνή... */
+.gfx-monogram .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--color-accent) 14%, #ffffff);
+}
+
+/* ...εκτός από αυτές που σχηματίζουν τα γράμματα I και R. */
+.gfx-monogram .dot.on {
+  background-color: var(--color-accent);
 }
 
 
@@ -487,36 +687,6 @@ main {
 }
 
 
-/* ----- 8. Αρχική σελίδα: Hero ----- */
-.hero {
-  padding: 1rem 0 2.5rem;
-}
-
-/* Ο ρόλος πάνω από τον τίτλο: μικρά κεφαλαία γράμματα. */
-.hero-role {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;   /* λίγο περισσότερη απόσταση ανάμεσα στα γράμματα */
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: var(--color-accent);
-  margin-bottom: 0.5rem;
-}
-
-.hero-text {
-  font-size: 1.1rem;
-  color: var(--color-muted);
-  max-width: 40rem;         /* πολύ μακριές γραμμές κουράζουν, οπότε τις περιορίζουμε */
-  margin-bottom: 1.5rem;
-}
-
-/* Στο κινητό τα κουμπιά πάνε το ένα κάτω από το άλλο και πιάνουν όλο το πλάτος. */
-.hero-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-
 /* ----- 9. Αρχική σελίδα: Skills ----- */
 /* Τίτλοι ενοτήτων (h2) και καρτών (h3): μεγέθη από τις μεταβλητές. */
 h2 {
@@ -710,19 +880,25 @@ h3 {
   }
 
   /* Πιο ψηλή ζώνη τίτλου στις μεγάλες οθόνες. */
-  .page-hero .container {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+  /* Στον υπολογιστή η λοξή άκρη είναι πιο έντονη. */
+  .page-hero {
+    --slant: 7rem;
+  }
+
+  /* Δύο στήλες: τίτλος αριστερά, κάρτα δεξιά (όσο πλάτος χρειάζεται: "auto"). */
+  .page-hero .hero-inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: 4.5rem;
+  }
+
+  .hero-guides {
+    padding: 0 2rem;
   }
 
   /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
   .container {
     padding: 3rem 2rem;
-  }
-
-  /* Τα κουμπιά δίπλα-δίπλα αντί για το ένα κάτω από το άλλο. */
-  .hero-buttons {
-    flex-direction: row;
   }
 
   /* Οι κάρτες δεξιοτήτων σε 3 ίσες στήλες. */
