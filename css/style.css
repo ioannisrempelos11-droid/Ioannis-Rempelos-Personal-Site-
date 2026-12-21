@@ -139,54 +139,79 @@ main {
 }
 
 
-/* ----- 5. Header (μπάρα στην κορυφή) ----- */
+/* ----- 5. Header και μενού (ύφος Apple: λεπτό, διακριτικό, σταθερό) ----- */
 .site-header {
-  background-color: var(--color-bg-soft);
-  border-bottom: 1px solid #dde3e8;
-  padding: 1rem;
+  /* "sticky" + top: 0 = όταν κάνεις scroll, το μενού "κολλάει" στην κορυφή. */
+  position: sticky;
+  top: 0;
+  z-index: 10;              /* μένει ΠΑΝΩ από το υπόλοιπο περιεχόμενο */
 
-  /* Στο κινητό: όνομα πάνω, μενού από κάτω, όλα στο κέντρο. */
+  /* Ημιδιάφανο λευκό φόντο (το 0.8 σημαίνει 80% αδιαφάνεια)... */
+  background-color: rgba(255, 255, 255, 0.8);
+  /* ...και θόλωμα ό,τι περνάει από κάτω, σαν "θαμπό γυαλί".
+     Η γραμμή με -webkit- χρειάζεται για τον Safari. */
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--color-border);
+
+  /* Στο κινητό: όνομα πάνω, μενού από κάτω. */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;              /* απόσταση ανάμεσα στο όνομα και το μενού */
+  gap: 0.25rem;
+  padding: 0.6rem 0 0.25rem;
 }
 
-/* Το όνομα πάνω αριστερά. */
+/* Το όνομα: μικρό και κομψό, όχι "φωνακλάδικο". */
 .logo {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: var(--color-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
   text-decoration: none;    /* χωρίς υπογράμμιση */
 }
 
-/* Η λίστα του μενού. */
+/* Το <nav> πιάνει όλο το πλάτος, ώστε το μενού να μπορεί να κυλήσει στο κινητό. */
+.site-header nav {
+  width: 100%;
+}
+
+/* Η λίστα του μενού.
+   Στο κινητό: πλέγμα (grid) με 3 στήλες, άρα 2 σειρές των 3 links.
+   Έτσι και τα 6 links φαίνονται πάντα, χωρίς να κρύβεται κανένα. */
 .nav-links {
   list-style: none;         /* κρύβει τις κουκκίδες της λίστας */
-  display: flex;            /* τα links σε μία σειρά */
-  flex-wrap: wrap;          /* αν δεν χωράνε, πάνε στην επόμενη γραμμή */
-  justify-content: center;
-  gap: 0.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 ίσες στήλες */
+  padding: 0 0.5rem;
 }
 
 /* Κάθε link του μενού. */
 .nav-links a {
   display: block;
-  padding: 0.5rem 0.75rem;  /* μεγάλη περιοχή για να πατιέται εύκολα με το δάχτυλο */
-  color: var(--color-text);
+  text-align: center;
+  white-space: nowrap;      /* το "About me" δεν σπάει σε δύο γραμμές */
+  padding: 0.6rem 0.75rem;  /* αρκετά μεγάλη περιοχή για το δάχτυλο */
+  font-size: var(--text-small);
+  color: var(--color-muted);
   text-decoration: none;
-  border-radius: 4px;       /* στρογγυλεμένες γωνίες */
+  /* Μικρή, ομαλή αλλαγή χρώματος στο hover (0.2 δευτερόλεπτα). */
+  transition: color 0.2s ease;
 }
 
-/* Όταν περνάει το ποντίκι από πάνω. */
+/* Όταν περνάει το ποντίκι από πάνω: πιο σκούρο κείμενο. */
 .nav-links a:hover {
-  background-color: #e3e9ef;
+  color: var(--color-text);
 }
 
-/* Η σελίδα που είναι ανοιχτή τώρα. */
+/* Η σελίδα που είναι ανοιχτή τώρα: σκούρο, έντονο κείμενο
+   και μια λεπτή γραμμή από κάτω στο χρώμα της σελίδας. */
 .nav-links a.active {
-  background-color: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-text);
+  font-weight: 600;
+  /* box-shadow "inset" = σκιά ΜΕΣΑ στο στοιχείο. Εδώ τη χρησιμοποιούμε
+     για να ζωγραφίσουμε μια γραμμή 2px στο κάτω μέρος. */
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
 
@@ -420,10 +445,28 @@ h3 {
 @media (min-width: 768px) {
 
   /* Header: όνομα αριστερά, μενού δεξιά, σε μία γραμμή. */
+  /* Header: όνομα αριστερά, μενού δεξιά, σε μία λεπτή γραμμή. */
   .site-header {
     flex-direction: row;
     justify-content: space-between;
-    padding: 1rem 2rem;
+    padding: 0 2rem;
+  }
+
+  /* Στον υπολογιστή το μενού χωράει, οπότε δεν χρειάζεται να πιάνει όλο το πλάτος. */
+  .site-header nav {
+    width: auto;
+  }
+
+  /* Στον υπολογιστή: όλα τα links σε μία γραμμή, με flexbox αντί για grid. */
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0;
+  }
+
+  /* Λίγο πιο ψηλά links, για να γεμίσει το ύψος της μπάρας. */
+  .nav-links a {
+    padding: 1rem 0.75rem;
   }
 
   /* Περισσότερος "αέρας" γύρω από το περιεχόμενο. */
