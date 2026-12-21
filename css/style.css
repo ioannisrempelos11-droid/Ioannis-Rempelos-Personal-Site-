@@ -320,7 +320,7 @@ summary:focus-visible {
 
 /* Οι τίτλοι των άρθρων είναι μεγάλοι σε μήκος, άρα λίγο μικρότερα γράμματα. */
 .hero-article h1 {
-  font-size: clamp(2.1rem, 1rem + 4.8vw, 4.75rem);
+  font-size: clamp(1.75rem, 0.6rem + 5.8vw, 4.75rem);
   max-width: 18ch;
 }
 
