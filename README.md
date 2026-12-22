@@ -29,4 +29,5 @@ Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little Ja
 | `files/` | Files to open or download (dissertation PDF) |
 | `_config.yml` | Keeps notes and instructions out of the published site |
 | `docs/` | Content template and progress notes |
+| `LEARNING.md` | How the site was built and why, for learning (in Greek) |
 | `CLAUDE.md` | Rules Claude follows in this project |
