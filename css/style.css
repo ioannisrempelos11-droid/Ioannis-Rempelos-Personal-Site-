@@ -665,8 +665,9 @@ mark {
   margin-bottom: 2.5rem;      /* κενό ανάμεσα στα νούμερα και στη λίστα */
 }
 
-/* Λίγο μικρότερα νούμερα εδώ, για να χωράνε τρία στη σειρά χωρίς να ακουμπάνε. */
-.degree .stat-number {
+/* Λίγο μικρότερα νούμερα εδώ (και στις γλώσσες του Skills), για να χωράνε τρία στη σειρά χωρίς να ακουμπάνε. */
+.degree .stat-number,
+.languages .stat-number {
   font-size: clamp(3.5rem, 1rem + 5vw, 5.5rem);
 }
 
@@ -685,6 +686,33 @@ mark {
 /* ::marker = η κουκκίδα της λίστας. */
 .job-tasks li::marker {
   color: var(--ac);
+}
+
+/* --- 8ε. Skills: πιστοποιήσεις, δεξιότητες, γλώσσες --- */
+/* Οι κάρτες των πιστοποιήσεων: όλες ίσες. Στο κινητό 1 στήλη (περισσότερες στην ενότητα 11). */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+/* Μια ομάδα δεξιοτήτων: τίτλος και από κάτω τα "χάπια" της. */
+.skill-group {
+  margin-top: 2.25rem;
+}
+
+.skill-group h3 {
+  margin-bottom: 0.9rem;
+}
+
+/* Μια μεγάλη δεξιότητα σπάει σε δύο γραμμές: πιο μικρές γωνίες, για να μην "τρώνε" το κείμενο. */
+.skill-group .tags li {
+  border-radius: 1.4rem;
+  line-height: 1.35;
+}
+
+.languages h2 {
+  margin-bottom: 2.5rem;
 }
 
 
@@ -889,6 +917,7 @@ mark {
     /* Κάθε κάρτα ανεβαίνει και μεγαλώνει στη θέση της καθώς μπαίνει στην οθόνη. */
     main > .slide:not(.page-hero),
     .card-grid > .card,
+    .cert-grid > .card,
     .list-section > .card {
       animation: rise linear both;
       animation-timeline: view();
@@ -975,6 +1004,11 @@ mark {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Πιστοποιήσεις: 2 στήλες. */
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .stat-grid {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
@@ -985,8 +1019,9 @@ mark {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Experience: τα τρία νούμερα σε μία σειρά. auto = κάθε στήλη όσο το περιεχόμενό της. */
-  .degree .stat-grid {
+  /* Experience και γλώσσες: τα τρία νούμερα σε μία σειρά. auto = κάθε στήλη όσο το περιεχόμενό της. */
+  .degree .stat-grid,
+  .languages .stat-grid {
     grid-template-columns: repeat(3, auto);
     justify-content: start;
     column-gap: clamp(2rem, 5vw, 5rem);
@@ -1008,6 +1043,11 @@ mark {
 
 /* Πλατιές οθόνες: η πρώτη κάρτα άρθρου έχει την εικόνα δίπλα στο κείμενο. */
 @media (min-width: 1000px) {
+  /* Πιστοποιήσεις: 3 στήλες. */
+  .cert-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .card-grid > .card:first-child {
     grid-column: 1 / -1;
     display: grid;
