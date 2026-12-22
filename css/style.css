@@ -909,8 +909,8 @@ mark {
   z-index: 20;
   right: 1rem;
   bottom: 1rem;
-  width: 4rem;
-  height: 4rem;
+  width: 4.75rem;
+  height: 4.75rem;
   border: 3px solid #ffd23f;
   border-radius: 50%;
   background-color: #6a3be0;
@@ -929,9 +929,62 @@ mark {
   transform: scale(1.08);
 }
 
-.chat-open:focus-visible {
+.chat-open:focus-visible,
+.chat-hint button:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
+}
+
+/* Το συννεφάκι αριστερά από το κουμπί: ένα κείμενο που ανοίγει το chat, και ένα x που το κρύβει. */
+.chat-hint {
+  position: fixed;
+  z-index: 20;
+  right: 6.5rem;              /* 1rem η άκρη + 4.75rem το κουμπί + λίγο κενό */
+  bottom: 1.6rem;
+  display: flex;
+  align-items: center;
+  max-width: min(15rem, 100vw - 7rem);   /* σε πολύ μικρό κινητό στενεύει, για να μη βγει έξω */
+  border-radius: 1.25rem;
+  background-color: #ffffff;
+  color: #1d1a33;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
+}
+
+/* Η μύτη του: ένα τετραγωνάκι γυρισμένο 45 μοίρες, που δείχνει το ρομπότ. */
+.chat-hint::after {
+  content: "";
+  position: absolute;
+  right: -0.35rem;
+  top: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: inherit;
+  transform: rotate(45deg);
+}
+
+.chat-hint button {
+  position: relative;         /* πάνω από τη μύτη */
+  z-index: 1;
+  padding: 0.7rem 0 0.7rem 1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+  text-align: left;
+  white-space: pre-line;      /* κρατάει την αλλαγή γραμμής του κειμένου */
+}
+
+.chat-hint .chat-hint-close {
+  flex: none;
+  align-self: stretch;
+  width: 2.5rem;              /* αρκετά μεγάλο για το δάχτυλο */
+  padding: 0;
+  font-size: 1.3rem;
+  text-align: center;
 }
 
 
@@ -1058,6 +1111,13 @@ mark {
   .chat-open {
     right: 1.5rem;
     bottom: 1.5rem;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .chat-hint {
+    right: 8rem;
+    bottom: 2.4rem;
   }
 
   .btn-group {

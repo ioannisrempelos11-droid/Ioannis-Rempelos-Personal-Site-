@@ -41,10 +41,48 @@ openButton.setAttribute("aria-expanded", "false");
 const openImage = document.createElement("img");
 openImage.src = new URL("images/trainee-robot-head.png", siteRoot);
 openImage.alt = "";
-openImage.width = 64;
-openImage.height = 64;
+openImage.width = 88;
+openImage.height = 88;
 openButton.append(openImage);
 document.body.append(openButton);
+
+/* Το συννεφάκι δίπλα στο ρομπότ. Φεύγει όταν ανοίξει το chat ή πατηθεί το x, και δεν ξαναβγαίνει στην ίδια
+   επίσκεψη: το θυμάται το sessionStorage, μια μικρή μνήμη του browser που σβήνει όταν κλείσει η καρτέλα. */
+const HINT_TEXT = "Questions about Ioannis?\nAsk me here!";   /* \n = αλλαγή γραμμής */
+let hint = null;
+
+function hideHint() {
+  hint?.remove();
+  hint = null;
+  try { sessionStorage.setItem("chat-hint", "seen"); } catch { /* κλειστή μνήμη: απλώς θα ξαναβγεί */ }
+}
+
+function hintWasSeen() {
+  try { return sessionStorage.getItem("chat-hint") === "seen"; } catch { return false; }
+}
+
+if (!hintWasSeen()) {
+  hint = document.createElement("div");
+  hint.className = "chat-hint";
+
+  const hintText = document.createElement("button");
+  hintText.type = "button";
+  hintText.textContent = HINT_TEXT;
+  hintText.addEventListener("click", () => openButton.click());   /* ανοίγει το chat, όπως το κουμπί */
+
+  const hintClose = document.createElement("button");
+  hintClose.type = "button";
+  hintClose.className = "chat-hint-close";
+  hintClose.setAttribute("aria-label", "Hide this message");
+  hintClose.textContent = "\u00d7";                               /* το σύμβολο x */
+  hintClose.addEventListener("click", () => {
+    hideHint();
+    openButton.focus({ preventScroll: true });
+  });
+
+  hint.append(hintText, hintClose);
+  openButton.before(hint);
+}
 
 /* Κατεβάζει ένα αρχείο και περιμένει να τελειώσει. */
 function load(tag, attributes) {
@@ -73,6 +111,7 @@ openButton.addEventListener("click", async () => {
     chatFiles ??= loadChat();
     await chatFiles;
     toggleChat();             /* από το chatbot.js */
+    hideHint();
   } catch {
     chatFiles = undefined;    /* π.χ. κόπηκε το internet: το επόμενο πάτημα ξαναδοκιμάζει */
   }
