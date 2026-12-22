@@ -1,0 +1,8 @@
+# Ρυθμίσεις του GitHub Pages, του εργαλείου που δημοσιεύει το site.
+# exclude = αρχεία που μένουν στο repository αλλά ΔΕΝ ανεβαίνουν στο site:
+# οι σημειώσεις και οι οδηγίες δεν είναι σελίδες για επισκέπτες.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - LEARNING.md
+  - docs

@@ -370,8 +370,8 @@ const FAQ_DATA = [
     keysEn: ["try bizdiag", "demo", "see a demo", "is bizdiag available", "buy bizdiag", "download"],
     keysEl: ["δοκιμάσω", "να δω demo", "να το δω", "διαθέσιμο"],
     keysGreeklish: ["dokimaso", "na do demo", "diathesimo"],
-    answerEn: "If there's a demo link, you'll find it on the Projects page. Otherwise, message Ioannis on LinkedIn and ask him to show it to you.",
-    answerEl: "Αν υπάρχει link για demo, θα το βρεις στη σελίδα Projects. Αλλιώς, στείλε μήνυμα στον Γιάννη στο LinkedIn και ζήτησέ του να σου το δείξει.",
+    answerEn: "Message Ioannis on LinkedIn and ask him to show it to you.",
+    answerEl: "Στείλε μήνυμα στον Γιάννη στο LinkedIn και ζήτησέ του να σου το δείξει.",
     next: ["contact-01", "proj-03"]
   },
   {
@@ -769,8 +769,8 @@ const FAQ_DATA = [
     keysEn: ["contact", "contact him", "get in touch", "email", "message him", "linkedin", "reach him", "talk to him"],
     keysEl: ["επικοινωνία", "επικοινωνήσω", "να του μιλήσω", "μήνυμα"],
     keysGreeklish: ["epikoinonia", "epikoinoniso", "na tou miliso", "minima"],
-    answerEn: "On LinkedIn: linkedin.com/in/ioannis-rempelos. You can also check the Contact page on this site.",
-    answerEl: "Στο LinkedIn: linkedin.com/in/ioannis-rempelos. Δες και τη σελίδα Contact σε αυτό το site.",
+    answerEn: "On LinkedIn: linkedin.com/in/ioannis-rempelos.",
+    answerEl: "Στο LinkedIn: linkedin.com/in/ioannis-rempelos.",
     next: ["contact-02", "proj-01"]
   },
   {
