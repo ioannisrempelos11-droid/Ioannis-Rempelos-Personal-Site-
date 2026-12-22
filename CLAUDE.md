@@ -101,7 +101,10 @@ AI / Business Analysis. Ο ιδιοκτήτης είναι αρχάριος κα
 ## Τεχνικές απαιτήσεις
 - Πρέπει να δουλεύει σωστά στο κινητό (mobile-first CSS).
 - Πρέπει να μπορεί να δημοσιευτεί με GitHub Pages: η αρχική σελίδα είναι το
-  `index.html` και όλα τα links είναι σχετικά (π.χ. `experience.html`, `css/style.css`).
+  `index.html` και όλα τα links είναι σχετικά (π.χ. `experience`, `css/style.css`).
+- Τα links προς σελίδες γράφονται χωρίς `.html` (π.χ. `experience`, `../skills`, και `./` για την αρχική): το GitHub Pages βρίσκει
+  μόνο του το αρχείο. Τα αρχεία κρατούν το `.html`. Με διπλό κλικ στον υπολογιστή το μενού δεν δουλεύει, μόνο στο site ή σε τοπικό server.
+- Όταν αλλάζει όνομα μια σελίδα, το παλιό αρχείο μένει και στέλνει στη νέα (όπως το `humor.html`).
 
 ## Δομή (μία σελίδα για κάθε ενότητα, με αυτή τη σειρά στο μενού)
 1. `index.html`: About me (αρχική σελίδα)
@@ -109,7 +112,7 @@ AI / Business Analysis. Ο ιδιοκτήτης είναι αρχάριος κα
 3. `education.html`: Education
 4. `skills.html`: Certifications, Core Skills and Languages (στο μενού: "Skills")
 5. `articles.html`: Articles and Publications (στο μενού: "Articles")
-6. `not-corporate-corner.html`: Not Corporate Corner (ίδιο όνομα και στο μενού). Ό,τι δεν είναι δουλειά: πρώτα το mini game
+6. `corner.html`: Not Corporate Corner (ίδιο όνομα και στο μενού). Ό,τι δεν είναι δουλειά: πρώτα το mini game
    και μετά ό,τι άλλο δώσει ο ιδιοκτήτης. Κάθε θέμα είναι μία κάρτα (`slide tone-...`), η μία κάτω από την άλλη
 
 - Δεν υπάρχει σελίδα Contact: το LinkedIn μπαίνει στο footer κάθε σελίδας.
