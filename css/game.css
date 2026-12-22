@@ -1,0 +1,690 @@
+/* =====================================================================
+   game.css: η εμφάνιση του παιχνιδιού στο Not Corporate Corner.
+   Φορτώνει μόνο σε αυτή τη σελίδα. Χρώματα, γράμματα, κουμπιά και κάρτες
+   έρχονται από το css/style.css. Εδώ είναι μόνο όσα έχει επιπλέον το παιχνίδι.
+
+   Οι κλάσεις "playing" και "in-round" μπαίνουν στο <html> από το js/game.js.
+   ===================================================================== */
+
+/* ----- 1. Η αρχική κάρτα ----- */
+.game-start {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.game-start .btn {
+  margin-top: 1.5rem;
+}
+
+.game-start h1 + #game-start {
+  margin-top: 1.25rem;
+}
+
+.game-robot {
+  width: 100%;
+  height: 220px;
+}
+
+/* Στο κινητό το ρομπότ της αρχής είναι μικρό, δίπλα στο "06": το "Clock in" φαίνεται χωρίς scroll. */
+@media (max-width: 767px) {
+  .game-start .game-robot {
+    position: absolute;
+    top: -1rem;
+    right: 0;
+    width: 6rem;
+    height: 6.25rem;
+  }
+}
+
+.game-robot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Τα κουμπιά του παιχνιδιού είναι <button>: παίρνουν τη γραμματοσειρά της σελίδας, όχι του browser. */
+.game-start .btn,
+.game .btn {
+  min-height: 44px;           /* άνετα για το δάχτυλο */
+  font: inherit;
+  font-weight: var(--weight-strong);
+  touch-action: manipulation; /* δύο γρήγορα πατήματα δεν κάνουν ζουμ */
+}
+
+.game .btn-secondary {
+  background-color: transparent;
+}
+
+.game .btn-secondary:hover {
+  background-color: var(--fg);
+}
+
+/* Περίγραμμα για το πληκτρολόγιο, όπως στα links. */
+.game-start :focus-visible,
+.game :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.game .btn-primary:focus-visible,
+.game-start .btn:focus-visible {
+  outline-color: var(--fg);
+}
+
+/* Αυτά παίρνουν το focus μόνο από τον κώδικα, για να συνεχίζει σωστά το πληκτρολόγιο. */
+.round-body:focus,
+.round-result:focus {
+  outline: none;
+}
+
+/* Ο διακόπτης "No timer". */
+.no-timer-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  font-weight: var(--weight-medium);
+}
+
+.no-timer-switch input {
+  appearance: none;           /* κρύβει το κουτάκι του browser, για να το σχεδιάσουμε εμείς */
+  flex: none;
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+}
+
+/* Η μπίλια του διακόπτη. */
+.no-timer-switch input::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: var(--fg);
+}
+
+.no-timer-switch input:checked {
+  background-color: var(--fg);
+}
+
+.no-timer-switch input:checked::before {
+  left: auto;
+  right: 0.2rem;
+  background-color: var(--bg);
+}
+
+
+/* ----- 2. Όσο παίζεται ----- */
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.game:empty {
+  display: none;
+}
+
+/* --head = το ύψος του μενού όταν μένει στην κορυφή (το μετράει το js/game.js).
+   --top  = πόσο χώρο πιάνουν στην κορυφή το μενού και η μπάρα μαζί. */
+.playing {
+  --bar: 3.25rem;
+  --top: calc(var(--head, 0px) + var(--bar));
+
+  /* Κάθε κάρτα "κουμπώνει" στη θέση της στο scroll. proximity = μόνο όταν είναι ήδη κοντά,
+     ώστε κανείς να μην εγκλωβίζεται: μπορεί πάντα να φύγει πάνω ή κάτω. */
+  scroll-snap-type: y proximity;
+  scroll-padding-top: calc(var(--top) + 0.5rem);
+}
+
+/* Στο κινητό το μενού ανεβαίνει μαζί με τη σελίδα, για να χωράει η κάρτα στην οθόνη. */
+@media (max-width: 767px), (max-height: 599px) {
+  .playing .site-header {
+    position: static;
+  }
+}
+
+/* Το κουμπί του chat κρύβεται στους γύρους, για να μη σκεπάζει τις επιλογές. */
+.in-round .chat-open,
+.playing .chat-hint {
+  display: none;              /* το συννεφάκι μένει κρυμμένο και στο τέλος, για να μη σκεπάζει τα κουμπιά */
+}
+
+/* Η γραμμή προόδου του site δείχνει πόση σελίδα μένει. Εδώ η σελίδα μεγαλώνει συνέχεια, οπότε θα μπέρδευε. */
+.playing .site-header::after {
+  display: none;
+}
+
+/* Η λεπτή μπάρα: γύρος, σκορ, σερί. */
+.game-bar {
+  position: sticky;
+  top: var(--head, 0px);
+  z-index: 9;                 /* κάτω από το μενού (10), πάνω από τις κάρτες */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--bar);
+  margin: 0 calc(-1 * var(--gap));
+  padding: 0 var(--gap);
+  background-color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;   /* όλα τα ψηφία ίδιο πλάτος: ο αριθμός δεν "χορεύει" */
+  white-space: nowrap;
+}
+
+.game-bar img {
+  border-radius: 50%;
+  background-color: #6a3be0;
+}
+
+.bar-score {
+  margin-left: auto;
+}
+
+/* Πολύ στενά κινητά: η μπάρα μαζεύεται, για να χωράει και ένα σκορ με 4 ψηφία. */
+@media (max-width: 359px) {
+  .game-bar {
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .game-bar img {
+    width: 28px;
+  }
+
+  .bar-streak {
+    padding-inline: 0.5rem;
+  }
+}
+
+.bar-streak {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: #3d2796;
+  transition: background-color 0.3s ease;
+}
+
+/* Το σερί ζεσταίνει: κίτρινο από 3, πορτοκαλί από 5, ροζ από 8. */
+.bar-streak[data-heat="1"] { background-color: #ffd23f; color: var(--ink); }
+.bar-streak[data-heat="2"] { background-color: #ff8a55; color: var(--ink); }
+.bar-streak[data-heat="3"] { background-color: #ff7dbb; color: var(--ink); }
+
+
+/* ----- 3. Η κάρτα ενός γύρου ----- */
+.round {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--top) - 1.5rem);
+  min-height: calc(100svh - var(--top) - 1.5rem);   /* svh = το ύψος που φαίνεται πραγματικά στο κινητό */
+  padding: clamp(1.1rem, 0.6rem + 2vw, 2.75rem);
+  scroll-snap-align: start;
+}
+
+.round-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.round-top .kicker {
+  margin-bottom: 0;
+}
+
+.round-time {
+  font-size: var(--text-lead);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Η γραμμή του χρόνου. */
+.round-track {
+  height: 6px;
+  margin: 0.75rem 0 1.1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--shape);
+  overflow: hidden;
+}
+
+.round-track i {
+  display: block;
+  height: 100%;
+  background-color: var(--fg);
+  transform-origin: left;
+}
+
+.no-timer .round-track,
+.no-timer .round-time {
+  display: none;
+}
+
+.no-timer .round-top {
+  margin-bottom: 1.1rem;
+}
+
+.round-question {
+  max-width: 26ch;
+  font-size: clamp(1.35rem, 1rem + 1.6vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.round-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.round-go {
+  align-self: center;
+  min-width: 10rem;
+}
+
+
+/* ----- 4. Επιλογές ----- */
+.options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.option {
+  min-height: 52px;
+  padding: 0.7rem 1rem;
+  border: 3px solid #ffffff;
+  border-radius: var(--radius-small);
+  background-color: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.option:active {
+  background-color: #e4dfff;
+}
+
+.option:disabled {
+  color: #57526f;             /* όσες δεν διαλέχτηκαν χαμηλώνουν, αλλά διαβάζονται */
+}
+
+.option.right:disabled {
+  background-color: #00694f;
+  color: #ffffff;
+}
+
+.option.wrong:disabled {
+  background-color: #a3113a;
+  color: #ffffff;
+}
+
+/* Το "✓ Right answer" ή "✗ Your answer" μέσα στην επιλογή. */
+.option-tag {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+}
+
+/* "Meeting" και "Email": δύο μεγάλα κουμπιά, δίπλα δίπλα. */
+[data-type="meeting"] .options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-type="meeting"] .option {
+  min-height: 8rem;
+  font-size: var(--text-lead);
+  font-weight: var(--weight-strong);
+  text-align: center;
+}
+
+
+/* ----- 5. Κείμενο με λέξεις που πατιούνται ----- */
+.game-paper {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-small);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.email-subject {
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #e4dfff;
+  font-weight: var(--weight-strong);
+}
+
+.words {
+  max-width: 68ch;
+  line-height: 1.75;          /* αραιές γραμμές, για να πετυχαίνει το δάχτυλο τη σωστή λέξη */
+}
+
+.word {
+  position: relative;
+  top: 0;
+  left: 0;
+  padding: 0.2em 0.1em;
+  margin: 0 -0.1em;           /* το padding να μη μεγαλώνει τα κενά ανάμεσα στις λέξεις */
+  border-radius: 0.3em;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.word:focus-visible {
+  outline-offset: 0;
+}
+
+.word.found {
+  background-color: #00694f;
+  color: #ffffff;
+}
+
+/* Αυτές που δεν βρέθηκαν: διαφορετικό χρώμα και υπογράμμιση. */
+.word.missed {
+  background-color: #ffd23f;
+  text-decoration: underline 2px;
+}
+
+.word.wrong {
+  background-color: #ffd9e2;
+  color: #a3113a;
+  text-decoration: line-through;
+}
+
+/* Το "+1 s" πάνω από τη λάθος λέξη. */
+.word[data-cost]::after {
+  content: attr(data-cost);
+  position: absolute;
+  left: 50%;
+  bottom: 85%;
+  z-index: 1;
+  translate: -50% 0;
+  padding: 0 0.4rem;
+  border-radius: 0.4rem;
+  background-color: #a3113a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: var(--weight-strong);
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.is-done .word[data-cost]::after {
+  display: none;
+}
+
+.buzz-count {
+  font-weight: var(--weight-strong);
+}
+
+
+/* ----- 6. "Do nothing" και "Wait for the signal" ----- */
+.game .btn-tempting {
+  align-self: center;
+  padding: 1.5rem 2.25rem;
+  font-size: var(--text-lead);
+}
+
+.mute-sign {
+  align-self: center;
+  min-height: 2.4em;          /* κρατάει τη θέση του, για να μη μετακινηθεί το κουμπί όταν βγει το σήμα */
+  font-size: var(--text-h2);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+  text-align: center;
+}
+
+
+/* ----- 7. Το αποτέλεσμα -----
+   sticky + bottom: αν η κάρτα είναι ψηλότερη από την οθόνη, το αποτέλεσμα μένει ορατό στο κάτω μέρος. */
+.slide > .round-result {
+  position: sticky;
+  bottom: 0.5rem;
+  z-index: 2;
+}
+
+.round-result:not(:empty) {
+  /* Δύο στήλες: αριστερά το αποτέλεσμα, δεξιά το "Next". Οι ατάκες από κάτω, σε όλο το πλάτος. */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-small);
+  background-color: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 0.3rem 1.2rem rgba(0, 0, 0, 0.35);
+}
+
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  font-size: var(--text-lead);
+  line-height: 1.3;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background-color: #2ee6bf;
+  color: var(--ink);
+  font-size: 0.85em;
+  font-weight: var(--weight-strong);
+}
+
+.is-wrong .result-icon {
+  background-color: #ff7d9c;
+}
+
+.result-extra {
+  font-size: var(--text-small);
+  color: #ffd23f;
+}
+
+.result-lines {
+  grid-column: 1 / -1;
+  order: 1;                   /* στην οθόνη κάτω από το "Next", στη σειρά ανάγνωσης πριν από αυτό */
+  line-height: 1.4;
+}
+
+.result-note,
+.result-streak {
+  font-weight: var(--weight-strong);
+}
+
+.result-streak {
+  color: #ffd23f;
+}
+
+.game .btn-next {
+  padding: 0.4rem 1.25rem;
+  border-color: #ffffff;
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+.game .btn-next:focus-visible {
+  outline-color: #ffd23f;
+}
+
+.scroll-hint {
+  display: block;
+  width: fit-content;
+  margin-top: 0.25rem;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  color: var(--soft);
+}
+
+
+/* ----- 8. Το τέλος ----- */
+.game-end {
+  justify-content: center;
+  gap: 1rem;
+}
+
+.end-score {
+  font-size: var(--text-number);
+  font-weight: var(--weight-strong);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ac);
+}
+
+.end-text h2 {
+  margin: 0.75rem 0 0.5rem;
+}
+
+.end-stats {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin-top: 1.25rem;
+}
+
+.end-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--shape);
+}
+
+.end-stats dd {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.end-text .btn-group {
+  margin-top: 1.5rem;
+}
+
+.end-copied {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.end-footer {
+  font-size: var(--text-small);
+  color: var(--soft);
+}
+
+
+/* ----- 9. Κίνηση -----
+   Εξαίρεση από το υπόλοιπο site: εδώ οι μικρές κινήσεις παίζουν και στο κινητό, γιατί είναι
+   η αντίδραση στο πάτημα. Όποιος έχει ζητήσει "λιγότερη κίνηση" στη συσκευή του δεν βλέπει καμία. */
+@media (prefers-reduced-motion: no-preference) {
+  .word.wrong        { animation: word-shake 0.3s ease; }
+  .word.found        { animation: word-jump 0.35s ease; }
+  .option.right      { animation: bounce 0.35s ease; }
+  .option.wrong      { animation: shake 0.3s ease; }
+  .round-result:not(:empty) { animation: result-in 0.25s ease-out; }
+  .scroll-hint       { animation: nudge 0.9s ease-in-out infinite alternate; }
+  .mute-sign:not(:empty) { animation: bounce 0.35s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .game-start .btn,
+  .game .btn,
+  .bar-streak {
+    transition: none;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Για τις λέξεις μέσα στο κείμενο: κινούνται χωρίς να αλλάξουν θέση οι διπλανές τους. */
+@keyframes word-shake {
+  25% { left: -5px; }
+  75% { left: 5px; }
+}
+
+@keyframes word-jump {
+  50% { top: -5px; }
+}
+
+@keyframes bounce {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(1rem); }
+}
+
+@keyframes nudge {
+  to { transform: translateY(5px); }
+}
+
+
+/* ----- 10. Μεγαλύτερες οθόνες ----- */
+@media (min-width: 768px) {
+  .game-start,
+  .game-end {
+    grid-template-columns: 1fr clamp(220px, 28vw, 340px);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .game-end {
+    display: grid;
+    align-content: center;
+  }
+
+  .game-robot {
+    height: clamp(260px, 34vw, 400px);
+  }
+
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .option {
+    min-height: 5rem;
+    padding: 1rem 1.4rem;
+    font-size: 1.15rem;
+  }
+
+  .game-paper {
+    padding: 1.5rem 2rem;
+  }
+
+  .words {
+    font-size: 1.1rem;
+  }
+}

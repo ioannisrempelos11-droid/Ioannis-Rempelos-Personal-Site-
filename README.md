@@ -13,11 +13,13 @@ Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little Ja
 | `education.html` | Education |
 | `skills.html` | Certifications, Core Skills and Languages |
 | `articles.html` | Articles and Publications (the list) |
-| `not-corporate-corner.html` | Not Corporate Corner: everything that is not work |
+| `not-corporate-corner.html` | Not Corporate Corner: everything that is not work, starting with a mini game |
+| `js/game-data.js` | Every question and joke in the mini game. Edit the text here |
+| `js/game.js`, `css/game.css` | How the mini game works and looks. Loaded only on its own page |
 | `js/site.js` | On every page: faster navigation and the chat button |
 | `js/faq-data.js` | Everything the chatbot can say, in English and Greek. Edit answers here |
 | `js/chatbot.js`, `css/chatbot.css` | How the chatbot works and looks (no AI, no server, no cost) |
-| `js/trainee-robot.js` | The chatbot's 3D robot, with Three.js (MIT licence) built in. Loads only when the chat opens |
+| `js/trainee-robot.js` | The chatbot's 3D robot, with Three.js (MIT licence) built in. Loads only when the chat opens, and at the start and end of the mini game |
 | `js/chatbot-blocklist.js` | Filter for abusive messages (contains offensive words) |
 | `articles/` | One page for each article, plus the MSc dissertation |
 | `css/style.css` | Colours, type and motion for every page |

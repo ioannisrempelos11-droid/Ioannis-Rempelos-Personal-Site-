@@ -225,7 +225,7 @@ summary:focus-visible {
 .nav-links {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, auto);   /* auto: το μεγάλο "Not Corporate Corner" παίρνει πιο φαρδιά στήλη */
   gap: 0.25rem;
 }
 
@@ -240,6 +240,14 @@ summary:focus-visible {
   color: var(--soft);
   text-decoration: none;
   transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Πολύ στενά κινητά: λίγο μικρότερα γράμματα, για να χωράνε και τα 6 links. */
+@media (max-width: 359px) {
+  .nav-links a {
+    padding-inline: 0;
+    font-size: 0.8rem;
+  }
 }
 
 .nav-links a:hover {
@@ -383,13 +391,6 @@ mark {
   /* Όταν η φράση σπάει σε δύο γραμμές, κάθε κομμάτι έχει δικές του στρογγυλές γωνίες. */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
-
-/* Οι σελίδες που περιμένουν περιεχόμενο. */
-.coming-soon {
-  font-size: var(--text-h2);
-  font-weight: var(--weight-strong);
-  letter-spacing: -0.015em;
 }
 
 

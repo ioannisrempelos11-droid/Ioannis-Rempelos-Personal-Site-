@@ -18,8 +18,13 @@
   <meta property="og:url" content="https://ioannisrempelos11-droid.github.io/Ioannis-Rempelos-Personal-Site-/not-corporate-corner.html">
   <meta property="og:image" content="https://ioannisrempelos11-droid.github.io/Ioannis-Rempelos-Personal-Site-/images/share.jpg">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Το στυλ του παιχνιδιού: φορτώνει μόνο σε αυτή τη σελίδα. -->
+  <link rel="stylesheet" href="css/game.css">
   <!-- Κοινή JavaScript: πιο γρήγορη πλοήγηση και το κουμπί του chatbot. -->
   <script src="js/site.js" defer></script>
+  <!-- Το παιχνίδι: πρώτα τα κείμενα, μετά η λειτουργία. defer = τρέχουν με τη σειρά, αφού διαβαστεί η σελίδα. -->
+  <script src="js/game-data.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 
 <!-- Η κλάση "page-corner" λέει στο CSS ποιο χρώμα της παλέτας ανήκει σε αυτή τη σελίδα. -->
@@ -39,37 +44,45 @@
         <li><a href="education.html">Education</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="articles.html">Articles</a></li>
-        <li><a href="not-corporate-corner.html" class="active" aria-current="page">Not Corporate</a></li>
+        <li><a href="not-corporate-corner.html" class="active" aria-current="page">Not Corporate Corner</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
 
-    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο -----
+    <!-- ----- PAGE HERO: η πρώτη μεγάλη κάρτα, με τον τίτλο. Είναι και η αρχή του παιχνιδιού -----
          "slide" = χρωματιστή κάρτα, "tone-..." = ο χρωματικός συνδυασμός της (CSS, ενότητες 3 και 6). -->
     <section class="slide tone-yellow page-hero">
       <!-- Οι κύκλοι του φόντου: μόνο διακόσμηση (aria-hidden), οι screen readers τους προσπερνούν. -->
       <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="hero-inner">
+      <div class="hero-inner game-start">
         <div class="hero-text">
           <!-- Ο μεγάλος αριθμός ενότητας πάνω από τον τίτλο. -->
           <p class="page-hero-number">06</p>
           <h1>Not Corporate Corner</h1>
+
+          <!-- Εδώ το js/game.js βάζει το κουμπί "Clock in" και τον διακόπτη για το χρονόμετρο. -->
+          <div id="game-start"></div>
+          <!-- Φαίνεται μόνο αν ο browser έχει κλειστή τη JavaScript. -->
+          <noscript><p class="lead">This game needs JavaScript.</p></noscript>
+        </div>
+
+        <!-- Το ρομπότ: πρώτα ακίνητη εικόνα, και μετά το 3D (js/game.js, ενότητα 10). -->
+        <div class="game-robot" id="start-robot">
+          <img src="images/trainee-robot-full.png" alt="" width="400" height="440">
         </div>
       </div>
     </section>
 
-    <!-- ----- Το περιεχόμενο της σελίδας -----
-         Κάθε θέμα έχει τη δική του κάρτα (<section class="slide tone-...">). Για νέο θέμα προσθέτεις μία από κάτω. -->
-
     <!-- ----- 1. Το mini game -----
-         ΠΡΟΣΩΡΙΝΟ: το παιχνίδι μπαίνει εδώ στο επόμενο βήμα. -->
-    <section class="slide tone-violet">
-      <p class="kicker">Mini game</p>
-      <p class="coming-soon">Coming soon.</p>
-    </section>
+         Άδειο στην αρχή: οι 12 γύροι και το τέλος μπαίνουν εδώ ένας ένας, από το js/game.js.
+         Τα κείμενα του παιχνιδιού είναι στο js/game-data.js. -->
+    <div id="game" class="game"></div>
+
+    <!-- ----- Άλλο περιεχόμενο -----
+         Κάθε νέο θέμα παίρνει τη δική του κάρτα εδώ από κάτω: <section class="slide tone-...">. -->
 
   </main>
 
