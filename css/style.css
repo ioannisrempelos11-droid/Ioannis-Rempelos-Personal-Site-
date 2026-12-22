@@ -461,7 +461,6 @@ mark {
 .card h3 {
   font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem);
   line-height: 1.18;
-  letter-spacing: -0.01em;
   margin-bottom: 0.75rem;
 }
 
@@ -496,7 +495,9 @@ mark {
   margin-bottom: 1.25rem;
 }
 
-.card-grid {
+/* Πλέγμα για πολλές κάρτες μαζί (άρθρα, πιστοποιήσεις). Στο κινητό 1 στήλη, περισσότερες στην ενότητα 11. */
+.card-grid,
+.cert-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gap);
@@ -715,13 +716,6 @@ mark {
 }
 
 /* --- 8ε. Skills: πιστοποιήσεις, δεξιότητες, γλώσσες --- */
-/* Οι κάρτες των πιστοποιήσεων: όλες ίσες. Στο κινητό 1 στήλη (περισσότερες στην ενότητα 11). */
-.cert-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gap);
-}
-
 /* Μια ομάδα δεξιοτήτων: τίτλος και από κάτω τα "χάπια" της. */
 .skill-group {
   margin-top: 2.25rem;
@@ -1021,7 +1015,6 @@ mark {
 
   .hero-text > :nth-child(2) { animation-delay: 0.1s; }
   .hero-text > :nth-child(3) { animation-delay: 0.2s; }
-  .hero-text > :nth-child(4) { animation-delay: 0.3s; }
   .hero-photo                { animation-delay: 0.25s; }
 
   /* Κίνηση δεμένη με το scroll. @supports = μόνο αν ο browser το υποστηρίζει.
@@ -1125,12 +1118,8 @@ mark {
     flex-wrap: wrap;
   }
 
-  /* Άρθρα: 2 στήλες. Το πρώτο (νεότερο) πιάνει όλο το πλάτος. */
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* Πιστοποιήσεις: 2 στήλες. */
+  /* Άρθρα και πιστοποιήσεις: 2 στήλες. */
+  .card-grid,
   .cert-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1159,7 +1148,7 @@ mark {
   }
 }
 
-/* Πλατιές οθόνες: η πρώτη κάρτα άρθρου έχει την εικόνα δίπλα στο κείμενο. */
+/* Πλατιές οθόνες: το πρώτο (νεότερο) άρθρο πιάνει όλο το πλάτος, με την εικόνα δίπλα στο κείμενο. */
 @media (min-width: 1000px) {
   /* Πιστοποιήσεις: 3 στήλες. */
   .cert-grid {
