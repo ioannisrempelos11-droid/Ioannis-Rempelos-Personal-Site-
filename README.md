@@ -14,10 +14,10 @@ Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little Ja
 | `skills.html` | Certifications, Core Skills and Languages |
 | `articles.html` | Articles and Publications (the list) |
 | `humor.html` | I also have humor |
-| `ask.html` | Ask me anything: a scripted chatbot (no AI, no server, no cost) |
-| `js/chat-answers.js` | Everything the chatbot can say. Edit answers here |
-| `js/chat.js` | How the chatbot works |
-| `js/site.js` | Prepares the next page early, for faster navigation |
+| `js/site.js` | On every page: faster navigation and the chat button |
+| `js/faq-data.js` | Everything the chatbot can say, in English and Greek. Edit answers here |
+| `js/chatbot.js`, `css/chatbot.css` | How the chatbot works and looks (no AI, no server, no cost) |
+| `js/chatbot-blocklist.js` | Filter for abusive messages (contains offensive words) |
 | `articles/` | One page for each article, plus the MSc dissertation |
 | `css/style.css` | Colours, type and motion for every page |
 | `images/` | Photos, article covers and the hand cursor |
