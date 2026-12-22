@@ -2,7 +2,7 @@
 
 Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little JavaScript, no frameworks. The chatbot's 3D robot uses Three.js.
 
-**Live site:** https://ioannisrempelos11-droid.github.io/Ioannis-Rempelos-Personal-Site-/
+**Live site:** https://ioannisrempelos11-droid.github.io/
 
 ## Where everything is
 
