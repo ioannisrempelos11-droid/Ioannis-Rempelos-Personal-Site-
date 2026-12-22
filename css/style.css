@@ -93,6 +93,7 @@
 .page-skills     { --page: #2ee6bf; --page-deep: #00705a; }
 .page-articles   { --page: #ff7dbb; --page-deep: #b8175f; }
 .page-humor      { --page: #ffd23f; --page-deep: #b8175f; }
+.page-ask        { --page: #b9a2ff; --page-deep: #4a22b8; }
 
 
 /* ----- 4. Γενικό στυλ σελίδας ----- */
@@ -115,6 +116,7 @@ html {
 
   /* Πάνω σε ό,τι πατιέται, το χεράκι γίνεται πράσινο: έτσι ξέρεις πού μπορείς να κάνεις κλικ. */
   a,
+  button,
   summary {
     cursor: url("../images/cursor/cursor-hand-link.png") 13 4, pointer;
     cursor: image-set(url("../images/cursor/cursor-hand-link.png") 1x, url("../images/cursor/cursor-hand-link@2x.png") 2x) 13 4, pointer;
@@ -173,6 +175,9 @@ h3 {
 /* Περίγραμμα όταν κάποιος πλοηγείται με το πληκτρολόγιο (Tab).
    currentColor = το χρώμα του κειμένου, άρα φαίνεται πάνω σε κάθε φόντο. */
 a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.chat-log:focus-visible,
 summary:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
@@ -571,6 +576,11 @@ mark {
   rotate: 0deg;               /* ισιώνει όταν περνάει το ποντίκι */
 }
 
+/* Το κουμπί "Ask me anything" κάτω από το κείμενο. */
+.hero-btn {
+  margin-top: 2rem;
+}
+
 /* --- 8β. Articles: οι δύο ενότητες (Articles, Publications) --- */
 .list-section > h2 {
   padding: 2.5rem 0.5rem 1.5rem;
@@ -738,6 +748,201 @@ mark {
 
 .languages h2 {
   margin-bottom: 2.5rem;
+}
+
+/* --- 8στ. Ask me: το chatbot ---
+   Η λειτουργία του είναι στο js/chat.js και οι απαντήσεις στο js/chat-answers.js. */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(1.1rem, 0.5rem + 3vw, 2.75rem);
+}
+
+/* Οι κύκλοι δεν πιάνουν θέση στη στήλη: απλώνονται πίσω από όλα. */
+.chat .shapes {
+  position: absolute;
+  inset: 0;
+}
+
+.chat-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chat-intro h1 {
+  font-size: clamp(1.6rem, 1rem + 2.6vw, 3rem);
+}
+
+.chat-note {
+  margin-top: 0.35rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+/* Το memoji, μεγάλο στην κορυφή και μικρό δίπλα σε κάθε απάντηση. */
+.chat-avatar,
+.chat-avatar-small {
+  flex: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  background-color: var(--ac);
+}
+
+.chat-avatar {
+  width: clamp(4.5rem, 3rem + 7vw, 8rem);
+  border: 4px solid var(--ac);
+}
+
+.chat-avatar-small {
+  width: 2.25rem;
+}
+
+/* Η συνομιλία κυλάει μέσα στο δικό της κουτί, ώστε το πεδίο της ερώτησης να μένει στη θέση του.
+   100svh = το ύψος της οθόνης. Αφαιρούμε όσο πιάνουν τα υπόλοιπα, για να χωράνε όλα μαζί.
+   overscroll-behavior = όταν φτάσεις στην άκρη της, δεν κυλάει μαζί και η σελίδα. */
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: clamp(13rem, 100svh - 27.5rem, 28rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  border-radius: var(--radius-small);
+  background-color: #4d22b8;    /* λίγο πιο σκούρο από την κάρτα, για να ξεχωρίζουν τα συννεφάκια */
+}
+
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chat-visitor {
+  justify-content: flex-end;    /* του επισκέπτη: δεξιά */
+}
+
+.chat-bubble {
+  max-width: min(82%, 34rem);
+  padding: 0.7rem 1rem;
+  border-radius: 1.25rem;
+  line-height: 1.45;
+  white-space: pre-line;        /* κρατά τις κενές γραμμές της απάντησης */
+  overflow-wrap: anywhere;      /* σπάει και μια τεράστια λέξη, για να μη βγει έξω */
+}
+
+.chat-bot .chat-bubble {
+  background-color: #ffffff;
+  color: #1d1a33;
+  border-bottom-left-radius: 0.3rem;    /* η "μυτούλα" προς το memoji */
+}
+
+.chat-visitor .chat-bubble {
+  background-color: var(--ac);
+  color: var(--on-ac);
+  border-bottom-right-radius: 0.3rem;
+}
+
+.chat-bubble a {
+  display: block;
+  width: fit-content;
+  margin-top: 0.6rem;
+  color: var(--page-deep);
+  font-weight: var(--weight-strong);
+}
+
+/* Οι τρεις τελείες. Κινούνται μόνο σε μεγάλες οθόνες (ενότητα 10). */
+.chat-dots {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.4rem 0;
+}
+
+.chat-dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #7a739c;
+}
+
+/* Τα κουμπιά με τις έτοιμες ερωτήσεις. Στο κινητό: μία σειρά που κυλάει με το δάχτυλο,
+   για να φαίνεται το πεδίο της ερώτησης χωρίς scroll (σε μεγάλες οθόνες: ενότητα 11). */
+.chat-chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;        /* κρύβει την μπάρα κύλισης */
+}
+
+.chat-chip {
+  flex: none;                   /* μη στενεύεις για να χωρέσεις */
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg);
+  color: var(--fg);
+  font: inherit;                /* τα κουμπιά δεν παίρνουν μόνα τους τα γράμματα της σελίδας */
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chat-chip:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-form[hidden] {
+  display: none;                /* αλλιώς το display: flex από πάνω θα το εμφάνιζε */
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  color: #1d1a33;
+  font: inherit;                /* 17px: κάτω από 16px το iPhone κάνει μόνο του ζουμ */
+}
+
+.chat-form input:focus-visible {
+  outline-color: var(--ac);
+}
+
+/* Μέσα στη σειρά που κυλάει, ένα εξωτερικό περίγραμμα θα κοβόταν: το βάζουμε προς τα μέσα. */
+.chat-chip:focus-visible {
+  outline-color: var(--ac);
+  outline-offset: -3px;
+}
+
+.chat-form input::placeholder {
+  color: #6a6488;
+}
+
+.chat-form .btn {
+  padding: 0.8rem 1.5rem;
+  font: inherit;
+  font-weight: var(--weight-strong);
+}
+
+.chat a:not(.chat-bubble a) {
+  color: inherit;
 }
 
 
@@ -937,12 +1142,20 @@ mark {
   .hero-text > :nth-child(4) { animation-delay: 0.3s; }
   .hero-photo                { animation-delay: 0.25s; }
 
+  /* Chat: οι τελείες ανεβοκατεβαίνουν όσο "γράφει". */
+  .chat-dots i {
+    animation: typing 0.6s ease-in-out infinite alternate;
+  }
+
+  .chat-dots i:nth-child(2) { animation-delay: 0.15s; }
+  .chat-dots i:nth-child(3) { animation-delay: 0.3s; }
+
   /* Κίνηση δεμένη με το scroll. @supports = μόνο αν ο browser το υποστηρίζει.
      Οι υπόλοιποι βλέπουν τις ίδιες κάρτες, απλώς ακίνητες. */
   @supports (animation-timeline: view()) {
 
     /* Κάθε κάρτα ανεβαίνει και μεγαλώνει στη θέση της καθώς μπαίνει στην οθόνη. */
-    main > .slide:not(.page-hero),
+    main > .slide:not(.page-hero, .chat),
     .card-grid > .card,
     .cert-grid > .card,
     .list-section > .card {
@@ -961,6 +1174,10 @@ mark {
 
 @keyframes float {
   to { transform: translate(-1.5rem, 2rem); }
+}
+
+@keyframes typing {
+  to { translate: 0 -0.35rem; }
 }
 
 @keyframes pop {
@@ -1023,6 +1240,15 @@ mark {
 
   .btn-group {
     flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Ask me: υπάρχει χώρος, οπότε τα κουμπιά φαίνονται όλα. */
+  .chat-log {
+    height: clamp(13rem, 100svh - 31rem, 28rem);
+  }
+
+  .chat-chips {
     flex-wrap: wrap;
   }
 
