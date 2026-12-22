@@ -37,9 +37,9 @@ openButton.className = "chat-open";
 openButton.setAttribute("aria-label", "Open chat: ask about Ioannis");
 openButton.setAttribute("aria-expanded", "false");
 
-/* Το memoji. ΠΡΟΣΩΡΙΝΑ είναι η φωτογραφία: για να αλλάξει παντού, αντικαθιστάς μόνο αυτό το αρχείο. */
+/* Το πρόσωπο του ρομπότ: μια μικρή εικόνα. Το ζωντανό 3D ρομπότ φορτώνει μόνο όταν ανοίξει το chat. */
 const openImage = document.createElement("img");
-openImage.src = new URL("images/chat-avatar.webp", siteRoot);
+openImage.src = new URL("images/trainee-robot-head.png", siteRoot);
 openImage.alt = "";
 openImage.width = 64;
 openImage.height = 64;

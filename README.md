@@ -1,6 +1,6 @@
 # Ioannis Rempelos: personal site
 
-Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little JavaScript, no frameworks.
+Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little JavaScript, no frameworks. The chatbot's 3D robot uses Three.js.
 
 **Live site:** https://ioannisrempelos11-droid.github.io/Ioannis-Rempelos-Personal-Site-/
 
@@ -17,10 +17,11 @@ Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little Ja
 | `js/site.js` | On every page: faster navigation and the chat button |
 | `js/faq-data.js` | Everything the chatbot can say, in English and Greek. Edit answers here |
 | `js/chatbot.js`, `css/chatbot.css` | How the chatbot works and looks (no AI, no server, no cost) |
+| `js/trainee-robot.js` | The chatbot's 3D robot, with Three.js (MIT licence) built in. Loads only when the chat opens |
 | `js/chatbot-blocklist.js` | Filter for abusive messages (contains offensive words) |
 | `articles/` | One page for each article, plus the MSc dissertation |
 | `css/style.css` | Colours, type and motion for every page |
-| `images/` | Photos, article covers and the hand cursor |
+| `images/` | Photos, article covers, robot pictures and the hand cursor |
 | `fonts/` | The typeface used for the name in the header |
 | `files/` | Files to open or download (dissertation PDF) |
 | `_config.yml` | Keeps notes and instructions out of the published site |

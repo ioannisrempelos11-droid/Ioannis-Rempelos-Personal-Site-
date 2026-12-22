@@ -6,12 +6,14 @@
    κλειδί ή κόστος, και ό,τι γράφει δεν αποθηκεύεται ούτε στέλνεται πουθενά.
 
    Το αρχείο φορτώνει μόνο όταν κάποιος ανοίξει το chat (δες js/site.js).
+   Το ρομπότ (js/trainee-robot.js) είναι μόνο η εικόνα: αν δεν φορτώσει, το chat δουλεύει κανονικά.
    ===================================================================== */
 
 /* ----- 1. Ρυθμίσεις και κείμενα του παραθύρου ----- */
 const MAX_LENGTH = 300;       /* μέγιστοι χαρακτήρες ανά μήνυμα */
 const MAX_BLOCKED = 3;        /* στο τρίτο μπλοκαρισμένο μήνυμα, η συνομιλία κλείνει */
-const REPLY_DELAY = 350;      /* μικρή παύση πριν την απάντηση, σε χιλιοστά του δευτερολέπτου */
+const REPLY_DELAY = 1200;     /* πόσο "σκέφτεται" πριν απαντήσει, σε χιλιοστά του δευτερολέπτου */
+const TYPING_PAUSE = 1600;    /* πόση ώρα χωρίς πληκτρολόγηση, μέχρι να σταματήσει να "ακούει" */
 const START_SUGGESTIONS = ["about-01", "work-01", "proj-01", "contact-01"];
 const LINKEDIN_TEXT = "linkedin.com/in/ioannis-rempelos";
 
@@ -161,26 +163,29 @@ chatWindow.hidden = true;
 /* Σταθερός κώδικας δικός μας, χωρίς τίποτα από τον επισκέπτη: μόνο γι' αυτό επιτρέπεται εδώ το innerHTML. */
 chatWindow.innerHTML = `
   <header class="chat-head">
-    <img class="chat-avatar" alt="" width="48" height="48">
     <div class="chat-titles"><h2 class="chat-title"></h2><p class="chat-note"></p></div>
     <button type="button" class="chat-lang" data-lang="en" aria-label="English">EN</button>
     <button type="button" class="chat-lang" data-lang="el" aria-label="Ελληνικά">EL</button>
     <button type="button" class="chat-close">&times;</button>
   </header>
-  <div class="chat-log" role="log" tabindex="0"></div>
-  <div class="chat-chips" role="group"></div>
+  <div class="chat-robot"><img alt="" width="400" height="440"></div>
+  <div class="chat-scroll" role="region" tabindex="0">
+    <div class="chat-log" role="log"></div>
+    <div class="chat-chips" role="group"></div>
+  </div>
   <form class="chat-form">
     <input type="text" maxlength="${MAX_LENGTH}" autocomplete="off" enterkeyhint="send">
     <button type="submit" class="chat-send"></button>
   </form>`;
 
 const find = (selector) => chatWindow.querySelector(selector);
+const chatRobot = find(".chat-robot");
+const chatScroll = find(".chat-scroll");                   /* το μέρος που κυλάει: συνομιλία και προτάσεις */
 const chatLog = find(".chat-log");
 const chatChips = find(".chat-chips");
 const chatInput = find(".chat-form input");
 const chatSend = find(".chat-send");
 const chatButton = document.querySelector(".chat-open");   /* το στρογγυλό κουμπί, από το site.js */
-find(".chat-avatar").src = chatButton.querySelector("img").src;
 
 /* Βάζει τα κείμενα του παραθύρου στη γλώσσα που ισχύει τώρα. */
 function setLanguage(newLanguage) {
@@ -191,7 +196,7 @@ function setLanguage(newLanguage) {
   find(".chat-title").textContent = ui.title;
   find(".chat-note").textContent = ui.note;
   find(".chat-close").setAttribute("aria-label", ui.close);
-  chatLog.setAttribute("aria-label", ui.log);
+  chatScroll.setAttribute("aria-label", ui.log);
   chatChips.setAttribute("aria-label", ui.suggestions);
   chatInput.placeholder = ui.placeholder;
   chatInput.setAttribute("aria-label", ui.input);
@@ -199,6 +204,7 @@ function setLanguage(newLanguage) {
   for (const button of chatWindow.querySelectorAll(".chat-lang")) {
     button.setAttribute("aria-pressed", button.dataset.lang === language);
   }
+  robot?.setLang(language);
   showSuggestions(suggestionIds);
 }
 
@@ -210,7 +216,7 @@ function addMessage(who, text) {
   bubble.lang = language;
   bubble.textContent = text;
   chatLog.append(bubble);
-  chatLog.scrollTop = chatLog.scrollHeight;
+  chatScroll.scrollTop = chatScroll.scrollHeight;
   return bubble;
 }
 
@@ -241,30 +247,42 @@ function showSuggestions(ids) {
     button.textContent = language === "el" ? entry.questionEl : entry.questionEn;
     button.addEventListener("click", () => {
       const question = addMessage("visitor", button.textContent);
-      chatLog.focus({ preventScroll: true });   /* το κουμπί φεύγει, οπότε το πληκτρολόγιο συνεχίζει από εδώ */
+      chatScroll.focus({ preventScroll: true });   /* το κουμπί φεύγει, οπότε το πληκτρολόγιο συνεχίζει από εδώ */
       reply(entry, question, entry.next);
     });
     return button;
   }));
-  chatChips.scrollLeft = 0;
 }
 
-/* Δείχνει την απάντηση μετά από μια μικρή παύση, με τρεις τελείες στο μεταξύ. */
+/* Δείχνει την απάντηση αφού το ρομπότ "σκεφτεί" λίγο, με τρεις τελείες στο μεταξύ. */
+let finishReply = null;    /* η απάντηση που περιμένει να εμφανιστεί, αν υπάρχει */
+
 function reply(entry, question, nextIds) {
   showSuggestions([]);
   const dots = document.createElement("p");
   dots.className = "chat-bubble chat-bot chat-dots";
   dots.setAttribute("aria-hidden", "true");
   dots.append(...Array.from({ length: 3 }, () => document.createElement("i")));
-  chatLog.append(dots);
-  chatLog.scrollTop = chatLog.scrollHeight;
 
-  setTimeout(() => {
+  const showAnswer = () => {
+    clearTimeout(timer);
+    finishReply = null;
     dots.remove();
     fillAnswer(addMessage("bot", ""), entry);
-    showSuggestions(nextIds);   /* πρώτα τα κουμπιά, γιατί αλλάζουν το ύψος της συνομιλίας */
-    chatLog.scrollTop = question.offsetTop - 12;   /* η ερώτηση στην κορυφή, για να διαβάζεται η απάντηση από την αρχή */
-  }, REPLY_DELAY);
+    showSuggestions(nextIds);
+    chatScroll.scrollTop = question.offsetTop - 12;   /* η ερώτηση στην κορυφή, για να διαβάζεται η απάντηση από την αρχή */
+    robotAnswers(entry.id);
+  };
+
+  /* Αν κάποιος μπορεί να κινδυνεύει, η απάντηση έρχεται αμέσως. */
+  const delay = entry.id === "safety-01" ? 0 : REPLY_DELAY;
+  const timer = setTimeout(showAnswer, delay);
+  finishReply = showAnswer;
+  if (delay > 0) {
+    chatLog.append(dots);
+    chatScroll.scrollTop = chatScroll.scrollHeight;
+    robotDoes("thinking");
+  }
 }
 
 function closeConversation() {
@@ -273,7 +291,70 @@ function closeConversation() {
 }
 
 
-/* ----- 6. Τι γίνεται όταν ο επισκέπτης... ----- */
+/* ----- 6. Το ρομπότ -----
+   Δεν είναι ο Γιάννης: είναι ο βοηθός του, στην πρώτη του μέρα στη δουλειά.
+   Μόνο του κοιτάει τον κέρσορα, χαιρετάει και κοιμάται. Εμείς του λέμε μόνο πώς να αντιδράσει. */
+let robot = null;             /* null = δεν έχει φορτώσει, ή το chat είναι κλειστό */
+let robotRest = "idle";       /* η στάση του όταν δεν συμβαίνει κάτι */
+let typingTimer;
+
+const stillRobot = chatRobot.querySelector("img");         /* ακίνητη εικόνα, μέχρι να φορτώσει το 3D */
+stillRobot.src = new URL("images/trainee-robot-full.png", siteRoot);
+
+function robotDoes(state, options) {
+  clearTimeout(typingTimer);
+  robot?.setState(state, options);
+}
+
+/* Η αντίδραση που ταιριάζει σε κάθε απάντηση. */
+function robotAnswers(id) {
+  robotRest = { "safety-01": "care", "safety-03": "blocked" }[id] ?? "idle";
+  if (robotRest !== "idle") robotDoes(robotRest);          /* μένει έτσι, δεν γυρίζει μόνο του στο "idle" */
+  else if (id === "safety-02") robotDoes("blocked", { duration: 5000 });
+  else if (id === "fallback-01") robotDoes("unknown");
+  else if (id === "thanks-01") robotDoes("happy");
+  else robotDoes("talking", { duration: 4000 });
+}
+
+/* "Ακούει" όσο ο επισκέπτης γράφει. */
+function robotListens() {
+  if (!robot || finishReply) return;                       /* finishReply: σκέφτεται ήδη μια απάντηση */
+  if (robot.state !== "listening") robotDoes("listening");
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => robotDoes(robotRest), TYPING_PAUSE);
+}
+
+let robotFile;    /* γεμίζει στο πρώτο άνοιγμα, ώστε το αρχείο (0,6 MB) να κατέβει μία φορά */
+
+async function startRobot() {
+  try {
+    robotFile ??= load("script", { src: new URL("js/trainee-robot.js", siteRoot) });   /* load: από το site.js */
+    await robotFile;
+    if (chatWindow.hidden || robot) return;                /* έκλεισε το chat όσο φόρτωνε */
+    robot = TraineeRobot.mount(chatRobot, {
+      lang: language,
+      fallback: stillRobot.src,                            /* αν η συσκευή δεν δείχνει 3D */
+      greet: robotRest === "idle" && !finishReply
+    });
+    stillRobot.hidden = true;
+    if (finishReply) robotDoes("thinking");
+    else if (robotRest !== "idle") robotDoes(robotRest);
+  } catch {
+    robotFile = undefined;    /* μένει η ακίνητη εικόνα, και το επόμενο άνοιγμα ξαναδοκιμάζει */
+  }
+}
+
+/* Όταν κλείνει το chat, το ρομπότ φεύγει από τη μνήμη, για να μην κουράζει τη συσκευή. */
+function stopRobot() {
+  clearTimeout(typingTimer);
+  robot?.destroy();
+  robot = null;
+  chatRobot.replaceChildren(stillRobot);
+  stillRobot.hidden = false;
+}
+
+
+/* ----- 7. Τι γίνεται όταν ο επισκέπτης... ----- */
 
 /* ...στέλνει μήνυμα */
 find(".chat-form").addEventListener("submit", (event) => {
@@ -281,6 +362,7 @@ find(".chat-form").addEventListener("submit", (event) => {
   const text = chatInput.value.trim();
   if (!text || text.length > MAX_LENGTH || chatInput.disabled) return;
   chatInput.value = "";
+  finishReply?.();              /* αν η προηγούμενη απάντηση περιμένει ακόμα, εμφανίζεται τώρα */
 
   let entry = findEntry(text);
   setLanguage(detectLanguage(text, entry));
@@ -301,6 +383,9 @@ find(".chat-form").addEventListener("submit", (event) => {
   reply(entry, question, entry.id === "fallback-01" ? closestQuestions(text) : entry.next);
 });
 
+/* ...γράφει, χωρίς να έχει στείλει ακόμα */
+chatInput.addEventListener("input", robotListens);
+
 /* ...αλλάζει γλώσσα: μεταφράζονται και οι απαντήσεις που φαίνονται ήδη */
 for (const button of chatWindow.querySelectorAll(".chat-lang")) {
   button.addEventListener("click", () => {
@@ -316,11 +401,15 @@ function toggleChat(open = chatWindow.hidden) {
   chatWindow.hidden = !open;
   chatButton.setAttribute("aria-expanded", open);
   if (!open) {
+    stopRobot();
     chatButton.focus();
-  } else if (matchMedia("(hover: hover)").matches && !chatInput.disabled) {
+    return;
+  }
+  startRobot();                 /* χωρίς αναμονή: το chat δουλεύει ήδη όσο φορτώνει το ρομπότ */
+  if (matchMedia("(hover: hover)").matches && !chatInput.disabled) {
     chatInput.focus();
   } else {
-    chatLog.focus();            /* στο κινητό όχι στο πεδίο, για να μην πεταχτεί το πληκτρολόγιο */
+    chatScroll.focus();         /* στο κινητό όχι στο πεδίο, για να μην πεταχτεί το πληκτρολόγιο */
   }
 }
 
@@ -329,8 +418,20 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !chatWindow.hidden) toggleChat(false);
 });
 
+/* ...ανοίγει το πληκτρολόγιο του κινητού. Το πληκτρολόγιο μπαίνει ΠΑΝΩ από τη σελίδα, οπότε μετράμε
+   πόσο χώρο αφήνει και τον δίνουμε στο CSS. Όταν μένει λίγος, το ρομπότ κρύβεται (css/chatbot.css). */
+function fitAboveKeyboard() {
+  const screen = window.visualViewport;
+  if (screen.scale > 1) return;                            /* ο επισκέπτης έχει κάνει ζουμ: δεν πειράζουμε τίποτα */
+  const covered = window.innerHeight - screen.height - screen.offsetTop;
+  chatWindow.style.setProperty("--covered", Math.max(0, covered) + "px");
+  chatWindow.style.setProperty("--visible", screen.height + "px");
+}
+window.visualViewport?.addEventListener("resize", fitAboveKeyboard);
+window.visualViewport?.addEventListener("scroll", fitAboveKeyboard);
 
-/* ----- 7. Ξεκίνα ----- */
+
+/* ----- 8. Ξεκίνα ----- */
 document.body.append(chatWindow);
 setLanguage("en");
 fillAnswer(addMessage("bot", ""), entries.get("greeting-01"));
