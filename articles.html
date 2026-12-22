@@ -63,8 +63,13 @@
         <article class="card slide tone-violet">
           <!-- Μικρή εικόνα του άρθρου στην κορυφή της κάρτας.
                alt="" = η εικόνα είναι διακοσμητική εδώ (ο τίτλος λέει ήδη τι είναι),
-               οπότε ο screen reader την προσπερνά. loading="lazy" = φορτώνει μόνο όταν φτάσει στην οθόνη. -->
-          <img class="card-image" src="images/corporate-friends.webp" width="1280" height="719" alt="" loading="lazy">
+               οπότε ο screen reader την προσπερνά. fetchpriority="high" = φόρτωσέ την πρώτη, γιατί φαίνεται αμέσως.
+               Οι επόμενες έχουν loading="lazy" = φορτώνουν μόνο όταν πλησιάσουν στην οθόνη. -->
+          <!-- srcset = η ίδια εικόνα σε 3 μεγέθη, sizes = πόσο πλάτος πιάνει. Ο browser κατεβάζει τη μικρότερη που αρκεί. -->
+          <img class="card-image" src="images/corporate-friends.webp"
+               srcset="images/corporate-friends-640.webp 640w, images/corporate-friends-960.webp 960w, images/corporate-friends.webp 1280w"
+               sizes="(min-width: 768px) 640px, 82vw"
+               width="1280" height="719" alt="" fetchpriority="high">
           <!-- Ημερομηνία. -->
           <p class="card-label"><time datetime="2026-06-17">June 17, 2026</time></p>
           <!-- Ο τίτλος είναι link προς τη σελίδα του άρθρου. -->
@@ -75,7 +80,10 @@
         </article>
 
         <article class="card slide tone-lime">
-          <img class="card-image" src="images/corporate-friends-coffee-shop.webp" width="1279" height="720" alt="" loading="lazy">
+          <img class="card-image" src="images/corporate-friends-coffee-shop.webp"
+               srcset="images/corporate-friends-coffee-shop-640.webp 640w, images/corporate-friends-coffee-shop-960.webp 960w, images/corporate-friends-coffee-shop.webp 1279w"
+               sizes="(min-width: 768px) 640px, 82vw"
+               width="1279" height="720" alt="" loading="lazy">
           <p class="card-label"><time datetime="2026-06-10">June 10, 2026</time></p>
           <h3><a href="articles/the-one-with-the-successfactors-sweater.html">The one with the SuccessFactors sweater</a></h3>
           <p>If a goal isn't living in your daily routine, it shouldn’t be taking up space in the system.</p>
@@ -83,7 +91,10 @@
         </article>
 
         <article class="card slide tone-orange">
-          <img class="card-image" src="images/corporate-friends-living-room.webp" width="1279" height="720" alt="" loading="lazy">
+          <img class="card-image" src="images/corporate-friends-living-room.webp"
+               srcset="images/corporate-friends-living-room-640.webp 640w, images/corporate-friends-living-room-960.webp 960w, images/corporate-friends-living-room.webp 1279w"
+               sizes="(min-width: 768px) 640px, 82vw"
+               width="1279" height="720" alt="" loading="lazy">
           <p class="card-label"><time datetime="2026-06-03">June 3, 2026</time></p>
           <h3><a href="articles/the-one-where-the-new-software-slows-everyone-down.html">The one where the new software slows everyone down</a></h3>
           <p>What was bought to speed us up is functioning as a brake.</p>

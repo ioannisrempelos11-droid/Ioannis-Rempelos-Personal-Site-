@@ -66,7 +66,11 @@
              width/height = οι πραγματικές διαστάσεις: ο browser κρατά τον χώρο πριν φορτώσει η εικόνα,
              ώστε το κείμενο να μην "πηδάει". Το CSS μετά τη μικραίνει ώστε να χωράει στην οθόνη. -->
         <figure class="article-cover">
-          <img src="../images/corporate-friends.webp" width="1280" height="719"
+          <!-- srcset = η ίδια εικόνα σε 3 μεγέθη, sizes = πόσο πλάτος πιάνει. Ο browser κατεβάζει τη μικρότερη που αρκεί. -->
+          <img src="../images/corporate-friends.webp"
+               srcset="../images/corporate-friends-640.webp 640w, ../images/corporate-friends-960.webp 960w, ../images/corporate-friends.webp 1280w"
+               sizes="(min-width: 768px) 680px, 82vw"
+               width="1280" height="719"
                alt="Illustration titled Corporate Friends: an orange couch in front of a park fountain, with a guitar, a café menu board, a stained-glass lamp and Business Week newspapers on the coffee table.">
         </figure>
 

@@ -63,7 +63,11 @@
         <!-- Η εικόνα του άρθρου (cover), όπως στο LinkedIn.
              alt = περιγραφή για όσους δεν τη βλέπουν, width/height = οι πραγματικές διαστάσεις. -->
         <figure class="article-cover">
-          <img src="../images/corporate-friends-coffee-shop.webp" width="1279" height="720"
+          <!-- srcset = η ίδια εικόνα σε 3 μεγέθη, sizes = πόσο πλάτος πιάνει. Ο browser κατεβάζει τη μικρότερη που αρκεί. -->
+          <img src="../images/corporate-friends-coffee-shop.webp"
+               srcset="../images/corporate-friends-coffee-shop-640.webp 640w, ../images/corporate-friends-coffee-shop-960.webp 960w, ../images/corporate-friends-coffee-shop.webp 1279w"
+               sizes="(min-width: 768px) 680px, 82vw"
+               width="1279" height="720"
                alt="Illustration titled Corporate Friends: a coffee shop with an orange couch, a counter with chalkboard menus, a guitar next to a microphone and Business Week newspapers on a stand.">
         </figure>
 

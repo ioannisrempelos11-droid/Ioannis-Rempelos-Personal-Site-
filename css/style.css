@@ -9,6 +9,18 @@
    ===================================================================== */
 
 
+/* ----- 0. Η γραμματοσειρά του ονόματος (Playfair Display, πλάγια) -----
+   Το αρχείο έχει ΜΟΝΟ τα γράμματα του "Ioannis Rempelos", για να είναι πολύ μικρό.
+   font-display: swap = μέχρι να φορτώσει, το όνομα φαίνεται με μια άλλη γραμματοσειρά. */
+@font-face {
+  font-family: "Rempelos Name";
+  src: url("../fonts/name.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
+
 /* ----- 1. Μεταβλητές (custom properties) -----
    Τα "υλικά" του σχεδίου. Αν αλλάξεις κάτι εδώ, αλλάζει σε όλο το site. */
 :root {
@@ -18,6 +30,7 @@
   --soft: #b9b4d6;          /* αχνό λιλά: δευτερεύον κείμενο πάνω στο σκούρο */
 
   /* --- Γραμματοσειρά: του συστήματος, φορτώνει αμέσως --- */
+  --font-name: "Rempelos Name", Georgia, "Times New Roman", serif;   /* μόνο για το όνομα στο header */
   --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* --- Μεγέθη γραμμάτων ---
@@ -87,20 +100,26 @@
 html {
   /* Ομαλή κύλιση όταν πατάς ένα link που πάει πιο κάτω στην ίδια σελίδα. */
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;   /* αφήνει χώρο για το μενού που μένει στην κορυφή */
-
-  /* Το χεράκι στη θέση του βέλους. Το "13 4" είναι το σημείο που "πατάει": η άκρη του δαχτύλου.
-     Το "pointer" στο τέλος είναι η εναλλακτική: το χεράκι του υπολογιστή, αν δεν φορτώσει η εικόνα.
-     Η δεύτερη γραμμή δίνει πιο καθαρή εικόνα (2x) στις οθόνες Retina. */
-  cursor: url("../images/cursor/cursor-hand.png") 13 4, pointer;
-  cursor: image-set(url("../images/cursor/cursor-hand.png") 1x, url("../images/cursor/cursor-hand@2x.png") 2x) 13 4, pointer;
+  scroll-padding-top: 8rem;   /* αφήνει χώρο για το μενού που μένει στην κορυφή */
 }
 
-/* Πάνω σε ό,τι πατιέται, το χεράκι γίνεται πράσινο: έτσι ξέρεις πού μπορείς να κάνεις κλικ. */
-a,
-summary {
-  cursor: url("../images/cursor/cursor-hand-link.png") 13 4, pointer;
-  cursor: image-set(url("../images/cursor/cursor-hand-link.png") 1x, url("../images/cursor/cursor-hand-link@2x.png") 2x) 13 4, pointer;
+/* Ο κέρσορας-χεράκι, μόνο για συσκευές με ποντίκι (hover: hover).
+   Στο κινητό δεν υπάρχει κέρσορας, άρα δεν χρειάζεται να κατεβάσει τις εικόνες του. */
+@media (hover: hover) {
+  html {
+    /* Το χεράκι στη θέση του βέλους. Το "13 4" είναι το σημείο που "πατάει": η άκρη του δαχτύλου.
+       Το "pointer" στο τέλος είναι η εναλλακτική: το χεράκι του υπολογιστή, αν δεν φορτώσει η εικόνα.
+       Η δεύτερη γραμμή δίνει πιο καθαρή εικόνα (2x) στις οθόνες Retina. */
+    cursor: url("../images/cursor/cursor-hand.png") 13 4, pointer;
+    cursor: image-set(url("../images/cursor/cursor-hand.png") 1x, url("../images/cursor/cursor-hand@2x.png") 2x) 13 4, pointer;
+  }
+
+  /* Πάνω σε ό,τι πατιέται, το χεράκι γίνεται πράσινο: έτσι ξέρεις πού μπορείς να κάνεις κλικ. */
+  a,
+  summary {
+    cursor: url("../images/cursor/cursor-hand-link.png") 13 4, pointer;
+    cursor: image-set(url("../images/cursor/cursor-hand-link.png") 1x, url("../images/cursor/cursor-hand-link@2x.png") 2x) 13 4, pointer;
+  }
 }
 
 body {
@@ -168,7 +187,7 @@ summary:focus-visible {
   z-index: 10;
   background-color: var(--ink);
 
-  /* Στο κινητό: όνομα πάνω, μενού από κάτω. */
+  /* Όλα στο κέντρο: όνομα πάνω, μενού από κάτω. */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -189,9 +208,12 @@ summary:focus-visible {
 }
 
 .logo {
-  font-size: 1.1rem;
+  font-family: var(--font-name);
+  font-size: 1.6rem;
+  font-style: italic;
   font-weight: var(--weight-strong);
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
   color: #ffffff;
   text-decoration: none;
 }
@@ -882,9 +904,11 @@ mark {
 
 
 /* ----- 10. Κίνηση -----
-   Όλες οι κινήσεις είναι μέσα σε αυτό το @media: ισχύουν ΜΟΝΟ για όσους
-   δεν έχουν ζητήσει "λιγότερη κίνηση" στις ρυθμίσεις της συσκευής τους. */
-@media (prefers-reduced-motion: no-preference) {
+   Ισχύει ΜΟΝΟ όταν ταιριάζουν και τα δύο:
+   - prefers-reduced-motion: no-preference = ο επισκέπτης δεν έχει ζητήσει "λιγότερη κίνηση"
+   - min-width: 768px = μεγάλη οθόνη. Στο κινητό οι κινήσεις καθυστερούσαν τον τίτλο
+     και κούραζαν τη συσκευή, οπότε εκεί η σελίδα εμφανίζεται αμέσως, ακίνητη. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
 
   /* Ομαλό πέρασμα από τη μία σελίδα στην άλλη, αντί για απότομη αλλαγή. */
   @view-transition {
@@ -959,19 +983,19 @@ mark {
    ===================================================================== */
 @media (min-width: 768px) {
 
-  /* Header: όνομα αριστερά, μενού δεξιά, σε μία γραμμή. */
+  /* Header: το μενού σε μία γραμμή, στο κέντρο, κάτω από το όνομα. */
   .site-header {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 0.85rem 1.5rem;
+    gap: 0.25rem;
+    padding: 0.6rem 1.5rem 0.75rem;
   }
 
-  .site-header nav {
-    width: auto;
+  .logo {
+    font-size: 1.85rem;
   }
 
   .nav-links {
     display: flex;
+    justify-content: center;
   }
 
   .nav-links a {
@@ -1035,14 +1059,6 @@ mark {
   /* Η διπλωματική πιάνει όλο το πλάτος. */
   .degree-wide {
     grid-column: 1 / -1;
-  }
-
-  .site-footer {
-    flex-direction: row;
-    justify-content: space-between;
-    width: 100%;
-    max-width: calc(var(--max-width) + 2 * var(--gap));
-    margin: 0 auto;
   }
 }
 
