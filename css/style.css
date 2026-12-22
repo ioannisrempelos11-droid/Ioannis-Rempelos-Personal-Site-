@@ -2,7 +2,7 @@
    style.css: το κοινό αρχείο στυλ για ΟΛΕΣ τις σελίδες του site.
 
    Ύφος: "Spotify Wrapped". Κάθε σελίδα είναι μια ιστορία από μεγάλες
-   χρωματιστές κάρτες (.slide) πάνω σε σκούρο φόντο, με τεράστια γράμματα.
+   χρωματιστές κάρτες (.slide) πάνω σε σκούρο φόντο, με μεγάλα, ήπια γράμματα.
 
    Λογική "mobile-first": πρώτα γράφουμε το στυλ για το κινητό.
    Στο τέλος (ενότητα 11), μέσα σε @media, οι αλλαγές για μεγάλες οθόνες.
@@ -24,10 +24,15 @@
      clamp(ελάχιστο, προτιμώμενο, μέγιστο): μεγαλώνουν μαζί με την οθόνη. 1vw = 1% του πλάτους. */
   --text-small: 0.9rem;
   --text-base: 1.0625rem;
-  --text-lead: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
-  --text-h2: clamp(1.75rem, 1rem + 3.2vw, 3.25rem);
-  --text-h1: clamp(2rem, 0.5rem + 7.9vw, 6.5rem);
-  --text-number: clamp(5.5rem, 2rem + 16vw, 14rem);
+  --text-lead: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  --text-h2: clamp(1.6rem, 1rem + 2vw, 2.6rem);
+  --text-h1: clamp(2rem, 1rem + 4.6vw, 4.75rem);
+  --text-number: clamp(4.5rem, 2rem + 9vw, 9rem);
+
+  /* --- Πάχος γραμμάτων ---
+     400 = κανονικό, 700 = έντονο. Κρατάμε ήπια πάχη, για να μην κουράζεται το μάτι. */
+  --weight-strong: 600;     /* τίτλοι, κουμπιά, ετικέτες */
+  --weight-medium: 500;     /* εισαγωγικά κείμενα, λίστες */
 
   /* --- Γωνίες --- */
   --radius: 28px;           /* μεγάλες κάρτες */
@@ -131,9 +136,9 @@ img {
 
 h1,
 h2 {
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;    /* γράμματα πιο κοντά: πιο "αφίσα" */
+  font-weight: var(--weight-strong);
+  line-height: 1.12;
+  letter-spacing: -0.015em;   /* τα μεγάλα γράμματα θέλουν λίγο μικρότερη απόσταση */
   text-wrap: balance;         /* μοιράζει τις λέξεις όμορφα στις γραμμές */
 }
 
@@ -142,7 +147,7 @@ h2 { font-size: var(--text-h2); }
 
 h3 {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -185,7 +190,7 @@ summary:focus-visible {
 
 .logo {
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   letter-spacing: -0.02em;
   color: #ffffff;
   text-decoration: none;
@@ -208,7 +213,7 @@ summary:focus-visible {
   padding: 0.5rem 0.25rem;
   border-radius: var(--radius-pill);
   font-size: var(--text-small);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   text-align: center;
   white-space: nowrap;
   color: var(--soft);
@@ -287,7 +292,7 @@ summary:focus-visible {
 
 /* --- 6β. Η πρώτη κάρτα κάθε σελίδας, με τον τίτλο --- */
 .page-hero {
-  min-height: 58vh;           /* πάνω από τη μισή οθόνη */
+  min-height: 46vh;           /* περίπου η μισή οθόνη */
   display: flex;
   align-items: flex-end;      /* ο τίτλος κάτω, όπως σε αφίσα */
 }
@@ -296,12 +301,12 @@ summary:focus-visible {
   width: 100%;
 }
 
-/* Ο τεράστιος αριθμός ενότητας (π.χ. "03"). */
+/* Ο μεγάλος αριθμός ενότητας (π.χ. "03"). */
 .page-hero-number {
   font-size: var(--text-number);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   line-height: 0.85;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   color: var(--ac);
   margin-bottom: 1.25rem;
 }
@@ -315,13 +320,13 @@ summary:focus-visible {
   background-color: var(--ac);
   color: var(--on-ac);
   font-size: var(--text-small);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
 }
 
 /* Οι τίτλοι των άρθρων είναι μεγάλοι σε μήκος, άρα λίγο μικρότερα γράμματα. */
 .hero-article h1 {
-  font-size: clamp(1.75rem, 0.6rem + 5.8vw, 4.75rem);
-  max-width: 18ch;
+  font-size: clamp(1.75rem, 1rem + 3.2vw, 3.5rem);
+  max-width: 22ch;
 }
 
 /* --- 6γ. Κείμενο μέσα στις κάρτες --- */
@@ -329,16 +334,16 @@ summary:focus-visible {
 .slide-text {
   max-width: 34ch;
   font-size: var(--text-h2);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 /* Μεσαίο κείμενο. */
 .lead {
   max-width: 44ch;
   font-size: var(--text-lead);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.4;
 }
 
@@ -362,8 +367,8 @@ mark {
 /* Οι σελίδες που περιμένουν περιεχόμενο. */
 .coming-soon {
   font-size: var(--text-h2);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.015em;
 }
 
 
@@ -375,7 +380,7 @@ mark {
   padding: 0.9rem 1.75rem;
   border: 3px solid var(--ac);
   border-radius: var(--radius-pill);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   line-height: 1.3;
   text-align: center;
   text-decoration: none;
@@ -428,14 +433,14 @@ mark {
 
 .card-label {
   font-size: var(--text-small);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   margin-bottom: 0.5rem;
 }
 
 .card h3 {
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   margin-bottom: 0.75rem;
 }
 
@@ -449,7 +454,7 @@ mark {
 }
 
 .card p {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 /* margin-top: auto = το κουμπί πάει πάντα στο κάτω μέρος, ώστε να ευθυγραμμίζονται. */
@@ -492,15 +497,15 @@ mark {
 }
 
 .stat-number {
-  font-size: clamp(3.5rem, 2rem + 8vw, 8rem);
-  font-weight: 800;
+  font-size: clamp(3rem, 2rem + 4vw, 5rem);
+  font-weight: var(--weight-strong);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--ac);
 }
 
 .stat-label {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 /* --- 7δ. "Tags": μικρά χάπια για δεξιότητες και γλώσσες --- */
@@ -516,7 +521,7 @@ mark {
   border-radius: var(--radius-pill);
   background-color: var(--ac);
   color: var(--on-ac);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 
@@ -571,14 +576,14 @@ mark {
 
 .degree-facts dt {
   font-size: var(--text-small);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 .degree-facts dd {
-  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6rem);
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 /* Η λίστα μαθημάτων που ανοιγοκλείνει (<details>). */
@@ -596,7 +601,7 @@ mark {
   background-color: var(--ac);
   color: var(--on-ac);
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   list-style: none;           /* κρύβει το έτοιμο τριγωνάκι του browser */
   transition: transform 0.25s ease;
 }
@@ -655,7 +660,7 @@ mark {
 
 .semester li {
   margin-bottom: 0.35rem;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.45;
 }
 
@@ -668,14 +673,14 @@ mark {
 /* Λίγο μικρότερα νούμερα εδώ (και στις γλώσσες του Skills), για να χωράνε τρία στη σειρά χωρίς να ακουμπάνε. */
 .degree .stat-number,
 .languages .stat-number {
-  font-size: clamp(3.5rem, 1rem + 5vw, 5.5rem);
+  font-size: clamp(3rem, 1rem + 4vw, 4.25rem);
 }
 
 .job-tasks {
   max-width: 68ch;            /* στενή στήλη, για να διαβάζεται άνετα */
   padding-left: 1.25rem;
   font-size: 1.125rem;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1.55;
 }
 
@@ -758,7 +763,7 @@ mark {
 
 .article-back {
   font-size: var(--text-small);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
 }
 
 .article-back a {
@@ -779,7 +784,7 @@ mark {
 }
 
 .article .article-author-name a {
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   color: inherit;
   text-decoration: none;
 }
@@ -790,7 +795,7 @@ mark {
 }
 
 .article h2 {
-  font-size: clamp(1.7rem, 1rem + 2.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.1rem);
   line-height: 1.1;
   margin: 3rem 0 1rem;
 }
@@ -808,7 +813,7 @@ mark {
   background-color: var(--page-deep);
   color: #ffffff;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   line-height: 1.45;
 }
 
@@ -828,7 +833,7 @@ mark {
 /* ::marker = η κουκκίδα ή ο αριθμός της λίστας. */
 .article-list li::marker {
   color: var(--page-deep);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
 }
 
 /* Η "θεραπεία" κάθε συμπτώματος. */
@@ -862,7 +867,7 @@ mark {
   border-radius: var(--radius-pill);
   background-color: var(--page);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   text-decoration: none;
   transition: transform 0.25s ease;
 }
