@@ -659,6 +659,34 @@ mark {
   line-height: 1.45;
 }
 
+/* --- 8δ. Experience: τι έκανα σε κάθε θέση ---
+   Η κάρτα είναι η ίδια με του Education (.degree). Εδώ είναι μόνο ό,τι έχει επιπλέον. */
+.degree .stat-grid {
+  margin-bottom: 2.5rem;      /* κενό ανάμεσα στα νούμερα και στη λίστα */
+}
+
+/* Λίγο μικρότερα νούμερα εδώ, για να χωράνε τρία στη σειρά χωρίς να ακουμπάνε. */
+.degree .stat-number {
+  font-size: clamp(3.5rem, 1rem + 5vw, 5.5rem);
+}
+
+.job-tasks {
+  max-width: 68ch;            /* στενή στήλη, για να διαβάζεται άνετα */
+  padding-left: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.job-tasks li + li {          /* κάθε γραμμή που έχει άλλη πριν από αυτήν */
+  margin-top: 0.9rem;
+}
+
+/* ::marker = η κουκκίδα της λίστας. */
+.job-tasks li::marker {
+  color: var(--ac);
+}
+
 
 /* ----- 9. Σελίδα άρθρου -----
    Το κείμενο είναι πάνω σε λευκό "χαρτί": τα μεγάλα κείμενα θέλουν ηρεμία για να διαβαστούν. */
@@ -955,6 +983,13 @@ mark {
   .degree-facts,
   .modules-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Experience: τα τρία νούμερα σε μία σειρά. auto = κάθε στήλη όσο το περιεχόμενό της. */
+  .degree .stat-grid {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: clamp(2rem, 5vw, 5rem);
   }
 
   /* Η διπλωματική πιάνει όλο το πλάτος. */
