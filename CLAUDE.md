@@ -96,7 +96,8 @@ AI / Business Analysis. Ο ιδιοκτήτης είναι αρχάριος κα
 3. `education.html`: Education
 4. `skills.html`: Certifications, Core Skills and Languages (στο μενού: "Skills")
 5. `articles.html`: Articles and Publications (στο μενού: "Articles")
-6. `humor.html`: I also have humor (στο μενού: "Humor")
+6. `not-corporate-corner.html`: Not Corporate Corner (στο μενού: "Not Corporate"). Ό,τι δεν είναι δουλειά: πρώτα ένα mini game
+   που παίζεται με scroll, και μετά ό,τι άλλο δώσει ο ιδιοκτήτης. Κάθε θέμα είναι μία κάρτα (`slide tone-...`), η μία κάτω από την άλλη
 
 - Δεν υπάρχει σελίδα Contact: το LinkedIn μπαίνει στο footer κάθε σελίδας.
 - Ποτέ email στο site (ούτε στον κώδικα), μέχρι να το ζητήσει ο ιδιοκτήτης.

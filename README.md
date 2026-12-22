@@ -13,7 +13,7 @@ Personal portfolio site, built with Claude Code. Plain HTML and CSS, a little Ja
 | `education.html` | Education |
 | `skills.html` | Certifications, Core Skills and Languages |
 | `articles.html` | Articles and Publications (the list) |
-| `humor.html` | I also have humor |
+| `not-corporate-corner.html` | Not Corporate Corner: everything that is not work |
 | `js/site.js` | On every page: faster navigation and the chat button |
 | `js/faq-data.js` | Everything the chatbot can say, in English and Greek. Edit answers here |
 | `js/chatbot.js`, `css/chatbot.css` | How the chatbot works and looks (no AI, no server, no cost) |

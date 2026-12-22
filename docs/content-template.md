@@ -70,7 +70,7 @@ Text:
 ### Languages
 - Language, level:
 
-## Humor
+## Not Corporate Corner
 - Funny facts or short stories (bullets):
   -
   -
