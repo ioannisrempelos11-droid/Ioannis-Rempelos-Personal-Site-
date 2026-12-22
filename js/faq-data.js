@@ -565,8 +565,8 @@ const FAQ_DATA = [
     keysEn: ["studies", "study", "education", "degree", "degrees", "university", "academic background"],
     keysEl: ["τι σπούδασε", "σπουδές", "εκπαίδευσή του", "πτυχίο", "πτυχία", "πανεπιστήμιο"],
     keysGreeklish: ["ti spoudase", "spoudes", "ptyxio", "panepistimio"],
-    answerEn: "He has a BSc in Accounting and Finance from the University of Macedonia in Thessaloniki, and an MSc in Human Resource Management from the University of Bolton, taught at New York College in Greece. He finished both in 2024.",
-    answerEl: "Έχει πτυχίο Λογιστικής και Χρηματοοικονομικής από το Πανεπιστήμιο Μακεδονίας στη Θεσσαλονίκη και μεταπτυχιακό στη Διοίκηση Ανθρώπινου Δυναμικού από το University of Bolton, μέσω του New York College στην Ελλάδα. Ολοκλήρωσε και τα δύο το 2024.",
+    answerEn: "He has a BSc in Accounting and Finance from the University of Macedonia in Thessaloniki, and an MSc in Human Resource Management from the University of Bolton (now University of Greater Manchester), taught at New York College in Greece. He finished the BSc in 2024 and the MSc in 2025.",
+    answerEl: "Έχει πτυχίο Λογιστικής και Χρηματοοικονομικής από το Πανεπιστήμιο Μακεδονίας στη Θεσσαλονίκη και μεταπτυχιακό στη Διοίκηση Ανθρώπινου Δυναμικού από το University of Bolton (σήμερα University of Greater Manchester), μέσω του New York College στην Ελλάδα. Ολοκλήρωσε το πτυχίο το 2024 και το μεταπτυχιακό το 2025.",
     next: ["edu-02", "edu-03", "cert-01"]
   },
   {
@@ -584,11 +584,11 @@ const FAQ_DATA = [
     id: "edu-03",
     questionEn: "Tell me about his master's degree.",
     questionEl: "Πες μου για το μεταπτυχιακό του.",
-    keysEn: ["master", "masters", "msc", "postgraduate", "bolton", "new york college", "human resource management", "hrm"],
+    keysEn: ["master", "masters", "msc", "postgraduate", "bolton", "greater manchester", "new york college", "human resource management", "hrm"],
     keysEl: ["μεταπτυχιακό", "διοίκηση ανθρώπινου δυναμικού", "μάστερ"],
     keysGreeklish: ["metaptyxiako", "dioikisi anthropinou dynamikou"],
-    answerEn: "An MSc in Human Resource Management from the University of Bolton, taught at New York College in Greece. He graduated with Merit in 2024. Modules included strategic HRM, organisational design and leadership, and recruitment and retention.",
-    answerEl: "Μεταπτυχιακό στη Διοίκηση Ανθρώπινου Δυναμικού από το University of Bolton, μέσω του New York College στην Ελλάδα. Αποφοίτησε με Merit το 2024. Στα μαθήματα ήταν η στρατηγική διοίκηση ανθρώπινου δυναμικού, ο οργανωσιακός σχεδιασμός και η ηγεσία, και η προσέλκυση και διατήρηση προσωπικού.",
+    answerEn: "An MSc in Human Resource Management from the University of Bolton (now University of Greater Manchester), taught at New York College in Greece. He graduated with Merit in 2025. Modules included strategic HRM, organisational design and leadership, and recruitment and retention.",
+    answerEl: "Μεταπτυχιακό στη Διοίκηση Ανθρώπινου Δυναμικού από το University of Bolton (σήμερα University of Greater Manchester), μέσω του New York College στην Ελλάδα. Αποφοίτησε με Merit το 2025. Στα μαθήματα ήταν η στρατηγική διοίκηση ανθρώπινου δυναμικού, ο οργανωσιακός σχεδιασμός και η ηγεσία, και η προσέλκυση και διατήρηση προσωπικού.",
     next: ["edu-04", "work-08"]
   },
   {
